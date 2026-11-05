@@ -18,4 +18,4 @@ Regenerate with agents: `python scripts/export_sample.py 500 50 <dir>` -> have a
 
 ## Opportunities page (`/opportunities`)
 Turns reviews into "what to fix first". Measured parts use all 23,486 reviews (class/product recommendation gaps). Root-cause parts come from 500 dissatisfied reviews (class-stratified) labeled by agents using `rootcause.py`'s taxonomy, then scaled to the 4,210-review population with bootstrap ranges.
-Rebuild: `python scripts/export_dissatisfied.py 500 50 <dir>` -> agents label chunks -> `python opportunities.py <labels_dir> "<labeler>"`.
+Rebuild: `scripts/export_dissatisfied.py`, `scripts/export_round2.py`, `scripts/export_praise.py` -> agents label chunks -> `python opportunities.py <rc1_dir> <rc2_dir> <praise_dir> "<labeler>"`. Current results: 1,000 dissatisfied + 300 happy reviews labeled.
