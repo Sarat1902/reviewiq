@@ -25,6 +25,7 @@ COL_ALIASES = {
     "rec": ["recommended ind", "recommended", "recommend", "would recommend"],
     "dept": ["department name", "department", "category", "product category"],
     "cls": ["class name", "class", "product class", "subcategory", "type"],
+    "item": ["clothing id", "product id", "item id"],
     "age": ["age"],
     "fb": ["positive feedback count", "helpful", "helpful votes", "positive feedback"],
 }
@@ -101,7 +102,7 @@ def load_csv_text(text: str) -> tuple[list[dict], dict]:
         out.append(dict(
             id=n, rating=rating, title=title, text=text,
             rec=None if rec_raw == "" else int(rec_raw in ("1", "true", "True", "yes", "Yes")),
-            dept=g(r, "dept") or "(missing)", cls=g(r, "cls") or "(missing)",
+            item=g(r, "item"), dept=g(r, "dept") or "(missing)", cls=g(r, "cls") or "(missing)",
             fb=int(g(r, "fb") or 0) if g(r, "fb").lstrip("-").isdigit() else 0,
         ))
     dq["used_rows"] = len(out)
@@ -181,3 +182,24 @@ def stratified_sample(data: list[dict], n_total: int, seed: int = 7) -> list[dic
 
 def text_hash(d: dict) -> str:
     return hashlib.sha1(f"{d['title']}\n{d['text']}".encode()).hexdigest()[:12]
+
+
+def sample_by_stratum(items: list[dict], key, n_total: int, min_each: int = 15, seed: int = 11) -> list[dict]:
+    """Proportional allocation with a per-stratum floor. Adds `weight` = N_h / n_h and `stratum`."""
+    rng = random.Random(seed)
+    groups: dict = defaultdict(list)
+    for d in items:
+        groups[key(d)].append(d)
+    total = sum(len(v) for v in groups.values())
+    alloc = {k: min(len(v), max(min_each, round(n_total * len(v) / total))) for k, v in groups.items()}
+    while sum(alloc.values()) > n_total:  # trim the largest strata until we fit
+        k = max(alloc, key=lambda x: alloc[x] - min_each if alloc[x] > min_each else -1)
+        if alloc[k] <= min_each:
+            break
+        alloc[k] -= 1
+    out = []
+    for k, v in groups.items():
+        for d in rng.sample(v, alloc[k]):
+            out.append({**d, "weight": len(v) / alloc[k], "stratum": str(k)})
+    rng.shuffle(out)
+    return out

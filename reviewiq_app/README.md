@@ -15,3 +15,7 @@ Model: `claude-opus-5-5` (override with `REVIEWIQ_MODEL`). Labels are cached in 
 ## No API key? (class use)
 `results/agent_results.json` holds a pre-computed audit: 500 reviews were labeled by Claude Code subagents (not the API), then analyzed by the same code. With no key set, `/audit` shows these saved results; only the **Run audit** button needs a key.
 Regenerate with agents: `python scripts/export_sample.py 500 50 <dir>` -> have agents label each chunk -> `python scripts/ingest_agent_labels.py 500 <labels_dir> "<labeler>"`.
+
+## Opportunities page (`/opportunities`)
+Turns reviews into "what to fix first". Measured parts use all 23,486 reviews (class/product recommendation gaps). Root-cause parts come from 500 dissatisfied reviews (class-stratified) labeled by agents using `rootcause.py`'s taxonomy, then scaled to the 4,210-review population with bootstrap ranges.
+Rebuild: `python scripts/export_dissatisfied.py 500 50 <dir>` -> agents label chunks -> `python opportunities.py <labels_dir> "<labeler>"`.

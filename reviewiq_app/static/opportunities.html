@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ReviewIQ – Opportunities</title>
+<style>
+:root{--ink:#1c2430;--mute:#667085;--line:#e4e7ec;--brand:#2b4c7e;--pos:#2e7d5b;--neg:#c0453a;--amb:#c98a1b}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 -apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f5f6f8;color:var(--ink)}
+header{background:var(--brand);color:#fff;padding:14px 28px;display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}header h1{margin:0;font-size:20px}header a{color:#fff;font-size:13px}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 20px 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 4px;font-size:17px}h3{margin:0;font-size:15px}.sub{color:var(--mute);font-size:12.5px;margin-bottom:10px}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--mute);font-size:12px}
+.pri{border-left:5px solid var(--brand);padding:12px 16px;margin:12px 0;background:#fbfcfe;border-radius:6px}
+.pri .n{display:inline-block;background:var(--brand);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;line-height:24px;margin-right:8px;font-weight:700}
+.tag{display:inline-block;padding:1px 9px;border-radius:99px;font-size:11.5px;margin:0 4px 2px 0;background:#eef0f3}.tag.qw{background:#dff1e8;color:var(--pos)}.tag.lo{background:#fbefd5;color:#8d5e0b}
+.bar{height:14px;background:#eef0f3;border-radius:5px;overflow:hidden;min-width:120px}.bar div{height:100%;background:var(--brand)}
+.q{border-left:3px solid #d0d5dd;padding:3px 10px;margin:5px 0;font-size:12.5px;color:#344054}
+.meas,.est,.asm{border-left:4px solid;padding:7px 12px;margin:8px 0;border-radius:4px;font-size:13px}
+.meas{border-color:var(--pos);background:#f3faf6}.est{border-color:var(--brand);background:#f3f6fb}.asm{border-color:var(--amb);background:#fffaf0}
+b.k{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.kpi{border:1px solid var(--line);border-radius:8px;padding:10px 14px}.kpi b{font-size:22px;display:block}
+details summary{cursor:pointer;font-weight:600}
+</style></head><body>
+<header><h1>ReviewIQ — Opportunities</h1><a href="/">← Dashboard</a><a href="/audit">AI Audit</a></header>
+<div class="wrap" id="app">Loading…</div>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const P=x=>(100*x).toFixed(1)+'%', N=x=>Number(x).toLocaleString(), nice=s=>s.replace(/_/g,' ');
+fetch('/api/opportunities').then(r=>r.ok?r.json():Promise.reject()).then(R=>{
+ const m=R.measured,t=R.themes;
+ let h=`<div class="card"><h2>What should the owner fix first?</h2>
+  <div class="sub">Dissatisfied = a review marked <i>not recommended</i> or rated 1–2★, with text. Root causes below are read from the review text (not keyword matching) and sized with uncertainty ranges. No sales, returns or revenue data exists, so impact is measured in <b>dissatisfied reviews</b>, not dollars.</div>
+  <div class="grid"><div class="kpi"><b>${N(m.total_reviews)}</b>reviews analyzed</div><div class="kpi"><b>${P(1-m.recommend_rate)}</b>not recommended (${N(m.not_recommended)})</div><div class="kpi"><b>${N(t.population_dissatisfied_with_text)}</b>dissatisfied reviews with text</div><div class="kpi"><b>${t.sample_labeled}</b>read in depth for root causes</div></div></div>`;
+ h+=`<div class="card"><h2>Top priorities</h2><div class="sub">Ranked by estimated number of dissatisfied reviews explained (90% range shown). Excludes pure taste and "other".</div>`;
+ R.priorities.forEach((p,i)=>{h+=`<div class="pri"><h3><span class="n">${i+1}</span>${esc(p.title)} <span style="font-weight:400;color:var(--mute)">· ${esc(p.family)}</span></h3>
+  <div class="est"><b class="k">Estimated from sample</b>≈ <b>${N(p.est_reviews)}</b> dissatisfied reviews (${P(p.share_of_dissatisfied)} of all dissatisfied; 90% range ${N(p.ci90[0])}–${N(p.ci90[1])}). Largest product types affected (mostly reflects how many reviews each class has): ${p.where.map(w=>esc(w.cls)+' (~'+N(w.est_reviews)+')').join(', ')}. ${P(p.deal_breaker_share)} of these customers gave up on the item. <span class="tag ${p.confidence.startsWith('low')?'lo':''}">confidence: ${esc(p.confidence)} (n=${p.sample_n})</span></div>
+  <div><b>What customers actually say:</b> ${p.specifics.map(s=>`<span class="tag">${esc(s.phrase)}${s.n>1?' ×'+s.n:''}</span>`).join('')}</div>
+  <div class="asm"><b class="k">Suggested action (recommendation, not measured)</b>${esc(p.action)} ${p.quick_win?'<span class="tag qw">quick win: no product change needed</span>':''}<span class="tag">lever: ${esc(nice(p.lever))}</span></div>
+  ${p.quotes.map(q=>`<div class="q">${q.rating}★ · ${esc(q.cls)} · ${esc(q.text)}</div>`).join('')}</div>`});
+ h+=`</div>`;
+ h+=`<div class="card"><h2>Where the dissatisfaction comes from (all themes)</h2><div class="sub">Estimated dissatisfied reviews by theme family, then by specific theme.</div><table><tr><th>Family</th><th>Est. reviews</th><th>90% range</th><th>Share</th><th></th></tr>`+
+  t.families.map(f=>`<tr><td>${esc(f.family)}</td><td>${N(f.est_reviews)}</td><td>${N(f.ci90[0])}–${N(f.ci90[1])}</td><td>${P(f.share_of_dissatisfied)}</td><td><div class="bar"><div style="width:${100*f.share_of_dissatisfied}%"></div></div></td></tr>`).join('')+`</table>
+  <details style="margin-top:10px"><summary>Specific themes</summary><table><tr><th>Theme</th><th>Est. reviews</th><th>90% range</th><th>n in sample</th><th>Give-up rate</th><th>Main lever</th></tr>`+
+  t.themes.map(x=>`<tr><td>${esc(nice(x.issue))}<div class="sub">${esc(x.description)}</div></td><td>${N(x.est_reviews)}</td><td>${N(x.ci90[0])}–${N(x.ci90[1])}</td><td>${x.sample_n}</td><td>${P(x.deal_breaker_share)}</td><td>${esc(nice(x.main_lever))}</td></tr>`).join('')+`</table></details></div>`;
+ h+=`<div class="card"><h2>Which levers matter</h2><div class="sub">Estimated dissatisfied reviews by the business lever most likely to prevent them. Sizing info and photo/description fixes need no product change.</div><table><tr><th>Lever</th><th>What it means</th><th>Est. reviews</th></tr>`+t.levers.map(l=>`<tr><td>${esc(nice(l.lever))}</td><td>${esc(l.description)}</td><td>${N(l.est_reviews)}</td></tr>`).join('')+`</table></div>`;
+ h+=`<div class="card"><h2>Specific products to investigate first</h2><div class="meas"><b class="k">Measured on all ${N(m.total_reviews)} reviews (no AI)</b>Products with ≥25 reviews whose recommend rate is <b>reliably</b> below their own class average (95% interval entirely below). "Excess" = extra not-recommended reviews versus what the class average predicts.</div>`+
+  (m.worst_products.length?`<table><tr><th>Clothing ID</th><th>Class</th><th>Reviews</th><th>Recommend rate</th><th>Class avg</th><th>Avg rating</th><th>Excess not-recommended</th></tr>`+m.worst_products.map(p=>`<tr><td>${esc(p.item)}</td><td>${esc(p.cls)}</td><td>${p.n}</td><td>${P(p.recommend_rate)}</td><td>${P(p.class_recommend_rate)}</td><td>${p.avg_rating}</td><td>+${p.excess_not_recommended}</td></tr>`).join('')+`</table>`:'<i>No product met the bar.</i>')+
+  `<p class="sub">The top 10 of these products hold ${P(m.top10_products_share.share_of_all_reviews)} of all reviews but ${P(m.top10_products_share.share_of_all_not_recommended)} of all not-recommended reviews.</p></div>`;
+ h+=`<div class="card"><h2>Product classes ranked by excess dissatisfaction</h2><div class="meas"><b class="k">Measured</b>Classes with ≥30 reviews. Excess = not-recommended reviews beyond what the store-wide rate (${P(1-m.recommend_rate)}) predicts for that many reviews.</div><table><tr><th>Class</th><th>Reviews</th><th>Recommend rate</th><th>Avg rating</th><th>Excess not-recommended</th></tr>`+m.classes.map(c=>`<tr><td>${esc(c.cls)}</td><td>${N(c.n)}</td><td>${P(c.recommend_rate)}</td><td>${c.avg_rating}</td><td>${c.excess_not_recommended>0?'+':''}${c.excess_not_recommended}</td></tr>`).join('')+`</table></div>`;
+ h+=`<div class="card"><h2>Theme family × product class</h2><div class="sub">Estimated dissatisfied reviews; only cells with ≥4 labeled reviews.</div><table><tr><th>Class</th><th>Family</th><th>Est. reviews</th><th>n</th></tr>`+t.theme_by_class.map(c=>`<tr><td>${esc(c.cls)}</td><td>${esc(c.family)}</td><td>${N(c.est_reviews)}</td><td>${c.sample_n}</td></tr>`).join('')+`</table></div>`;
+ h+=`<div class="card"><h2>Limits — read before acting</h2><ul>${R.meta.limits.map(l=>`<li>${esc(l)}</li>`).join('')}<li>Labeler: ${esc(t.labeler)}. ${P(t.text_supports_share)} of the sampled "dissatisfied" reviews actually described a problem in the text.</li></ul></div>`;
+ $('app').innerHTML=h;
+}).catch(()=>{$('app').innerHTML='<div class="card">Opportunities not generated yet. Run <code>python opportunities.py &lt;labels_dir&gt; "&lt;labeler&gt;"</code>.</div>'});
+</script></body></html>

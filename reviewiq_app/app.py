@@ -38,6 +38,19 @@ def dashboard():
     return Response(html, mimetype="text/html")
 
 
+@app.get("/opportunities")
+def opportunities_page():
+    return send_from_directory(HERE / "static", "opportunities.html")
+
+
+@app.get("/api/opportunities")
+def opportunities_data():
+    p = HERE / "results" / "opportunities.json"
+    if not p.exists():
+        return jsonify(error="not generated"), 404
+    return Response(p.read_text(), mimetype="application/json")
+
+
 @app.get("/audit")
 def audit_page():
     return send_from_directory(HERE / "static", "audit.html")
