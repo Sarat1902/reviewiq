@@ -1,0 +1,7 @@
+{
+  "name": "ReviewIQ",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "postCreateCommand": "pip install -r reviewiq_app/requirements.txt",
+  "forwardPorts": [5055],
+  "portsAttributes": { "5055": { "label": "ReviewIQ", "onAutoForward": "openBrowser" } }
+}
