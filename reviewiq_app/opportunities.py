@@ -4,7 +4,7 @@ Two evidence sources, kept separate:
   A. MEASURED on all reviews (no AI, no keywords): class/product-level recommendation and rating gaps.
   B. ESTIMATED from a class-stratified sample of dissatisfied reviews labeled by Claude agents (root causes).
 No sales, returns, price or revenue data exists in the file, so nothing here is a dollar figure.
-Usage: python opportunities.py <labels_dir> <labeler description>
+Usage: python opportunities.py <rc_round1_dir> <rc_round2_dir> <praise_dir> <labeler description>
 """
 from __future__ import annotations
 
@@ -100,18 +100,36 @@ def measured_section(data: list[dict]) -> dict:
     return out
 
 
-def theme_section(data: list[dict], labels_dir: Path, who: str, seed: int = 5) -> dict:
-    dis_all = [d for d in data if d["text"] and (d["rec"] == 0 or d["rating"] <= 2)]
-    sample = core.sample_by_stratum(dis_all, lambda d: d["cls"], 500)
+def _read_labels(dirs) -> dict:
     lab = {}
-    for f in sorted(labels_dir.glob("chunk_*.json")):
-        for r in json.loads(f.read_text()):
-            lab[r["review_id"]] = r
+    for dr in dirs:
+        for f in sorted(Path(dr).glob("chunk_*.json")):
+            for r in json.loads(f.read_text()):
+                lab[r["review_id"]] = r
+    return lab
+
+
+def _reweight(rows: list[dict], pop_sizes: dict):
+    """Weight = stratum population / labeled rows in stratum (pooled SRS within each class)."""
+    cnt = Counter(d["cls"] for d in rows)
+    for d in rows:
+        d["weight"] = pop_sizes[d["cls"]] / cnt[d["cls"]]
+        d["stratum"] = d["cls"]
+
+
+def theme_section(data: list[dict], labels_dirs: list, who: str, seed: int = 5) -> dict:
+    dis_all = [d for d in data if d["text"] and (d["rec"] == 0 or d["rating"] <= 2)]
+    s1 = core.sample_by_stratum(dis_all, lambda d: d["cls"], 500, seed=11)
+    ids1 = {d["id"] for d in s1}
+    s2 = core.sample_by_stratum([d for d in dis_all if d["id"] not in ids1], lambda d: d["cls"], 500, seed=12)
+    sample = s1 + s2
+    lab = _read_labels(labels_dirs)
     rows = []
     for d in sample:
         r = lab.get(d["id"])
         if r and r.get("primary_issue") in rootcause.ISSUES and r.get("lever") in rootcause.LEVERS:
             rows.append({**d, **r})
+    _reweight(rows, Counter(d["cls"] for d in dis_all))
     P = len(dis_all)
     wsum = sum(d["weight"] for d in rows)
 
@@ -178,6 +196,68 @@ def theme_section(data: list[dict], labels_dir: Path, who: str, seed: int = 5) -
         theme_by_class=_theme_class(rows, wsum, P))
 
 
+def strengths_section(data: list[dict], praise_dir: Path, seed: int = 9) -> dict:
+    happy = [d for d in data if d["text"] and d["rec"] == 1 and d["rating"] >= 4]
+    sample = core.sample_by_stratum(happy, lambda d: d["cls"], 300, min_each=8, seed=21)
+    lab = _read_labels([praise_dir])
+    rows = [{**d, **lab[d["id"]]} for d in sample if d["id"] in lab and lab[d["id"]].get("primary_praise") in rootcause.PRAISE]
+    _reweight(rows, Counter(d["cls"] for d in happy))
+    P, wsum = len(happy), sum(d["weight"] for d in rows)
+    rng = random.Random(seed)
+    strata = defaultdict(list)
+    for d in rows:
+        strata[d["cls"]].append(d)
+
+    def share(pred):
+        return sum(d["weight"] for d in rows if pred(d)) / wsum
+
+    def boot(pred, B=400):
+        v = []
+        for _ in range(B):
+            v.append(sum(strata_w[0]["weight"] * sum(1 for d in (rng.choice(strata_w) for _ in strata_w) if pred(d)) for strata_w in strata.values()) / wsum)
+        v.sort()
+        return v[int(.05 * B)], v[int(.95 * B)]
+
+    PROMO = {
+        "fit_true_to_size": "Feature fit/size confidence: 'true to size' badges and customer fit photos on products that earn it.",
+        "flattering_cut": "Lead with silhouette in photos and copy; show the flattering cuts on more body types.",
+        "fabric_soft_comfortable": "Describe fabric feel in the headline; use 'soft', 'comfortable', 'easy to wear' where reviews support it.",
+        "fabric_quality_durable": "Use quality proof (care, durability) in product copy; protect these suppliers/specs.",
+        "color_style_beauty": "Make color/print/detail the hero: close-up photography and styling shots.",
+        "versatile_occasion": "Market outfit ideas: 'wear it 3 ways' content, season and occasion bundles.",
+        "value_for_price": "Highlight value; avoid discounting styles customers already see as good value.",
+        "as_pictured": "Quote 'looks even better in person' reviews on product pages; keep photography faithful.",
+        "other": "No clear marketing angle.",
+    }
+    themes = []
+    for k in rootcause.PRAISE:
+        sub = [d for d in rows if d["primary_praise"] == k]
+        if not sub:
+            continue
+        lo, hi = boot(lambda d, k=k: d["primary_praise"] == k)
+        cls_share = Counter()
+        for d in sub:
+            cls_share[d["cls"]] += d["weight"]
+        phr = Counter(d["specific_strength"].strip().lower() for d in sub).most_common(5)
+        q = sorted(sub, key=lambda d: (-d["fb"], len(d["text"])))[:2]
+        themes.append(dict(theme=k, description=rootcause.PRAISE[k], share_of_happy=round(share(lambda d, k=k: d["primary_praise"] == k), 3),
+                           ci90=[round(lo, 3), round(hi, 3)], est_reviews=round(share(lambda d, k=k: d["primary_praise"] == k) * P),
+                           sample_n=len(sub), examples=[dict(phrase=p, n=n) for p, n in phr],
+                           quotes=[dict(id=d["id"], cls=d["cls"], rating=d["rating"], text=d["text"][:300]) for d in q], promote=PROMO[k]))
+    themes.sort(key=lambda t: -t["share_of_happy"])
+    cav = [d for d in rows if d["has_caveat"]]
+    caveats = Counter((d.get("caveat") or "").strip().lower() for d in cav if d.get("caveat")).most_common(10)
+    by_class = []
+    for c, v in sorted(strata.items(), key=lambda x: -len(x[1])):
+        if len(v) < 20:
+            continue
+        top = Counter(d["primary_praise"] for d in v).most_common(2)
+        by_class.append(dict(cls=c, sample_n=len(v), top=[dict(theme=t, share=round(n / len(v), 2)) for t, n in top]))
+    return dict(population_happy_with_text=P, sample_labeled=len(rows), themes=themes,
+                caveat_share=round(share(lambda d: d["has_caveat"]), 3), caveat_examples=[dict(phrase=p, n=n) for p, n in caveats if p],
+                by_class=by_class)
+
+
 def _theme_class(rows, wsum, P):
     cells = defaultdict(lambda: [0, 0.0])
     for d in rows:
@@ -205,20 +285,22 @@ def priorities(measured: dict, th: dict) -> list[dict]:
 
 
 def main():
-    labels_dir, who = Path(sys.argv[1]), sys.argv[2]
+    rc1, rc2, praise, who = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]), sys.argv[4]
     data, _ = core.load_csv_file(core.HERE / "data" / "reviews.csv")
     m = measured_section(data)
-    t = theme_section(data, labels_dir, who)
-    res = dict(measured=m, themes=t, priorities=priorities(m, t),
+    t = theme_section(data, [rc1, rc2], who)
+    st = strengths_section(data, praise)
+    res = dict(measured=m, themes=t, strengths=st, priorities=priorities(m, t),
                meta=dict(created=time.strftime("%Y-%m-%d %H:%M:%S"),
                          limits=["No sales, returns, price or revenue fields exist in the data: nothing here is a dollar estimate.",
-                                 "Theme counts are estimates from a class-stratified sample of dissatisfied reviews (n=%d); see 90%% intervals." % t["sample_labeled"],
+                                 "Problem themes are estimates from a class-stratified sample of %d dissatisfied reviews (two pooled rounds); see 90%% ranges." % t["sample_labeled"],
+                                 "Strengths are estimated from %d happy reviews (recommended, 4-5 stars)." % st["sample_labeled"],
                                  "Dissatisfied = marked not-recommended or rated 1-2 stars, with review text. Customers who stayed silent are not observed.",
-                                 "Root causes were labeled by Claude agents, not humans; verify by reading the example quotes.",
+                                 "Root causes and strengths were labeled by Claude agents, not humans; verify by reading the example quotes.",
                                  "Suggested actions are recommendations, not measured effects."]))
     out = core.HERE / "results" / "opportunities.json"
     out.write_text(json.dumps(res, indent=1))
-    print("wrote", out, "| themes", len(t["themes"]), "| priorities", len(res["priorities"]))
+    print("wrote", out, "| themes", len(t["themes"]), "| strengths", len(st["themes"]), "| priorities", len(res["priorities"]))
 
 
 if __name__ == "__main__":
