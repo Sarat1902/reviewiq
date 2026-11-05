@@ -48,7 +48,7 @@ def status():
     mock = os.environ.get("REVIEWIQ_MOCK") == "1"
     return jsonify(api_key_set=bool(os.environ.get("ANTHROPIC_API_KEY")), mock_mode=mock, model=ai_audit.DEFAULT_MODEL,
                    dataset=dict(name=DS["name"], rows=len(DS["data"]), rows_with_text=sum(1 for d in DS["data"] if d["text"]), dq=DS["dq"]),
-                   rules_override=_override(), has_results=(HERE / "out" / "results.json").exists())
+                   rules_override=_override(), has_results=(HERE / "out" / "results.json").exists() or (HERE / "results" / "agent_results.json").exists())
 
 
 @app.post("/api/dataset")
@@ -86,6 +86,8 @@ def progress():
 @app.get("/api/results")
 def results():
     p = HERE / "out" / "results.json"
+    if not p.exists():  # fall back to the committed, agent-labeled results (works with no API key)
+        p = HERE / "results" / "agent_results.json"
     if not p.exists():
         return jsonify(error="no results yet"), 404
     return Response(p.read_text(), mimetype="application/json")

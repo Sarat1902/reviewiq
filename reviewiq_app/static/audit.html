@@ -40,7 +40,7 @@ async function status(){
   ST=await (await fetch('/api/status')).json();
   let b='';
   if(ST.mock_mode) b=`<div class="banner bad"><b>MOCK MODE.</b> Labels come from a simple fake heuristic, not Claude. Use only to test the pipeline; do not draw business conclusions.</div>`;
-  else if(!ST.api_key_set) b=`<div class="banner bad"><b>No API key on the server.</b> Stop the server, set <code>ANTHROPIC_API_KEY</code>, and restart (or start with <code>REVIEWIQ_MOCK=1</code> to test without AI).</div>`;
+  else if(!ST.api_key_set) b=`<div class="banner ${ST.has_results?'':'bad'}"><b>No API key on the server.</b> ${ST.has_results?'Showing saved results below (labeled by Claude agents, no API). The Run button needs a key.':''} To run a fresh audit, stop the server, set <code>ANTHROPIC_API_KEY</code>, and restart (or start with <code>REVIEWIQ_MOCK=1</code> to test without AI).</div>`;
   else b=`<div class="banner ok">API key detected. Model: <code>${esc(ST.model)}</code></div>`;
   $('banner').innerHTML=b;
   const d=ST.dataset; $('ds').innerHTML=`Dataset: <b>${esc(d.name)}</b> — ${d.rows.toLocaleString()} reviews, ${d.rows_with_text.toLocaleString()} with text. <input type="file" id="up" accept=".csv"> <span class="sub">(upload replaces the dataset)</span>`;
