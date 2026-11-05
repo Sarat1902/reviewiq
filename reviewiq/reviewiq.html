@@ -93,8 +93,6 @@ details summary{cursor:pointer;font-weight:600} code{background:#eef0f3;padding:
     <div id="reviews"></div><div class="pager"><button class="ghost" id="prev">‹ Prev</button><span id="pg"></span><button class="ghost" id="next">Next ›</button></div>
   </div>
 
-  <div class="card"><h2>Data quality (computed from the loaded file)</h2><div id="dq"></div></div>
-
   <div class="card"><details><summary>Methodology, keyword rules and limitations</summary><div id="method" style="margin-top:10px"></div></details></div>
 </div>
 
@@ -28464,7 +28462,7 @@ function render(){
 
   insights(F,cs,n,avg);
   explorer(F);
-  dqPanel(); methodPanel();
+  methodPanel();
 }
 
 function insights(F,cs,n,avg){
@@ -28513,23 +28511,6 @@ function explorer(F){
   $("prev").disabled=state.page<=0; $("next").disabled=state.page>=pages-1;
 }
 
-function dqPanel(){
-  const q=META.dq, m=META;
-  const miss=m.hdr.map((h,idx)=>{ let c=0; return h; });
-  $("dq").innerHTML=`<table>
-  <tr><th>Check</th><th>Result</th></tr>
-  <tr><td>Columns found (${m.hdr.length})</td><td>${m.hdr.map(h=>`<code>${esc(h||"(unnamed index)")}</code>`).join(" ")}</td></tr>
-  <tr><td>Data rows in file</td><td>${fmt(q.rawRows)}</td></tr>
-  <tr><td>Rows used (valid 1–5 rating)</td><td>${fmt(m.total)} (${fmt(q.badRating)} excluded for missing/invalid rating)</td></tr>
-  <tr><td>Rows with wrong number of fields</td><td>${fmt(q.badWidth)}</td></tr>
-  <tr><td>Missing review text</td><td>${fmt(q.missingText)} (${pct(q.missingText,m.total)}) — included in rating metrics, excluded from keyword analysis</td></tr>
-  <tr><td>Missing title</td><td>${m.col.title>=0?fmt(q.missingTitle)+" ("+pct(q.missingTitle,m.total)+")":"no title column"}</td></tr>
-  <tr><td>Missing recommendation flag</td><td>${m.col.rec>=0?fmt(q.missingRec):"no column"}</td></tr>
-  <tr><td>Missing department</td><td>${m.col.dept>=0?fmt(q.missingDept):"no column"}</td></tr>
-  <tr><td>Duplicate review texts</td><td>${fmt(q.dupText)}</td></tr>
-  <tr><td>Fields NOT in this file</td><td>${["price","revenue","sales","return"].map(w=>`<code>${w}</code>`).join(" ")} — unless your upload has them, none are used.</td></tr></table>
-  <div class="sub" style="margin-top:8px">Known quirks of the Kaggle original: the first column is an unnamed row index; the division name "Initmates" is a misspelling in the source data (shown as-is); text is lowercase-heavy and informal.${m.sample?" In this built-in sample, Drive's text export added backslash escapes (e.g. <code>\\!</code>), which ReviewIQ strips before analysis.":""}</div>`;
-}
 function methodPanel(){
   $("method").innerHTML=`<p><b>Sentiment (baseline):</b> 4–5★ positive, 3★ neutral, 1–2★ negative. It is derived only from the star rating. It is <b>not</b> a text-sentiment model and is not verified against what reviewers wrote.</p>
   <p><b>Complaint categories:</b> case-insensitive substring match of the phrases below against title + review text. "${esc(OTHER)}" = 1–2★ review with text matching none of the rules. Phrases are deliberately broad, so some matches are false positives (e.g. "heavy" or "tight" used positively).</p>
