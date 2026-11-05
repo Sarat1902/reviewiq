@@ -1,0 +1,1295 @@
+{
+ "rule_accuracy": [
+  {
+   "category": "Sizing & fit",
+   "rule_flagged_in_sample": 150,
+   "ai_confirmed": 114,
+   "precision": 0.574,
+   "ai_flagged_in_sample": 270,
+   "recall": 0.553
+  },
+  {
+   "category": "Quality",
+   "rule_flagged_in_sample": 117,
+   "ai_confirmed": 61,
+   "precision": 0.313,
+   "ai_flagged_in_sample": 101,
+   "recall": 0.703
+  },
+  {
+   "category": "Comfort",
+   "rule_flagged_in_sample": 64,
+   "ai_confirmed": 17,
+   "precision": 0.203,
+   "ai_flagged_in_sample": 25,
+   "recall": 0.783
+  },
+  {
+   "category": "Price & value",
+   "rule_flagged_in_sample": 17,
+   "ai_confirmed": 13,
+   "precision": 0.747,
+   "ai_flagged_in_sample": 26,
+   "recall": 0.646
+  }
+ ],
+ "weak_keywords": [
+  {
+   "category": "Comfort",
+   "keyword": "bulky",
+   "hits": 4,
+   "confirmed": 0,
+   "precision": 0.0,
+   "false_positive_examples": [
+    {
+     "id": 5015,
+     "text": "I thought this would be a cute business attire skirt. i hate to say it, but i felt like it flared out as if i were amelia bedelia or some whacky children's book character and not retailer. the fabric made it look bulky. i sadly had to return it."
+    },
+    {
+     "id": 4937,
+     "text": "I love finding unique retailer pieces that don't require dry cleaning. i was excited to find this shirt, but it's not flattering. the bottom hem is a little tight, which makes the rest of the shirt look bulky. perhaps it would work better on people who have narrow hips. i also didn't like the pink t"
+    }
+   ]
+  },
+  {
+   "category": "Quality",
+   "keyword": "tore",
+   "hits": 33,
+   "confirmed": 4,
+   "precision": 0.121,
+   "false_positive_examples": [
+    {
+     "id": 4430,
+     "text": "This is a great dress, both in design and comfort. the material is very soft and warm. yet it is also very stylish, and can be dressed up with big necklaces, a belt, and boots. the stylist in the store mentioned wearing it with a vest. it is a great piece that has so many possibilities. i bought it "
+    },
+    {
+     "id": 1803,
+     "text": "Just picked this up in black in the store. on the hanger it looks like just another v-neck tank, but it is quite flattering on. however, the v-neck is quite exaggerated and loose, i will be pinning it so it doesn't sag open. :)"
+    }
+   ]
+  },
+  {
+   "category": "Comfort",
+   "keyword": "rough",
+   "hits": 24,
+   "confirmed": 3,
+   "precision": 0.125,
+   "false_positive_examples": [
+    {
+     "id": 4856,
+     "text": "The skiers, cats, and puffin patterns are adorable and i was very tempted to keep the shirts just for the patterns. unfortunately, the fit was awful. i am short and need to highlight my waist and this shirt did the opposite. the skier fabric is also see-through. the tenting issue could be fixed if y"
+    },
+    {
+     "id": 16680,
+     "text": "I was excited to receive this tunic in the red (more of a rose color) yet so disappointed to find out how large it runs. my usual size with retailer is a small (sometimes, xs). after reading through the reviews, i ordered an xs and even the xs is too big -- just too much fabric. unfortunately, the x"
+    }
+   ]
+  },
+  {
+   "category": "Quality",
+   "keyword": "seam",
+   "hits": 13,
+   "confirmed": 3,
+   "precision": 0.231,
+   "false_positive_examples": [
+    {
+     "id": 14792,
+     "text": "The small, zipped and laid flat, measures 16\" across at the bottom of the armholes, 11\" at the waist and 18\" from shoulder seam to bottom edge. it's too small for a size 0, and not by just a little! too bad, because it really is very pretty."
+    },
+    {
+     "id": 11386,
+     "text": "These pants are perfect! they are amazingly comfortable and soft - i could wear them all the time. i'm 5'2\" and have been looking for shorter jeans to wear with ankle booties, which has been pretty tough. i ordered 29 petite and the description said the inseam would be 24\". i don't know if that's tr"
+    }
+   ]
+  },
+  {
+   "category": "Comfort",
+   "keyword": "itch",
+   "hits": 14,
+   "confirmed": 4,
+   "precision": 0.286,
+   "false_positive_examples": [
+    {
+     "id": 716,
+     "text": "I love this sweater! it is true to size and not itchy at all. i am 5'5\" and i bought the small. other reviews said it wasn't as long as it looks pictures but it is the same length on me as it shows on the model. you can wear this with so many things! i can't wait for fall so i can wear it."
+    },
+    {
+     "id": 7242,
+     "text": "The embroidery on the side is cute, and they're nice and airy for hot days. however, the stitching on the legs unraveled after only two washes. also, they're extremely long; i'm 5'7 and had to take them up around 3 inches."
+    }
+   ]
+  },
+  {
+   "category": "Sizing & fit",
+   "keyword": "true to size",
+   "hits": 25,
+   "confirmed": 8,
+   "precision": 0.32,
+   "false_positive_examples": [
+    {
+     "id": 716,
+     "text": "I love this sweater! it is true to size and not itchy at all. i am 5'5\" and i bought the small. other reviews said it wasn't as long as it looks pictures but it is the same length on me as it shows on the model. you can wear this with so many things! i can't wait for fall so i can wear it."
+    },
+    {
+     "id": 5557,
+     "text": "This dress was overall cute, but you have to have an olive/darker complexion or a nice tan to really pull it off because it is such a pale pink. i'm very fare, but normally can do light punks, but this one just clashed. it does run pretty true to size. if you're on the edge between a smaller or bigg"
+    }
+   ]
+  },
+  {
+   "category": "Price & value",
+   "keyword": "expensive",
+   "hits": 3,
+   "confirmed": 1,
+   "precision": 0.333,
+   "false_positive_examples": [
+    {
+     "id": 9264,
+     "text": "The blouse is lovely - but after washing it exactly as specified, it shrank more than a full size. this is an expensive hand-me-down for my daughter..."
+    },
+    {
+     "id": 3928,
+     "text": "This top is very pretty and looks expensive and as pictured\nnice pattern and could be dressed up or down\nthe gathered neck is beautiful and has a bit if a stretch \nhowever, the back of the top has strange bat wing-like design element that seem unnecessary and distract from the elegance of the rest i"
+    }
+   ]
+  },
+  {
+   "category": "Quality",
+   "keyword": "hole",
+   "hits": 11,
+   "confirmed": 4,
+   "precision": 0.364,
+   "false_positive_examples": [
+    {
+     "id": 5063,
+     "text": "Everybody else is correct. the dress is adorable but the fit is weird. i am usually a size 2 (134lb, 34 c) but got the 4 based on the reviews. the waist fits perfect, the top is huge, especially the armholes. if i get a size 2 then the waist will be too tight. however, the dress is so cute i am cons"
+    },
+    {
+     "id": 14792,
+     "text": "The small, zipped and laid flat, measures 16\" across at the bottom of the armholes, 11\" at the waist and 18\" from shoulder seam to bottom edge. it's too small for a size 0, and not by just a little! too bad, because it really is very pretty."
+    }
+   ]
+  }
+ ],
+ "suggested_keywords": [
+  {
+   "category": "Sizing & fit",
+   "phrase": "it is huge",
+   "reviews_with_phrase": 4,
+   "ai_agrees": 4,
+   "precision": 1.0
+  },
+  {
+   "category": "Sizing & fit",
+   "phrase": "it ran large",
+   "reviews_with_phrase": 3,
+   "ai_agrees": 3,
+   "precision": 1.0
+  },
+  {
+   "category": "Sizing & fit",
+   "phrase": "it was huge",
+   "reviews_with_phrase": 3,
+   "ai_agrees": 3,
+   "precision": 1.0
+  },
+  {
+   "category": "Sizing & fit",
+   "phrase": "really unflattering",
+   "reviews_with_phrase": 2,
+   "ai_agrees": 2,
+   "precision": 1.0
+  },
+  {
+   "category": "Comfort",
+   "phrase": "the fabric is very thick",
+   "reviews_with_phrase": 2,
+   "ai_agrees": 2,
+   "precision": 1.0
+  },
+  {
+   "category": "Quality",
+   "phrase": "the fabric is very thin",
+   "reviews_with_phrase": 2,
+   "ai_agrees": 2,
+   "precision": 1.0
+  },
+  {
+   "category": "Sizing & fit",
+   "phrase": "looked more like a maternity top",
+   "reviews_with_phrase": 2,
+   "ai_agrees": 2,
+   "precision": 1.0
+  }
+ ],
+ "unverified_evidence_count": 0,
+ "other_negative": {
+  "n_in_sample": 100,
+  "ai_category_counts": {
+   "Sizing & fit": 64,
+   "Other": 39,
+   "Quality": 20,
+   "Price & value": 4,
+   "Comfort": 3
+  },
+  "examples": [
+   {
+    "id": 16738,
+    "rating": 2,
+    "text": "I bought this suit based on the great reviews. i was so bummed when i tried it on. the top fit so well but the bottom kept bunching up. my torso is on the longer side so maybe that's why the bottoms keep coming up. every time i pulled the shorts down, the top would come down too, and vice versa. i a",
+    "ai": [
+     "Sizing & fit: the bottom kept bunching up"
+    ]
+   },
+   {
+    "id": 5286,
+    "rating": 2,
+    "text": "I had this in my cart for a week before i took the plunge, because i thought it would make the cutest boho statement piece that could go from beach to casual evening outings. i'm 5'9\", so i got the m/l to ensure length. maybe that was wrong? if the \"laid flat width\" was included maybe that would hav",
+    "ai": [
+     "Sizing & fit: looked like a potato sack"
+    ]
+   },
+   {
+    "id": 15546,
+    "rating": 1,
+    "text": "Agree with other poster. this shirt runs very big. i'm all for a flowy, shirt that hides my belly but this is just a tent. i'll be retuning it.",
+    "ai": [
+     "Sizing & fit: this shirt runs very big"
+    ]
+   },
+   {
+    "id": 17205,
+    "rating": 2,
+    "text": "I bought a petite medium and the length was right, but it fit like a potato sack. it was quite comfortable, and didn't look completely terrible from the front, but from the side, it was terribly unflattering. when i tried it on my boyfriend saw it and said it looked like i was wearing a nightie. i d",
+    "ai": [
+     "Sizing & fit: it fit like a potato sack"
+    ]
+   },
+   {
+    "id": 12153,
+    "rating": 2,
+    "text": "I usually buy a pair of these kind of pants every year from this brand. they are lightweight, sturdy and very flattering to my curvier body. this brand can run big, so i usually buy a size 2 rather than my normal size 4. i was going to wait it out and let someone else try them first, but then i cave",
+    "ai": [
+     "Sizing & fit: they are bigger than ever"
+    ]
+   },
+   {
+    "id": 11673,
+    "rating": 2,
+    "text": "I was so excited to try these on at my local retailer. i'm so glad i did before i ordered them online because i found the fit to be totally off. the pants bulged around my hips and looked very awkward. they were also not as soft as i expected them to be.",
+    "ai": [
+     "Sizing & fit: the pants bulged around my hips",
+     "Comfort: not as soft as i expected"
+    ]
+   },
+   {
+    "id": 15208,
+    "rating": 1,
+    "text": "I love this outfit so much and bought the skirt pictured with the top on the model in high hopes my quest for the perfect date night outfit would be ended. not so. for starters the top is much more of a beige in person. a horrible unflattering color that few can get away with successfully. secondly ",
+    "ai": [
+     "Other: much more of a beige in person",
+     "Sizing & fit: it billows and bunches all over the place"
+    ]
+   },
+   {
+    "id": 890,
+    "rating": 1,
+    "text": "I loved the photo of this dress. upon examination of the dress (and trying it on) after receiving in the mail, the dress shown online is nothing like the dress i received save for the pattern. the dress i received has a side zip as well as a belt and no pleats on the top. the bottom is also cut stra",
+    "ai": [
+     "Other: nothing like the dress i received"
+    ]
+   },
+   {
+    "id": 4147,
+    "rating": 2,
+    "text": "I was so looking forward to wearing these pants on an upcoming trip. i already had my outfits planned! when these pants arrived, however, they were very different from those shown in the pictures online. firstly, the pants are, in actuality, quite cropped. i am 5'9-- the model in the pictures is at ",
+    "ai": [
+     "Other: very different from those shown in the pictures",
+     "Sizing & fit: the pants are, in actuality, quite cropped"
+    ]
+   },
+   {
+    "id": 20620,
+    "rating": 2,
+    "text": "I ordered a small from the online shop knowing it would be drapey, but it's much more than drapey. and the front draping looks like halloween costume material - not chic or sophisticated. sadly, i will be returning this top.",
+    "ai": [
+     "Quality: looks like halloween costume material"
+    ]
+   },
+   {
+    "id": 9526,
+    "rating": 2,
+    "text": "When i saw the dress i loved everything about it except the arms made me a little nervous. i ordered it when it went on sale and it turns it the arms are worse then i thought they would be. they are like my grandmother crochet it and accidentally attached my child's dress arms on my dress.",
+    "ai": [
+     "Other: the arms are worse then i thought"
+    ]
+   },
+   {
+    "id": 2676,
+    "rating": 1,
+    "text": "I love the way these shorts fit and look; very comfy, but after laundering one time, the lavender color became blotchy. used regular detergent in gentle cycle and it looks like someone poured bleach on them in random areas & they are unwearable! i have several colors, but the only color that was a p",
+    "ai": [
+     "Quality: the lavender color became blotchy",
+     "Price & value: $58 for one wear was a waste"
+    ]
+   }
+  ]
+ },
+ "department_rates": [
+  {
+   "department": "Tops",
+   "reviews_with_text": 10048,
+   "sample_n": 244,
+   "rules_Sizing & fit": 0.308,
+   "ai_Sizing & fit": 0.328,
+   "rules_Quality": 0.262,
+   "ai_Quality": 0.112,
+   "rules_Comfort": 0.14,
+   "ai_Comfort": 0.02,
+   "rules_Price & value": 0.029,
+   "ai_Price & value": 0.026
+  },
+  {
+   "department": "Dresses",
+   "reviews_with_text": 6145,
+   "sample_n": 133,
+   "rules_Sizing & fit": 0.325,
+   "ai_Sizing & fit": 0.324,
+   "rules_Quality": 0.239,
+   "ai_Quality": 0.08,
+   "rules_Comfort": 0.11,
+   "ai_Comfort": 0.03,
+   "rules_Price & value": 0.028,
+   "ai_Price & value": 0.026
+  },
+  {
+   "department": "Bottoms",
+   "reviews_with_text": 3662,
+   "sample_n": 72,
+   "rules_Sizing & fit": 0.335,
+   "ai_Sizing & fit": 0.371,
+   "rules_Quality": 0.219,
+   "ai_Quality": 0.108,
+   "rules_Comfort": 0.099,
+   "ai_Comfort": 0.102,
+   "rules_Price & value": 0.026,
+   "ai_Price & value": 0.021
+  },
+  {
+   "department": "Intimate",
+   "reviews_with_text": 1653,
+   "sample_n": 28,
+   "rules_Sizing & fit": 0.275,
+   "ai_Sizing & fit": 0.586,
+   "rules_Quality": 0.229,
+   "ai_Quality": 0.089,
+   "rules_Comfort": 0.116,
+   "ai_Comfort": 0.01,
+   "rules_Price & value": 0.036,
+   "ai_Price & value": 0.138
+  },
+  {
+   "department": "Jackets",
+   "reviews_with_text": 1002,
+   "sample_n": 20,
+   "rules_Sizing & fit": 0.307,
+   "ai_Sizing & fit": 0.325,
+   "rules_Quality": 0.223,
+   "ai_Quality": 0.373,
+   "rules_Comfort": 0.146,
+   "ai_Comfort": 0.061,
+   "rules_Price & value": 0.03,
+   "ai_Price & value": 0.032
+  },
+  {
+   "department": "Trend",
+   "reviews_with_text": 118,
+   "sample_n": 3,
+   "rules_Sizing & fit": 0.39,
+   "ai_Sizing & fit": null,
+   "rules_Quality": 0.161,
+   "ai_Quality": null,
+   "rules_Comfort": 0.186,
+   "ai_Comfort": null,
+   "rules_Price & value": 0.068,
+   "ai_Price & value": null
+  },
+  {
+   "department": "(missing)",
+   "reviews_with_text": 13,
+   "sample_n": 0,
+   "rules_Sizing & fit": 0.231,
+   "ai_Sizing & fit": null,
+   "rules_Quality": 0.077,
+   "ai_Quality": null,
+   "rules_Comfort": 0.0,
+   "ai_Comfort": null,
+   "rules_Price & value": 0.0,
+   "ai_Price & value": null
+  }
+ ],
+ "rating_vs_text_sentiment": {
+  "1": {
+   "n": 100,
+   "positive": 0.0,
+   "neutral": 0.0,
+   "negative": 0.83,
+   "mixed": 0.17,
+   "with_complaint": 1.0
+  },
+  "2": {
+   "n": 100,
+   "positive": 0.0,
+   "neutral": 0.0,
+   "negative": 0.69,
+   "mixed": 0.31,
+   "with_complaint": 1.0
+  },
+  "3": {
+   "n": 100,
+   "positive": 0.02,
+   "neutral": 0.01,
+   "negative": 0.37,
+   "mixed": 0.6,
+   "with_complaint": 0.98
+  },
+  "4": {
+   "n": 100,
+   "positive": 0.44,
+   "neutral": 0.03,
+   "negative": 0.03,
+   "mixed": 0.5,
+   "with_complaint": 0.71
+  },
+  "5": {
+   "n": 100,
+   "positive": 0.92,
+   "neutral": 0.0,
+   "negative": 0.01,
+   "mixed": 0.07,
+   "with_complaint": 0.2
+  }
+ },
+ "note_three_star": {
+  "n": 100,
+  "positive": 0.02,
+  "neutral": 0.01,
+  "negative": 0.37,
+  "mixed": 0.6,
+  "with_complaint": 0.98
+ },
+ "spot_check": {
+  "Sizing & fit": {
+   "rules_yes_ai_no": [
+    {
+     "id": 716,
+     "rating": 5,
+     "text": "I love this sweater! it is true to size and not itchy at all. i am 5'5\" and i bought the small. other reviews said it wasn't as long as it looks pictures but it is the same length on me as it shows on the model. you can wear this with so many things! i can't wait for fall so i can wear it.",
+     "rule_hits": {
+      "Sizing & fit": [
+       "true to size"
+      ],
+      "Comfort": [
+       "itchy",
+       "itch"
+      ]
+     },
+     "ai": []
+    },
+    {
+     "id": 9114,
+     "rating": 5,
+     "text": "I love this jacket. i have not worn it yet, as the weather is still very warm, but i am looking forward to wearing this a lot this fall. the cropped cut is very flattering and the vegan leather very soft, i followed the other reviews and ordered one size up and it;s perfect. i am normally a size 4 and went with he medium. the plum color is quite ne",
+     "rule_hits": {
+      "Sizing & fit": [
+       "size up"
+      ],
+      "Quality": [
+       "threads"
+      ]
+     },
+     "ai": [
+      "Quality: quite a few long threads around the lining"
+     ]
+    },
+    {
+     "id": 5557,
+     "rating": 4,
+     "text": "This dress was overall cute, but you have to have an olive/darker complexion or a nice tan to really pull it off because it is such a pale pink. i'm very fare, but normally can do light punks, but this one just clashed. it does run pretty true to size. if you're on the edge between a smaller or bigger size, i recommend the smaller size however. hop",
+     "rule_hits": {
+      "Sizing & fit": [
+       "true to size"
+      ]
+     },
+     "ai": [
+      "Other: this one just clashed"
+     ]
+    },
+    {
+     "id": 2253,
+     "rating": 2,
+     "text": "I splurged on this pajama set for myself and now regret it. even though the design is adorable, the fabric contains acrylic and the knitted fairisle part started pilling within the first week of wear. after a month and a couple washes, it looks horrible, and the fleece part is looking a little grungy as well. so so disappointed. the top is intentio",
+     "rule_hits": {
+      "Sizing & fit": [
+       "sized down"
+      ],
+      "Quality": [
+       "pilling",
+       "pills"
+      ]
+     },
+     "ai": [
+      "Quality: started pilling within the first week of wear",
+      "Price & value: splurged on this pajama set for myself"
+     ]
+    },
+    {
+     "id": 13448,
+     "rating": 5,
+     "text": "This coat is so gorgeous, it's true to size, fits perfectly, warm and flattering.",
+     "rule_hits": {
+      "Sizing & fit": [
+       "true to size"
+      ]
+     },
+     "ai": []
+    },
+    {
+     "id": 11386,
+     "rating": 5,
+     "text": "These pants are perfect! they are amazingly comfortable and soft - i could wear them all the time. i'm 5'2\" and have been looking for shorter jeans to wear with ankle booties, which has been pretty tough. i ordered 29 petite and the description said the inseam would be 24\". i don't know if that's true since they fall right at my ankle and usually t",
+     "rule_hits": {
+      "Sizing & fit": [
+       "too big"
+      ],
+      "Quality": [
+       "seam"
+      ]
+     },
+     "ai": []
+    },
+    {
+     "id": 7658,
+     "rating": 5,
+     "text": "I love the colors. originally purchased a large for my broad shoulders and it was too big and too long for 5'4\". exchanged it for a petit medium and it fits great. will have to wait for cooler days to wear it since it is a heavy cotton and the weather is still very hot intexas.",
+     "rule_hits": {
+      "Sizing & fit": [
+       "too big",
+       "too long"
+      ],
+      "Comfort": [
+       "heavy"
+      ]
+     },
+     "ai": []
+    },
+    {
+     "id": 3137,
+     "rating": 5,
+     "text": "Lovely drape and design. true to size. more of a muted crimson/brick color.",
+     "rule_hits": {
+      "Sizing & fit": [
+       "true to size"
+      ]
+     },
+     "ai": []
+    }
+   ],
+   "rules_no_ai_yes": [
+    {
+     "id": 16738,
+     "rating": 2,
+     "text": "I bought this suit based on the great reviews. i was so bummed when i tried it on. the top fit so well but the bottom kept bunching up. my torso is on the longer side so maybe that's why the bottoms keep coming up. every time i pulled the shorts down, the top would come down too, and vice versa. i am 5'5 and 120lbs and bought a 2 which is my normal",
+     "rule_hits": {},
+     "ai": [
+      "Sizing & fit: the bottom kept bunching up"
+     ]
+    },
+    {
+     "id": 17170,
+     "rating": 3,
+     "text": "I thought this was so cute online, sweet and feminine, but when it arrived and i tried it on in my usual 12p i felt like i had just stepped back into freshman year of highschool - it is very early 90s - not the bohemian i was going for. it is also very high waisted, even for my little 5'1 frame. i truly felt like they pulled this out of someone's c",
+     "rule_hits": {},
+     "ai": [
+      "Other: not the bohemian i was going for",
+      "Sizing & fit: it is also very high waisted"
+     ]
+    },
+    {
+     "id": 5286,
+     "rating": 2,
+     "text": "I had this in my cart for a week before i took the plunge, because i thought it would make the cutest boho statement piece that could go from beach to casual evening outings. i'm 5'9\", so i got the m/l to ensure length. maybe that was wrong? if the \"laid flat width\" was included maybe that would have been more helpful, but this thing was massive an",
+     "rule_hits": {},
+     "ai": [
+      "Sizing & fit: looked like a potato sack"
+     ]
+    },
+    {
+     "id": 5812,
+     "rating": 3,
+     "text": "I finally ordered this at this incredible mark downed price...but i see why. it is cute, but serious size issues, i have a bust but smaller everywhere else but i did order up because of it being a jumpsuit...i would have needed 6\" more to even zip the top part! i have many trendy jumpsuits in my closet and this is a first! if you are flat chested y",
+     "rule_hits": {},
+     "ai": [
+      "Sizing & fit: serious size issues"
+     ]
+    },
+    {
+     "id": 21784,
+     "rating": 3,
+     "text": "I loved this top when i saw it online, and i still love the idea of it. unfortunately, the execution of the design fell short. i'm 5'4 w/ a long lean torso. i ordered my usual small, and the arms on the shirt were so long! b/c of the way the sides of the top cut up and my 34 d chest, i don't think a petite would work for me. such a cute top, but it",
+     "rule_hits": {},
+     "ai": [
+      "Sizing & fit: the arms on the shirt were so long"
+     ]
+    },
+    {
+     "id": 5015,
+     "rating": 1,
+     "text": "I thought this would be a cute business attire skirt. i hate to say it, but i felt like it flared out as if i were amelia bedelia or some whacky children's book character and not retailer. the fabric made it look bulky. i sadly had to return it.",
+     "rule_hits": {
+      "Comfort": [
+       "bulky"
+      ]
+     },
+     "ai": [
+      "Sizing & fit: it flared out",
+      "Quality: the fabric made it look bulky"
+     ]
+    },
+    {
+     "id": 6483,
+     "rating": 3,
+     "text": "This jacket is very cozy but i had to send it back. i think it will be great on a taller person.",
+     "rule_hits": {},
+     "ai": [
+      "Sizing & fit: this product adds volume."
+     ]
+    },
+    {
+     "id": 15546,
+     "rating": 1,
+     "text": "Agree with other poster. this shirt runs very big. i'm all for a flowy, shirt that hides my belly but this is just a tent. i'll be retuning it.",
+     "rule_hits": {},
+     "ai": [
+      "Sizing & fit: this shirt runs very big"
+     ]
+    }
+   ]
+  },
+  "Quality": {
+   "rules_yes_ai_no": [
+    {
+     "id": 5063,
+     "rating": 3,
+     "text": "Everybody else is correct. the dress is adorable but the fit is weird. i am usually a size 2 (134lb, 34 c) but got the 4 based on the reviews. the waist fits perfect, the top is huge, especially the armholes. if i get a size 2 then the waist will be too tight. however, the dress is so cute i am considering taking it for alterations and keeping it. ",
+     "rule_hits": {
+      "Sizing & fit": [
+       "too tight"
+      ],
+      "Quality": [
+       "hole"
+      ]
+     },
+     "ai": [
+      "Sizing & fit: the top is huge, especially the armholes"
+     ]
+    },
+    {
+     "id": 4430,
+     "rating": 5,
+     "text": "This is a great dress, both in design and comfort. the material is very soft and warm. yet it is also very stylish, and can be dressed up with big necklaces, a belt, and boots. the stylist in the store mentioned wearing it with a vest. it is a great piece that has so many possibilities. i bought it in navy. thank you retailer!!",
+     "rule_hits": {
+      "Quality": [
+       "tore"
+      ]
+     },
+     "ai": []
+    },
+    {
+     "id": 1803,
+     "rating": 4,
+     "text": "Just picked this up in black in the store. on the hanger it looks like just another v-neck tank, but it is quite flattering on. however, the v-neck is quite exaggerated and loose, i will be pinning it so it doesn't sag open. :)",
+     "rule_hits": {
+      "Quality": [
+       "tore"
+      ]
+     },
+     "ai": [
+      "Sizing & fit: the v-neck is quite exaggerated and loose"
+     ]
+    },
+    {
+     "id": 14792,
+     "rating": 1,
+     "text": "The small, zipped and laid flat, measures 16\" across at the bottom of the armholes, 11\" at the waist and 18\" from shoulder seam to bottom edge. it's too small for a size 0, and not by just a little! too bad, because it really is very pretty.",
+     "rule_hits": {
+      "Sizing & fit": [
+       "too small"
+      ],
+      "Quality": [
+       "hole",
+       "seam"
+      ]
+     },
+     "ai": [
+      "Sizing & fit: it's too small for a size 0"
+     ]
+    },
+    {
+     "id": 13064,
+     "rating": 5,
+     "text": "Tried it on in store and had to have it. so soft and easy to throw on. i'm 5'6\" and it hits at the knee. i usually wear an xs or small in tops and the xs fit great.",
+     "rule_hits": {
+      "Quality": [
+       "tore"
+      ]
+     },
+     "ai": []
+    },
+    {
+     "id": 11386,
+     "rating": 5,
+     "text": "These pants are perfect! they are amazingly comfortable and soft - i could wear them all the time. i'm 5'2\" and have been looking for shorter jeans to wear with ankle booties, which has been pretty tough. i ordered 29 petite and the description said the inseam would be 24\". i don't know if that's true since they fall right at my ankle and usually t",
+     "rule_hits": {
+      "Sizing & fit": [
+       "too big"
+      ],
+      "Quality": [
+       "seam"
+      ]
+     },
+     "ai": []
+    },
+    {
+     "id": 15812,
+     "rating": 2,
+     "text": "I love the design, that's why i'm going back for a smaller size. i bought a medium and that size was made for someone 50 lbs heavier than i. usually i'm good at choosing my size online, but not today. if you are curvy and round like me still go for a smaller size because this dress has a lot if room. also i wish more clothes would come into the sto",
+     "rule_hits": {
+      "Quality": [
+       "tore"
+      ]
+     },
+     "ai": [
+      "Sizing & fit: made for someone 50 lbs heavier"
+     ]
+    },
+    {
+     "id": 5493,
+     "rating": 5,
+     "text": "I found this in-store when looking for a dressy, slightly boho dress for an upcoming wedding. i'm really happy with it -- the a-line cut disguises some recently gained extra pounds but it doesn't feel like i'm hiding in a muumuu because the shoulders and chest are relatively fitted. the flowy hemline offsets the short length (maybe 4-5\" above the k",
+     "rule_hits": {
+      "Quality": [
+       "tore"
+      ]
+     },
+     "ai": []
+    }
+   ],
+   "rules_no_ai_yes": [
+    {
+     "id": 5015,
+     "rating": 1,
+     "text": "I thought this would be a cute business attire skirt. i hate to say it, but i felt like it flared out as if i were amelia bedelia or some whacky children's book character and not retailer. the fabric made it look bulky. i sadly had to return it.",
+     "rule_hits": {
+      "Comfort": [
+       "bulky"
+      ]
+     },
+     "ai": [
+      "Sizing & fit: it flared out",
+      "Quality: the fabric made it look bulky"
+     ]
+    },
+    {
+     "id": 3833,
+     "rating": 4,
+     "text": "I have 7 pair of pilcro denim shorts from retailer and for some reason the colored ones (white, yellow, pink) hold their shape but the denim blue completely stretch out. i went down a size in these and they still stretch to the point of sagging. i really want the black ones...hoping they don't do it too.",
+     "rule_hits": {},
+     "ai": [
+      "Quality: the denim blue completely stretch out"
+     ]
+    },
+    {
+     "id": 20620,
+     "rating": 2,
+     "text": "I ordered a small from the online shop knowing it would be drapey, but it's much more than drapey. and the front draping looks like halloween costume material - not chic or sophisticated. sadly, i will be returning this top.",
+     "rule_hits": {},
+     "ai": [
+      "Quality: looks like halloween costume material"
+     ]
+    },
+    {
+     "id": 2676,
+     "rating": 1,
+     "text": "I love the way these shorts fit and look; very comfy, but after laundering one time, the lavender color became blotchy. used regular detergent in gentle cycle and it looks like someone poured bleach on them in random areas & they are unwearable! i have several colors, but the only color that was a problem is the lavender. $58 for one wear was a was",
+     "rule_hits": {},
+     "ai": [
+      "Quality: the lavender color became blotchy",
+      "Price & value: $58 for one wear was a waste"
+     ]
+    },
+    {
+     "id": 17774,
+     "rating": 2,
+     "text": "Loved the fit and colors, but the fabric is very thin and see-thru. i tried a nude cami underneath and the cami was completely visible. it did not look appropriate for anything that i wanted to wear the top to.",
+     "rule_hits": {},
+     "ai": [
+      "Quality: the fabric is very thin and see-thru"
+     ]
+    },
+    {
+     "id": 3332,
+     "rating": 1,
+     "text": "I do not understand all the great reviews but that goes to show everyone likes different things! the jacket looks great in the pictures but in person, it just looks awful! gray is one of my favorite colors but this color is so drab and the material looks old and worn. it definitely has a grunge look to it and overall, it is just a wrinkly mess. ano",
+     "rule_hits": {},
+     "ai": [
+      "Quality: the material looks old and worn",
+      "Other: this color is so drab"
+     ]
+    },
+    {
+     "id": 20183,
+     "rating": 1,
+     "text": "This is a cute top but i wore it for around 5 hours and lo and behold i had smurf skin. i did not sweat in it but the color transferred to my underarm area and bra and it did not come off in the shower!! i guess it's going to have to wear off. thank goodness it was not a hot day!! i hope that i can return it.",
+     "rule_hits": {},
+     "ai": [
+      "Quality: the color transferred to my underarm area"
+     ]
+    },
+    {
+     "id": 9957,
+     "rating": 3,
+     "text": "I just received these jeans and the fit it good. but they smell like moth balls and i have washed them twice already. i hope it will go away, otherwise i wasted $100.",
+     "rule_hits": {},
+     "ai": [
+      "Quality: they smell like moth balls"
+     ]
+    }
+   ]
+  },
+  "Comfort": {
+   "rules_yes_ai_no": [
+    {
+     "id": 5015,
+     "rating": 1,
+     "text": "I thought this would be a cute business attire skirt. i hate to say it, but i felt like it flared out as if i were amelia bedelia or some whacky children's book character and not retailer. the fabric made it look bulky. i sadly had to return it.",
+     "rule_hits": {
+      "Comfort": [
+       "bulky"
+      ]
+     },
+     "ai": [
+      "Sizing & fit: it flared out",
+      "Quality: the fabric made it look bulky"
+     ]
+    },
+    {
+     "id": 716,
+     "rating": 5,
+     "text": "I love this sweater! it is true to size and not itchy at all. i am 5'5\" and i bought the small. other reviews said it wasn't as long as it looks pictures but it is the same length on me as it shows on the model. you can wear this with so many things! i can't wait for fall so i can wear it.",
+     "rule_hits": {
+      "Sizing & fit": [
+       "true to size"
+      ],
+      "Comfort": [
+       "itchy",
+       "itch"
+      ]
+     },
+     "ai": []
+    },
+    {
+     "id": 14408,
+     "rating": 1,
+     "text": "Generally, i find sizing at retailer to be very consistent, so i ordered this dress in the same size that i order all of my other retailer dresses. the bust was way to small. so i had to go and return this and have the next size up shipped to me. it's till way too small! in addition, the shipping was terrible - the dress was just dumped into a bag ",
+     "rule_hits": {
+      "Sizing & fit": [
+       "too small",
+       "size up",
+       "sizing"
+      ],
+      "Quality": [
+       "defect",
+       "defective"
+      ],
+      "Comfort": [
+       "irritat"
+      ],
+      "Price & value": [
+       "not worth"
+      ]
+     },
+     "ai": [
+      "Sizing & fit: the bust was way to small",
+      "Other: the shipping was terrible",
+      "Quality: the right strap was defective"
+     ]
+    },
+    {
+     "id": 4856,
+     "rating": 2,
+     "text": "The skiers, cats, and puffin patterns are adorable and i was very tempted to keep the shirts just for the patterns. unfortunately, the fit was awful. i am short and need to highlight my waist and this shirt did the opposite. the skier fabric is also see-through. the tenting issue could be fixed if you belt the shirt or tuck it in, but it is not ver",
+     "rule_hits": {
+      "Sizing & fit": [
+       "sized up",
+       "baggy"
+      ],
+      "Quality": [
+       "see-through"
+      ],
+      "Comfort": [
+       "rough"
+      ]
+     },
+     "ai": [
+      "Sizing & fit: the fit was awful",
+      "Quality: the skier fabric is also see-through"
+     ]
+    },
+    {
+     "id": 16680,
+     "rating": 3,
+     "text": "I was excited to receive this tunic in the red (more of a rose color) yet so disappointed to find out how large it runs. my usual size with retailer is a small (sometimes, xs). after reading through the reviews, i ordered an xs and even the xs is too big -- just too much fabric. unfortunately, the xxs is sold out and the xs will be returned.",
+     "rule_hits": {
+      "Sizing & fit": [
+       "too big",
+       "runs large"
+      ],
+      "Comfort": [
+       "rough"
+      ]
+     },
+     "ai": [
+      "Sizing & fit: even the xs is too big"
+     ]
+    },
+    {
+     "id": 7242,
+     "rating": 3,
+     "text": "The embroidery on the side is cute, and they're nice and airy for hot days. however, the stitching on the legs unraveled after only two washes. also, they're extremely long; i'm 5'7 and had to take them up around 3 inches.",
+     "rule_hits": {
+      "Quality": [
+       "poor quality",
+       "unravel",
+       "stitching"
+      ],
+      "Comfort": [
+       "itch"
+      ]
+     },
+     "ai": [
+      "Quality: legs unraveled after only two washes",
+      "Sizing & fit: they're extremely long"
+     ]
+    },
+    {
+     "id": 18486,
+     "rating": 5,
+     "text": "Knitted and knotted makes such gorgeous sweaters:  this is bathed in lovely, almost impresssionistic color, and the deep ruffle at the bottom is feminine and flattering.  i adored the way there's enough wrap-around to get cozy in it, as i wore it through my day.  i went with the green in a regular medium, which is my normal size:  size 8, 34f.  the",
+     "rule_hits": {
+      "Comfort": [
+       "rough"
+      ]
+     },
+     "ai": []
+    },
+    {
+     "id": 7658,
+     "rating": 5,
+     "text": "I love the colors. originally purchased a large for my broad shoulders and it was too big and too long for 5'4\". exchanged it for a petit medium and it fits great. will have to wait for cooler days to wear it since it is a heavy cotton and the weather is still very hot intexas.",
+     "rule_hits": {
+      "Sizing & fit": [
+       "too big",
+       "too long"
+      ],
+      "Comfort": [
+       "heavy"
+      ]
+     },
+     "ai": []
+    }
+   ],
+   "rules_no_ai_yes": [
+    {
+     "id": 9836,
+     "rating": 4,
+     "text": "I thought the design was adorable. i ordered up bc of reviews and i am glad i did. i am a size 6 so i ordered a size 8. the upsize is needed so u can get into the top part of the romper. otherwise it would be mission impossible. it's a pain to get on and off as all rompers are but it's soo cute it's worth it. had compliments on it the first day i w",
+     "rule_hits": {},
+     "ai": [
+      "Comfort: it's a pain to get on and off"
+     ]
+    },
+    {
+     "id": 11673,
+     "rating": 2,
+     "text": "I was so excited to try these on at my local retailer. i'm so glad i did before i ordered them online because i found the fit to be totally off. the pants bulged around my hips and looked very awkward. they were also not as soft as i expected them to be.",
+     "rule_hits": {},
+     "ai": [
+      "Sizing & fit: the pants bulged around my hips",
+      "Comfort: not as soft as i expected"
+     ]
+    },
+    {
+     "id": 2543,
+     "rating": 1,
+     "text": "The fabric is very nice on this wrap, but it wears like a blanket.",
+     "rule_hits": {},
+     "ai": [
+      "Comfort: it wears like a blanket"
+     ]
+    },
+    {
+     "id": 23455,
+     "rating": 4,
+     "text": "The fabric is very thick and textured almost like upholstery and has no give to it.  the zipper is a little tricky to get all the way up because of the fabric thickness. i looks cute and holds its shape. it may run a touch small because of the fabric. the colors are great though and i really like it.",
+     "rule_hits": {},
+     "ai": [
+      "Comfort: has no give to it",
+      "Other: the zipper is a little tricky"
+     ]
+    },
+    {
+     "id": 14600,
+     "rating": 1,
+     "text": "This dress didn't work for me at all. i'm 6ft tall, 160lb, i usually wear size l 8/10, but based on the reviews i ordered an m. the material of this dress is very soft and fuzzy, color is about the same as pictured, also length is appropriate. dress is very thick and warm, the fabric however has no stretch at all, dress is very specious and shapele",
+     "rule_hits": {
+      "Sizing & fit": [
+       "runs large"
+      ]
+     },
+     "ai": [
+      "Sizing & fit: dress is very specious and shapeless",
+      "Comfort: dress is very thick and warm"
+     ]
+    },
+    {
+     "id": 15396,
+     "rating": 4,
+     "text": "Great dress, nicely structured, but the fabric is very thick and since it's lined, it's a very \"warm\" dress. not something you would wear in the spring, especially in the summer. ordered in petite, so hem length was perfect on me (i'm 5').",
+     "rule_hits": {},
+     "ai": [
+      "Comfort: the fabric is very thick"
+     ]
+    },
+    {
+     "id": 18241,
+     "rating": 2,
+     "text": "I love love love this print and had to have it when retailer had their 25% off sale. i think regular price is way too much for this dress as the dress isn't even silk or a better material. but once i got this i was so disappointed, i ordered my usual size and it was just a balloon/tent on me. i felt like i was wearing a maternity dress. plus the ru",
+     "rule_hits": {},
+     "ai": [
+      "Price & value: regular price is way too much",
+      "Sizing & fit: it was just a balloon/tent on me",
+      "Comfort: grazing my neck and chin"
+     ]
+    },
+    {
+     "id": 7496,
+     "rating": 3,
+     "text": "Ordered my regular size large and the fit was a snug around my hips when snapped. i didn't plan on wearing it that way so that wasn't a deal breaker for me. but because i have a larger bust i felt the padding added pounds and lots of width to my frame. i also had the same issues with coloring as other reviewers. and lastly, the collar is really hig",
+     "rule_hits": {},
+     "ai": [
+      "Sizing & fit: the padding added pounds and lots of width",
+      "Comfort: the collar is really high",
+      "Other: same issues with coloring as other reviewers"
+     ]
+    }
+   ]
+  },
+  "Price & value": {
+   "rules_yes_ai_no": [
+    {
+     "id": 9264,
+     "rating": 2,
+     "text": "The blouse is lovely - but after washing it exactly as specified, it shrank more than a full size. this is an expensive hand-me-down for my daughter...",
+     "rule_hits": {
+      "Quality": [
+       "shrank"
+      ],
+      "Price & value": [
+       "expensive"
+      ]
+     },
+     "ai": [
+      "Quality: it shrank more than a full size"
+     ]
+    },
+    {
+     "id": 14408,
+     "rating": 1,
+     "text": "Generally, i find sizing at retailer to be very consistent, so i ordered this dress in the same size that i order all of my other retailer dresses. the bust was way to small. so i had to go and return this and have the next size up shipped to me. it's till way too small! in addition, the shipping was terrible - the dress was just dumped into a bag ",
+     "rule_hits": {
+      "Sizing & fit": [
+       "too small",
+       "size up",
+       "sizing"
+      ],
+      "Quality": [
+       "defect",
+       "defective"
+      ],
+      "Comfort": [
+       "irritat"
+      ],
+      "Price & value": [
+       "not worth"
+      ]
+     },
+     "ai": [
+      "Sizing & fit: the bust was way to small",
+      "Other: the shipping was terrible",
+      "Quality: the right strap was defective"
+     ]
+    },
+    {
+     "id": 8125,
+     "rating": 4,
+     "text": "This top fits loosely through the body and a little snigger in the bust. fabric is nice but does require some ironing/steaming at times. it is a little pricey but you won't find anything similar so being unique makes it worth the cost. i ordered online but it was available at my local retailer store; unfortunately the online order didn't show avail",
+     "rule_hits": {
+      "Quality": [
+       "tore"
+      ],
+      "Comfort": [
+       "rough"
+      ],
+      "Price & value": [
+       "pricey"
+      ]
+     },
+     "ai": []
+    },
+    {
+     "id": 3928,
+     "rating": 4,
+     "text": "This top is very pretty and looks expensive and as pictured\nnice pattern and could be dressed up or down\nthe gathered neck is beautiful and has a bit if a stretch \nhowever, the back of the top has strange bat wing-like design element that seem unnecessary and distract from the elegance of the rest if the top\nsadly, i think i may send it back.",
+     "rule_hits": {
+      "Price & value": [
+       "expensive"
+      ]
+     },
+     "ai": [
+      "Other: strange bat wing-like design element"
+     ]
+    }
+   ],
+   "rules_no_ai_yes": [
+    {
+     "id": 2253,
+     "rating": 2,
+     "text": "I splurged on this pajama set for myself and now regret it. even though the design is adorable, the fabric contains acrylic and the knitted fairisle part started pilling within the first week of wear. after a month and a couple washes, it looks horrible, and the fleece part is looking a little grungy as well. so so disappointed. the top is intentio",
+     "rule_hits": {
+      "Sizing & fit": [
+       "sized down"
+      ],
+      "Quality": [
+       "pilling",
+       "pills"
+      ]
+     },
+     "ai": [
+      "Quality: started pilling within the first week of wear",
+      "Price & value: splurged on this pajama set for myself"
+     ]
+    },
+    {
+     "id": 7480,
+     "rating": 1,
+     "text": "I wish i had read the other reviews before purchasing this product. label says that you can wash and dry normally. however, upon washing, the outer layer shrunk and the inner lining did not. the robe will now not lay flat; the fabric pulls at the edges, and results in the inner lining being revealed when the robe is tied shut. extremely disappointe",
+     "rule_hits": {
+      "Quality": [
+       "shrunk"
+      ]
+     },
+     "ai": [
+      "Quality: the outer layer shrunk",
+      "Price & value: for a $100 garment, i expected much more"
+     ]
+    },
+    {
+     "id": 11479,
+     "rating": 4,
+     "text": "Nice stretchy shirt. nothing special so i wouldn't pay more than sale price.",
+     "rule_hits": {},
+     "ai": [
+      "Price & value: wouldn't pay more than sale price"
+     ]
+    },
+    {
+     "id": 21307,
+     "rating": 3,
+     "text": "I was really excited to receive this dress but was disappointed that it really wasn't that special. i'm 134 lbs, 5'5\" and i ordered a regular size s and it did fit. i prefer my dresses right above my knees but this was probably 2 inches above the knees. it just wasn't that flattering nor worth the price. i expected to be wowed but wasn't!",
+     "rule_hits": {},
+     "ai": [
+      "Price & value: nor worth the price",
+      "Other: it really wasn't that special"
+     ]
+    },
+    {
+     "id": 2676,
+     "rating": 1,
+     "text": "I love the way these shorts fit and look; very comfy, but after laundering one time, the lavender color became blotchy. used regular detergent in gentle cycle and it looks like someone poured bleach on them in random areas & they are unwearable! i have several colors, but the only color that was a problem is the lavender. $58 for one wear was a was",
+     "rule_hits": {},
+     "ai": [
+      "Quality: the lavender color became blotchy",
+      "Price & value: $58 for one wear was a waste"
+     ]
+    },
+    {
+     "id": 2927,
+     "rating": 1,
+     "text": "I bought this very cute t-shirt in sky. wore it once, then washed it according to the washing instuctions (machine washable/dryable). this t-shirt turned into a crop top!!!!! i can't wear it. it's going to goodwill. i would suggest that you air dry this shirt, if you want to take the chance that it won't shrink up several inches.",
+     "rule_hits": {
+      "Quality": [
+       "shrink"
+      ]
+     },
+     "ai": [
+      "Quality: this t-shirt turned into a crop top",
+      "Price & value: $58 wasted"
+     ]
+    },
+    {
+     "id": 7039,
+     "rating": 1,
+     "text": "These pants were wonderful...for 2 seasons. yes, for almost $200 a pop they don't even last a full year! loved them so much, i bit the bullet & bought 4 pair. all 4 started to rip in the same spot! i tried to contact ag directly & they do not back up their products after 30 days. fortunately, retailer was wonderful (as always!) i will buy pilcro fr",
+     "rule_hits": {},
+     "ai": [
+      "Quality: 4 started to rip in the same spot",
+      "Price & value: for almost $200 a pop"
+     ]
+    },
+    {
+     "id": 18588,
+     "rating": 3,
+     "text": "I was very excited to find this jumper in a store to try on. the small was huge (im 5'8, 130lbs), the xs was better but perhaps a bit short in the upper body, making it feel tight/stretched against my shoulders. i love the print and style, and would have bought it if it was $100 less. however, at the current price, it needs to fit perfectly, which ",
+     "rule_hits": {
+      "Quality": [
+       "tore"
+      ]
+     },
+     "ai": [
+      "Sizing & fit: the small was huge",
+      "Price & value: bought it if it was $100 less"
+     ]
+    }
+   ]
+  }
+ },
+ "meta": {
+  "mock": false,
+  "model": "Claude (labeled by Claude Code subagents; no API key)",
+  "sample_requested": 500,
+  "sample_labeled": 500,
+  "failed": 0,
+  "population": 23486,
+  "prompt_version": "v1",
+  "usage": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "calls": 0,
+   "est_cost_usd": null
+  },
+  "errors": [],
+  "created": "2026-11-05 18:46:55",
+  "source": "agent-labeled (no API key)"
+ }
+}

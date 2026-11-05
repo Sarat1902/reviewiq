@@ -11,3 +11,7 @@ Tests (no key needed): `python tests/test_all.py`
 
 What the AI audit automates: (1) false-positive rate of each keyword category and keyword, (2) phrases the rules miss + what the "Other negative" reviews are about, (3) department x category rates, (4) star rating vs. text sentiment (is 3★ neutral?), (5) human spot-check lists, (6) one-click apply of approved keyword edits to the dashboard.
 Model: `claude-opus-5-5` (override with `REVIEWIQ_MODEL`). Labels are cached in `out/` so re-runs only pay for new reviews.
+
+## No API key? (class use)
+`results/agent_results.json` holds a pre-computed audit: 500 reviews were labeled by Claude Code subagents (not the API), then analyzed by the same code. With no key set, `/audit` shows these saved results; only the **Run audit** button needs a key.
+Regenerate with agents: `python scripts/export_sample.py 500 50 <dir>` -> have agents label each chunk -> `python scripts/ingest_agent_labels.py 500 <labels_dir> "<labeler>"`.
