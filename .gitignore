@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+reviewiq_app/out/
+.env

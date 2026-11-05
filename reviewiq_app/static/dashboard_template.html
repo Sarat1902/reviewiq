@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ReviewIQ – Customer Review Analyzer (v1)</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--ink:#1c2430;--mute:#667085;--line:#e4e7ec;--brand:#2b4c7e;
+--pos:#2e7d5b;--neu:#c98a1b;--neg:#c0453a;--c1:#2b4c7e;--r:10px}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--brand);color:#fff;padding:16px 28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+header h1{margin:0;font-size:20px} header small{opacity:.85}
+.wrap{max-width:1280px;margin:0 auto;padding:18px 20px 60px}
+.banner{background:#fff8e6;border:1px solid #f0d58a;border-radius:var(--r);padding:10px 14px;margin-bottom:14px}
+.banner.ok{background:#ecf7f1;border-color:#b7dcc8}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:16px}
+.card h2{margin:0 0 4px;font-size:16px} .sub{color:var(--mute);font-size:12.5px;margin-bottom:10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.kpi .v{font-size:26px;font-weight:650} .kpi .l{color:var(--mute);font-size:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:16px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end}
+label{font-size:12px;color:var(--mute);display:block;margin-bottom:3px}
+select,input[type=text]{width:100%;padding:7px 8px;border:1px solid #cfd4dc;border-radius:7px;font:inherit;background:#fff}
+button,.btn{background:var(--brand);color:#fff;border:0;border-radius:7px;padding:8px 14px;font:inherit;cursor:pointer}
+button.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+.bar{display:flex;align-items:center;gap:8px;margin:5px 0;cursor:default}
+.bar .n{width:130px;font-size:13px} .bar .t{flex:1;background:#eef0f3;border-radius:5px;height:20px;overflow:hidden}
+.bar .f{height:100%} .bar .c{width:120px;text-align:right;font-size:12.5px;color:var(--mute)}
+.bar.click{cursor:pointer} .bar.click:hover .n{text-decoration:underline}
+table{border-collapse:collapse;width:100%;font-size:13px} th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:12px}
+.rev{border-bottom:1px solid var(--line);padding:10px 0}
+.rev .meta{font-size:12px;color:var(--mute);margin-bottom:3px}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11.5px;margin-right:4px;background:#eef0f3}
+.tag.pos{background:#dff1e8;color:var(--pos)} .tag.neu{background:#fbefd5;color:#8d5e0b} .tag.neg{background:#f8e0dd;color:var(--neg)}
+mark{background:#ffe9a8;padding:0 1px;border-radius:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px} @media(max-width:800px){.two{grid-template-columns:1fr}}
+.measured,.assump{border-left:4px solid;padding:8px 12px;margin:8px 0;border-radius:4px}
+.measured{border-color:var(--pos);background:#f3faf6} .assump{border-color:var(--neu);background:#fffaf0}
+.measured b.k,.assump b.k{font-size:11px;text-transform:uppercase;letter-spacing:.04em;display:block;color:var(--mute)}
+details summary{cursor:pointer;font-weight:600} code{background:#eef0f3;padding:1px 5px;border-radius:4px;font-size:12px;word-break:break-word}
+.pager{display:flex;gap:8px;align-items:center;margin-top:8px}
+.drop{border:2px dashed #b9c2d0;border-radius:var(--r);padding:10px 14px;background:#fbfcfe}
+.drop.over{background:#e9f0fb}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>ReviewIQ <small>— AI-Powered Customer Review Analyzer · Version 2</small></h1><a href="/audit" style="color:#fff;font-size:13px">AI Audit →</a></div>
+  <div class="drop" id="drop" style="color:#1c2430">
+    <label style="color:#1c2430;margin:0 0 4px">Replace dataset: upload a CSV (or drop it here)</label>
+    <input type="file" id="file" accept=".csv,text/csv">
+    <button class="ghost" id="resetSample" style="margin-left:6px;padding:4px 10px">Reload built-in sample</button>
+  </div>
+</header>
+<div class="wrap">
+  <div id="banner" class="banner"></div>
+
+  <div class="card">
+    <h2>Filters</h2><div class="sub">Every number, chart and review below respects these filters.</div>
+    <div class="filters">
+      <div><label>Department</label><select id="fDept"></select></div>
+      <div><label>Product class</label><select id="fClass"></select></div>
+      <div><label>Star rating</label><select id="fRating"></select></div>
+      <div><label>Rating-based sentiment</label><select id="fSent"></select></div>
+      <div><label>Complaint type (keyword rules)</label><select id="fComp"></select></div>
+      <div><label>Search review text</label><input type="text" id="fText" placeholder="e.g. zipper"></div>
+      <div><button id="clear" class="ghost">Clear filters</button></div>
+    </div>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="grid2">
+    <div class="card"><h2>Rating distribution</h2><div class="sub">Count of reviews by star rating (measured from the Rating column).</div><div id="ratingChart"></div></div>
+    <div class="card"><h2>Sentiment — <u>rating-based baseline</u></h2>
+      <div class="sub">Method: 4–5★ = positive, 3★ = neutral, 1–2★ = negative. This reflects the <b>star rating only</b>, not an analysis of what the review text says. A 5★ review can still mention a problem.</div><div id="sentChart"></div></div>
+  </div>
+
+  <div class="card"><h2>Complaint categories — <u>keyword rules</u></h2>
+    <div class="sub">A review is tagged to a category if its title or text contains any of that category's keywords (rules listed in Methodology below). A review can match several categories. Click a bar to filter. Counts are <b>mentions of keywords</b>, not confirmed complaints.</div>
+    <div id="compChart"></div>
+    <table id="compTable" style="margin-top:12px"></table>
+  </div>
+
+  <div class="card"><h2>Business insights</h2><div id="insights"></div></div>
+
+  <div class="card"><h2>Customer review explorer</h2>
+    <div class="sub" id="exSub"></div>
+    <div class="two" style="margin-bottom:8px"><div><label>Sort</label><select id="sort"><option value="helpful">Most helpful (Positive Feedback Count)</option><option value="low">Lowest rating first</option><option value="high">Highest rating first</option><option value="orig">Original order</option></select></div></div>
+    <div id="reviews"></div><div class="pager"><button class="ghost" id="prev">‹ Prev</button><span id="pg"></span><button class="ghost" id="next">Next ›</button></div>
+  </div>
+
+  <div class="card"><h2>Data quality (computed from the loaded file)</h2><div id="dq"></div></div>
+
+  <div class="card"><details><summary>Methodology, keyword rules and limitations</summary><div id="method" style="margin-top:10px"></div></details></div>
+</div>
+
+<script>window.__RULES_OVERRIDE__=__OVERRIDE__;</script>
+<script type="text/plain" id="sampleCSV">__SAMPLE__</script>
+<script>
+"use strict";
+/* ---------- Config: transparent keyword rules (edit freely) ---------- */
+const RULES = {
+  "Sizing & fit": ["too small","too big","too large","too tight","too loose","too short","too long","too snug","runs small","runs large","run small","run large","runs big","size up","sized up","size down","sized down","order a size","true to size","not true to size","doesn't fit","does not fit","didn't fit","did not fit","wouldn't fit","couldn't zip","could not zip","can't zip","baggy","boxy","sizing","tight in the","too narrow","too wide","too snug","ill-fitting","poor fit","fit weird","fit awkward","fits weird","fits awkward","gaping","too low cut","too revealing"],
+  "Quality": ["poor quality","low quality","bad quality","cheap","cheaply","flimsy","fell apart","falling apart","ripped","tore","torn","hole","unravel","seam","stitching","shrunk","shrank","shrink","faded","fading","pilled","pilling","pills","see-through","see through","sheer","too thin","thin material","wrinkle","wrinkled","defect","defective","stained","stain","loose thread","threads","snag","bleed","bled","misshapen","lost its shape","stretched out","poorly made","poor construction"],
+  "Comfort": ["uncomfortable","not comfortable","itchy","itch","scratchy","scratch","stiff","rough","irritat","too heavy","heavy","digs in","dig into","pinch","chafe","chafing","restrictive","constricting","hot and","too warm","sweaty","bulky","cuts into","hard to move","can't move","cannot move","hurts","painful"],
+  "Price & value": ["overpriced","over priced","too expensive","expensive","pricey","not worth","isn't worth","wasn't worth","waste of money","for the price","for that price","rip off","ripoff","price tag","cost too","too much money","better value","not a good value","poor value"],
+};
+/* Optional rule edits approved on the AI Audit page (injected by the server). */
+if (window.__RULES_OVERRIDE__) { const ov = window.__RULES_OVERRIDE__;
+  for (const c in RULES) { RULES[c] = RULES[c].filter(k => !((ov.remove||{})[c]||[]).includes(k)); for (const k of ((ov.add||{})[c]||[])) if (!RULES[c].includes(k)) RULES[c].push(k); } }
+const OTHER = "Other negative (no keyword match)";
+const NONE = "No complaint keyword found";
+const COMP_ORDER = ["Sizing & fit","Quality","Comfort","Price & value",OTHER];
+const COL_ALIASES = {
+  text:["review text","review","text","reviewtext","body","content","comment"],
+  title:["title","review title","headline","summary"],
+  rating:["rating","stars","star rating","score"],
+  rec:["recommended ind","recommended","recommend","would recommend"],
+  dept:["department name","department","category","product category"],
+  cls:["class name","class","product class","subcategory","type"],
+  div:["division name","division"],
+  age:["age"], fb:["positive feedback count","helpful","helpful votes","positive feedback"], id:["clothing id","product id","item id","id"]
+};
+
+/* ---------- CSV parser (RFC4180-ish, handles quotes/newlines) ---------- */
+function parseCSV(t){
+  if(t.charCodeAt(0)===0xFEFF) t=t.slice(1);
+  const rows=[];let row=[],f="",q=false,i=0,L=t.length;
+  while(i<L){const c=t[i];
+    if(q){ if(c==='"'){ if(t[i+1]==='"'){f+='"';i++;} else q=false;} else f+=c; }
+    else if(c==='"') q=true;
+    else if(c===','){row.push(f);f="";}
+    else if(c==='\n'||c==='\r'){ if(c==='\r'&&t[i+1]==='\n')i++; row.push(f);f="";rows.push(row);row=[]; }
+    else f+=c;
+    i++;}
+  if(f!==""||row.length){row.push(f);rows.push(row);}
+  return rows.filter(r=>!(r.length===1&&r[0]===""));
+}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const unescMd=s=>s.replace(/\\([!"'.,()\-*_#&$+:;?<>=@\[\]])/g,"$1");
+const pct=(a,b)=>b?(100*a/b).toFixed(1)+"%":"–";
+const fmt=n=>n.toLocaleString();
+
+/* ---------- State ---------- */
+let RAW=null, DATA=[], META={}, state={page:0}, SRC="";
+
+function loadCSVText(text,srcLabel,isSample){
+  const rows=parseCSV(text); if(rows.length<2){alert("CSV appears empty.");return;}
+  const hdr=rows[0].map(h=>h.trim()); const lc=hdr.map(h=>h.toLowerCase());
+  const col={}; for(const k in COL_ALIASES){ col[k]=lc.findIndex(h=>COL_ALIASES[k].includes(h)); }
+  const missing=[]; if(col.rating<0)missing.push("rating"); if(col.text<0)missing.push("review text");
+  if(missing.length){alert("Could not find required column(s): "+missing.join(", ")+".\nColumns found: "+hdr.join(", "));return;}
+  const dq={rawRows:rows.length-1,badWidth:0,badRating:0,missingText:0,missingTitle:0,dupText:0,blankText:0,missingRec:0,missingDept:0};
+  const seen=new Set(); DATA=[];
+  for(let r=1;r<rows.length;r++){
+    const x=rows[r]; if(x.length!==hdr.length) dq.badWidth++;
+    const g=k=>col[k]>=0&&x[col[k]]!==undefined?x[col[k]].trim():"";
+    const rating=parseInt(g("rating"),10);
+    if(!(rating>=1&&rating<=5)){dq.badRating++;continue;}
+    const text=unescMd(g("text")), title=unescMd(g("title"));
+    if(!text){dq.missingText++;} if(col.title>=0&&!title)dq.missingTitle++;
+    if(col.rec>=0&&g("rec")==="")dq.missingRec++; if(col.dept>=0&&!g("dept"))dq.missingDept++;
+    if(text){const key=text.toLowerCase(); if(seen.has(key))dq.dupText++; else seen.add(key);}
+    const rec=col.rec>=0&&g("rec")!==""?(g("rec")==="1"||/^true|yes$/i.test(g("rec"))?1:0):null;
+    DATA.push({i:r,rating,text,title,rec,dept:g("dept")||"(missing)",cls:g("cls")||"(missing)",div:g("div"),age:g("age"),fb:parseInt(g("fb"),10)||0,id:g("id"),
+      sent:rating>=4?"Positive":rating===3?"Neutral":"Negative"});
+  }
+  for(const d of DATA) classify(d);
+  META={hdr,col,dq,sample:isSample,src:srcLabel,total:DATA.length};
+  initFilters(); state.page=0; render();
+}
+
+function classify(d){
+  const hay=(d.title+" . "+d.text).toLowerCase(); d.comps=[]; d.hits={};
+  if(hay.trim().length>2){
+    for(const c in RULES){ const h=RULES[c].filter(k=>hay.includes(k)); if(h.length){d.comps.push(c);d.hits[c]=h;} }
+  }
+  if(!d.comps.length&&hay.trim().length>2&&d.rating<=2) d.comps.push(OTHER);
+  if(!d.comps.length) d.comps.push(NONE);
+}
+
+/* ---------- Filters ---------- */
+const $=id=>document.getElementById(id);
+function opts(el,list,label){el.innerHTML=`<option value="">${label}</option>`+list.map(v=>`<option>${esc(v)}</option>`).join("");}
+function initFilters(){
+  const u=k=>[...new Set(DATA.map(d=>d[k]))].sort();
+  opts($("fDept"),u("dept"),"All departments"); opts($("fClass"),u("cls"),"All classes");
+  opts($("fRating"),["5","4","3","2","1"],"All ratings"); opts($("fSent"),["Positive","Neutral","Negative"],"All sentiments");
+  opts($("fComp"),[...COMP_ORDER,NONE],"All complaint types"); $("fText").value="";
+}
+function filtered(skipComp){
+  const dep=$("fDept").value,cl=$("fClass").value,ra=$("fRating").value,se=$("fSent").value,co=$("fComp").value,tx=$("fText").value.trim().toLowerCase();
+  return DATA.filter(d=>(!dep||d.dept===dep)&&(!cl||d.cls===cl)&&(!ra||d.rating==ra)&&(!se||d.sent===se)&&
+    (skipComp||!co||d.comps.includes(co))&&(!tx||(d.title+" "+d.text).toLowerCase().includes(tx)));
+}
+
+/* ---------- Rendering ---------- */
+function barRow(name,val,max,color,label,click){
+  return `<div class="bar ${click?'click':''}" ${click?`data-comp="${esc(name)}"`:''}><div class="n">${esc(name)}</div><div class="t"><div class="f" style="width:${max?100*val/max:0}%;background:${color}"></div></div><div class="c">${label}</div></div>`;
+}
+function render(){
+  const F=filtered(), n=F.length, all=DATA.length;
+  const m=META;
+  $("banner").className="banner"+(m.sample?"":" ok");
+  $("banner").innerHTML = m.sample
+   ? `<b>Showing the built-in PARTIAL sample (${fmt(m.total)} reviews), not the full Kaggle file.</b> The Google Drive connector could only return the first ~1 MB of the 8.4 MB CSV (roughly the first ${fmt(m.total)} of ~23,000 rows). Statistics here describe only that slice and may differ from the full dataset. Upload <code>Womens_Clothing_E-Commerce_Reviews_Full.csv</code> (top right) to analyze all rows.`
+   : `<b>Loaded:</b> ${esc(m.src)} — ${fmt(m.total)} valid reviews analyzed.`;
+  const avg=n?F.reduce((s,d)=>s+d.rating,0)/n:0;
+  const recKnown=F.filter(d=>d.rec!==null), recY=recKnown.filter(d=>d.rec===1).length;
+  const withText=F.filter(d=>d.text).length;
+  $("kpis").innerHTML=[
+    [fmt(n),`Reviews in current view${n!==all?` (of ${fmt(all)})`:""}`],
+    [n?avg.toFixed(2)+" ★":"–","Average rating"],
+    [m.col.rec>=0?pct(recY,recKnown.length):"n/a",m.col.rec>=0?"Customers who recommend the product (Recommended IND = 1)":"No recommendation column in file"],
+    [pct(F.filter(d=>d.sent==="Negative").length,n),"Negative by rating (1–2★)"],
+    [pct(withText,n),"Reviews that include text"]
+  ].map(([v,l])=>`<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
+
+  // rating
+  const rc=[5,4,3,2,1].map(r=>[r,F.filter(d=>d.rating===r).length]), rm=Math.max(...rc.map(x=>x[1]),1);
+  $("ratingChart").innerHTML=rc.map(([r,c])=>barRow(r+" ★",c,rm,"var(--c1)",`${fmt(c)} · ${pct(c,n)}`)).join("");
+  // sentiment
+  const sc={Positive:"var(--pos)",Neutral:"var(--neu)",Negative:"var(--neg)"};
+  const sv=["Positive","Neutral","Negative"].map(s=>[s,F.filter(d=>d.sent===s).length]), sm=Math.max(...sv.map(x=>x[1]),1);
+  $("sentChart").innerHTML=sv.map(([s,c])=>barRow(s,c,sm,sc[s],`${fmt(c)} · ${pct(c,n)}`)).join("")+`<div class="sub" style="margin-top:8px">Label: <b>rating-based baseline</b>. Not text sentiment.</div>`;
+
+  // complaints
+  const cs=COMP_ORDER.map(c=>{const S=F.filter(d=>d.comps.includes(c)); return {c,n:S.length,avg:S.length?S.reduce((a,d)=>a+d.rating,0)/S.length:0,
+    notrec:S.filter(d=>d.rec===0).length,recK:S.filter(d=>d.rec!==null).length,neg:S.filter(d=>d.sent==="Negative").length,S};});
+  const cm=Math.max(...cs.map(x=>x.n),1);
+  $("compChart").innerHTML=cs.map(x=>barRow(x.c,x.n,cm,"var(--brand)",`${fmt(x.n)} · ${pct(x.n,n)}`,true)).join("")+
+    `<div class="sub" style="margin-top:6px">${fmt(F.filter(d=>d.comps.includes(NONE)).length)} reviews (${pct(F.filter(d=>d.comps.includes(NONE)).length,n)}) matched no complaint rule.</div>`;
+  $("compTable").innerHTML=`<tr><th>Category</th><th>Reviews matching</th><th>Avg rating of those reviews</th><th>% rated 1–2★</th><th>% not recommended</th></tr>`+
+    cs.map(x=>`<tr><td>${esc(x.c)}</td><td>${fmt(x.n)}</td><td>${x.n?x.avg.toFixed(2):"–"}</td><td>${pct(x.neg,x.n)}</td><td>${x.recK?pct(x.notrec,x.recK):"n/a"}</td></tr>`).join("");
+  document.querySelectorAll("[data-comp]").forEach(el=>el.onclick=()=>{$("fComp").value=el.dataset.comp;state.page=0;render();document.getElementById("reviews").scrollIntoView({behavior:"smooth"});});
+
+  insights(F,cs,n,avg);
+  explorer(F);
+  dqPanel(); methodPanel();
+}
+
+function insights(F,cs,n,avg){
+  if(!n){$("insights").innerHTML="<i>No reviews match the current filters.</i>";return;}
+  const real=cs.filter(x=>x.c!==OTHER&&x.n>0).sort((a,b)=>b.n-a.n);
+  const why={
+   "Sizing & fit":"Fit problems often lead to exchanges and returns and erode trust in size charts. <i>(Assumption: this dataset has no return data, so impact is not measured.)</i> Review size guidance and product descriptions for the affected classes.",
+   "Quality":"Quality complaints (fabric, stitching, shrinkage) can hurt repeat purchase and brand reputation, and may point to supplier issues worth auditing.",
+   "Comfort":"Comfort issues (itchy, stiff, heavy fabric) are hard to see in product photos; clearer fabric descriptions or feel/stretch ratings may set better expectations.",
+   "Price & value":"Value comments suggest customers weigh price against what they receive; this dataset has no price field, so pricing cannot be evaluated here."};
+  let h="";
+  if(real.length){
+    const top=real.slice(0,3);
+    h+=`<div class="measured"><b class="k">Measured (keyword rules on the current filtered view)</b><ol style="margin:4px 0 0 18px;padding:0">`+
+      top.map(x=>`<li><b>${esc(x.c)}</b>: ${fmt(x.n)} reviews (${pct(x.n,n)}); avg rating ${x.avg.toFixed(2)} vs ${avg.toFixed(2)} overall${x.recK?`; ${pct(x.notrec,x.recK)} of them not recommended`:""}.</li>`).join("")+`</ol></div>`;
+    // class hotspot for top category
+    const t=top[0], byCls={}; F.forEach(d=>{byCls[d.cls]=byCls[d.cls]||{a:0,h:0}; byCls[d.cls].a++; if(d.comps.includes(t.c))byCls[d.cls].h++;});
+    const hot=Object.entries(byCls).filter(([k,v])=>v.a>=20).map(([k,v])=>[k,v.h/v.a,v.h,v.a]).sort((a,b)=>b[1]-a[1]).slice(0,3);
+    if(hot.length) h+=`<div class="measured"><b class="k">Measured</b>Highest share of "${esc(t.c)}" keyword matches among classes with ≥20 reviews: ${hot.map(([k,r,hh,a])=>`<b>${esc(k)}</b> ${(100*r).toFixed(1)}% (${hh} of ${a})`).join("; ")}.</div>`;
+    h+=`<div class="assump"><b class="k">Interpretation (assumption, not measured)</b>${top.map(x=>`<p style="margin:4px 0"><b>${esc(x.c)}:</b> ${why[x.c]}</p>`).join("")}</div>`;
+  } else h+=`<div class="measured"><b class="k">Measured</b>No keyword-rule complaint matches in this view.</div>`;
+  const lowNoKw=F.filter(d=>d.rating<=2&&d.comps.includes(OTHER)).length;
+  h+=`<div class="assump"><b class="k">Caveats</b>${fmt(lowNoKw)} low-rated (1–2★) reviews matched no rule — their complaint is unclassified (see Explorer, filter "${esc(OTHER)}"). Keyword matching cannot detect negation (e.g. "not too tight") or sarcasm, so categories over- and under-count. The data has no sales, revenue, price or return fields, so business impact is not quantified.</div>`;
+  $("insights").innerHTML=h;
+}
+
+function hl(text,words){
+  let s=esc(text); if(!words||!words.length)return s;
+  const re=new RegExp("("+words.sort((a,b)=>b.length-a.length).map(w=>esc(w).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")","gi");
+  return s.replace(re,"<mark>$1</mark>");
+}
+const PS=10;
+function explorer(F){
+  const so=$("sort").value, A=F.slice();
+  if(so==="helpful")A.sort((a,b)=>b.fb-a.fb); else if(so==="low")A.sort((a,b)=>a.rating-b.rating||b.fb-a.fb); else if(so==="high")A.sort((a,b)=>b.rating-a.rating||b.fb-a.fb);
+  const pages=Math.max(1,Math.ceil(A.length/PS)); state.page=Math.min(state.page,pages-1);
+  const co=$("fComp").value;
+  $("exSub").textContent=`${fmt(A.length)} actual reviews match the filters. Keyword hits that triggered a complaint tag are highlighted.`;
+  $("reviews").innerHTML=A.slice(state.page*PS,state.page*PS+PS).map(d=>{
+    const words=co&&d.hits[co]?d.hits[co]:Object.values(d.hits).flat();
+    return `<div class="rev"><div class="meta"><span class="tag ${d.sent==="Positive"?"pos":d.sent==="Neutral"?"neu":"neg"}">${"★".repeat(d.rating)}${"☆".repeat(5-d.rating)} · ${d.sent} (by rating)</span>
+      ${d.comps.filter(c=>c!==NONE).map(c=>`<span class="tag">${esc(c)}</span>`).join("")}
+      ${esc(d.dept)} › ${esc(d.cls)}${d.age?" · age "+esc(d.age):""}${d.rec!==null?" · "+(d.rec?"recommends":"does not recommend"):""} · ${d.fb} helpful votes · row ${d.i}</div>
+      ${d.title?`<b>${hl(d.title,words)}</b><br>`:""}${d.text?hl(d.text,words):"<i>(no review text)</i>"}</div>`}).join("")||"<i>No reviews match.</i>";
+  $("pg").textContent=`Page ${state.page+1} of ${pages}`;
+  $("prev").disabled=state.page<=0; $("next").disabled=state.page>=pages-1;
+}
+
+function dqPanel(){
+  const q=META.dq, m=META;
+  const miss=m.hdr.map((h,idx)=>{ let c=0; return h; });
+  $("dq").innerHTML=`<table>
+  <tr><th>Check</th><th>Result</th></tr>
+  <tr><td>Columns found (${m.hdr.length})</td><td>${m.hdr.map(h=>`<code>${esc(h||"(unnamed index)")}</code>`).join(" ")}</td></tr>
+  <tr><td>Data rows in file</td><td>${fmt(q.rawRows)}</td></tr>
+  <tr><td>Rows used (valid 1–5 rating)</td><td>${fmt(m.total)} (${fmt(q.badRating)} excluded for missing/invalid rating)</td></tr>
+  <tr><td>Rows with wrong number of fields</td><td>${fmt(q.badWidth)}</td></tr>
+  <tr><td>Missing review text</td><td>${fmt(q.missingText)} (${pct(q.missingText,m.total)}) — included in rating metrics, excluded from keyword analysis</td></tr>
+  <tr><td>Missing title</td><td>${m.col.title>=0?fmt(q.missingTitle)+" ("+pct(q.missingTitle,m.total)+")":"no title column"}</td></tr>
+  <tr><td>Missing recommendation flag</td><td>${m.col.rec>=0?fmt(q.missingRec):"no column"}</td></tr>
+  <tr><td>Missing department</td><td>${m.col.dept>=0?fmt(q.missingDept):"no column"}</td></tr>
+  <tr><td>Duplicate review texts</td><td>${fmt(q.dupText)}</td></tr>
+  <tr><td>Fields NOT in this file</td><td>${["price","revenue","sales","return"].map(w=>`<code>${w}</code>`).join(" ")} — unless your upload has them, none are used.</td></tr></table>
+  <div class="sub" style="margin-top:8px">Known quirks of the Kaggle original: the first column is an unnamed row index; the division name "Initmates" is a misspelling in the source data (shown as-is); text is lowercase-heavy and informal.${m.sample?" In this built-in sample, Drive's text export added backslash escapes (e.g. <code>\\!</code>), which ReviewIQ strips before analysis.":""}</div>`;
+}
+function methodPanel(){
+  $("method").innerHTML=`<p><b>Sentiment (baseline):</b> 4–5★ positive, 3★ neutral, 1–2★ negative. It is derived only from the star rating. It is <b>not</b> a text-sentiment model and is not verified against what reviewers wrote.</p>
+  <p><b>Complaint categories:</b> case-insensitive substring match of the phrases below against title + review text. "${esc(OTHER)}" = 1–2★ review with text matching none of the rules. Phrases are deliberately broad, so some matches are false positives (e.g. "heavy" or "tight" used positively).</p>
+  ${Object.entries(RULES).map(([c,w])=>`<p><b>${esc(c)}:</b> ${w.map(x=>`<code>${esc(x)}</code>`).join(" ")}</p>`).join("")}
+  <p><b>Limitations:</b> no negation handling; no spelling variants beyond the listed phrases; recommendation % uses the file's Recommended IND flag; dataset reviews are from one anonymized retailer and are not necessarily your customers; no causal claims.</p>`;
+}
+
+/* ---------- Events ---------- */
+["fDept","fClass","fRating","fSent","fComp","sort"].forEach(id=>$(id).onchange=()=>{state.page=0;render();});
+$("fText").oninput=()=>{state.page=0;render();};
+$("clear").onclick=()=>{["fDept","fClass","fRating","fSent","fComp"].forEach(id=>$(id).value="");$("fText").value="";state.page=0;render();};
+$("prev").onclick=()=>{state.page--;render();}; $("next").onclick=()=>{state.page++;render();};
+function readFile(f){const r=new FileReader();r.onload=()=>loadCSVText(r.result,f.name,false);r.readAsText(f);}
+$("file").onchange=e=>{if(e.target.files[0])readFile(e.target.files[0]);};
+const dz=$("drop");
+dz.ondragover=e=>{e.preventDefault();dz.classList.add("over");}; dz.ondragleave=()=>dz.classList.remove("over");
+dz.ondrop=e=>{e.preventDefault();dz.classList.remove("over");if(e.dataTransfer.files[0])readFile(e.dataTransfer.files[0]);};
+$("resetSample").onclick=()=>loadCSVText($("sampleCSV").textContent,"__NAME__",false);
+loadCSVText($("sampleCSV").textContent,"__NAME__",false);
+</script>
+</body>
+</html>

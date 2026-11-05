@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ReviewIQ – AI Audit</title>
+<style>
+:root{--ink:#1c2430;--mute:#667085;--line:#e4e7ec;--brand:#2b4c7e}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 -apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f5f6f8;color:var(--ink)}
+header{background:var(--brand);color:#fff;padding:14px 28px;display:flex;gap:18px;align-items:baseline}header h1{margin:0;font-size:20px}header a{color:#fff;font-size:13px}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 20px 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+h2{margin:0 0 4px;font-size:16px}.sub{color:var(--mute);font-size:12.5px;margin-bottom:10px}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--mute);font-size:12px}
+button{background:var(--brand);color:#fff;border:0;border-radius:7px;padding:8px 14px;font:inherit;cursor:pointer}button:disabled{opacity:.5;cursor:default}
+button.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+input[type=number]{padding:6px;border:1px solid #cfd4dc;border-radius:6px;width:90px}
+.banner{border-radius:10px;padding:10px 14px;margin-bottom:14px;background:#fff8e6;border:1px solid #f0d58a}.banner.bad{background:#fdecea;border-color:#f3b4ad}.banner.ok{background:#ecf7f1;border-color:#b7dcc8}
+.prog{height:14px;background:#eef0f3;border-radius:7px;overflow:hidden;margin:8px 0}.prog div{height:100%;background:var(--brand);width:0;transition:width .3s}
+.kv{display:flex;gap:22px;flex-wrap:wrap}.kv div b{display:block;font-size:20px}
+code{background:#eef0f3;padding:1px 5px;border-radius:4px;font-size:12px}
+details{margin:6px 0}summary{cursor:pointer}
+.ex{border-left:3px solid #d0d5dd;padding:4px 10px;margin:6px 0;font-size:12.5px;color:#344054}
+.good{color:#2e7d5b;font-weight:600}.warn{color:#c0453a;font-weight:600}
+</style></head><body>
+<header><h1>ReviewIQ — AI Audit</h1><a href="/">← Dashboard</a></header>
+<div class="wrap">
+ <div id="banner"></div>
+ <div class="card"><h2>1 · Run the audit</h2>
+  <div class="sub">Claude labels a stratified sample of reviews <b>without seeing star ratings or the keyword rules</b>, then the results are compared with the rules and the ratings. Reviews are sent to the Anthropic API; nothing else leaves this machine.</div>
+  <div id="ds"></div>
+  <p>Sample size: <input type="number" id="n" value="1500" min="20" max="5000" step="100"> reviews with text
+   <button id="run">Run audit</button> <span id="est" class="sub"></span></p>
+  <div class="prog"><div id="bar"></div></div><div id="msg" class="sub"></div>
+ </div>
+ <div id="results"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const P=x=>x==null?'–':(100*x).toFixed(0)+'%';
+let ST={}, timer=null, RES=null;
+async function status(){
+  ST=await (await fetch('/api/status')).json();
+  let b='';
+  if(ST.mock_mode) b=`<div class="banner bad"><b>MOCK MODE.</b> Labels come from a simple fake heuristic, not Claude. Use only to test the pipeline; do not draw business conclusions.</div>`;
+  else if(!ST.api_key_set) b=`<div class="banner bad"><b>No API key on the server.</b> Stop the server, set <code>ANTHROPIC_API_KEY</code>, and restart (or start with <code>REVIEWIQ_MOCK=1</code> to test without AI).</div>`;
+  else b=`<div class="banner ok">API key detected. Model: <code>${esc(ST.model)}</code></div>`;
+  $('banner').innerHTML=b;
+  const d=ST.dataset; $('ds').innerHTML=`Dataset: <b>${esc(d.name)}</b> — ${d.rows.toLocaleString()} reviews, ${d.rows_with_text.toLocaleString()} with text. <input type="file" id="up" accept=".csv"> <span class="sub">(upload replaces the dataset)</span>`;
+  $('up').onchange=async e=>{const f=new FormData();f.append('file',e.target.files[0]);const r=await fetch('/api/dataset',{method:'POST',body:f});const j=await r.json();alert(r.ok?`Loaded ${j.rows} rows`:('Upload failed: '+j.error));status();};
+  est();
+}
+function est(){ const n=+$('n').value, calls=Math.ceil(n/10), cached=0;
+  $('est').textContent=`≈ ${calls} API calls (10 reviews each). Cost depends on the model's reasoning tokens; the actual usage is shown after the run. Results are cached, so re-runs are cheaper.`;}
+$('n').oninput=est;
+$('run').onclick=async()=>{const r=await fetch('/api/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({n:+$('n').value})});const j=await r.json();if(!r.ok){alert(j.error);return;}poll();};
+function poll(){ clearInterval(timer); timer=setInterval(async()=>{const s=await (await fetch('/api/progress')).json();
+  $('bar').style.width=(s.total?100*s.done/s.total:0)+'%'; $('msg').textContent=`${s.status}: ${s.done}/${s.total} — ${s.message}`+(s.errors.length?` · ${s.errors.length} error(s): ${s.errors[0]}`:'');
+  $('run').disabled=s.status==='running';
+  if(s.status!=='running'){clearInterval(timer); if(s.status==='done')load();}},1500);}
+async function load(){const r=await fetch('/api/results'); if(!r.ok)return; RES=await r.json(); render(RES);}
+function tbl(h,rows){return `<table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;}
+function render(R){
+  const m=R.meta, u=m.usage;
+  let h=`<div class="card"><h2>Run summary</h2><div class="kv"><div><b>${m.sample_labeled.toLocaleString()}</b>reviews labeled</div><div><b>${m.failed}</b>failed</div><div><b>${esc(m.model)}</b>model</div><div><b>${u.calls}</b>API calls</div><div><b>${(u.input_tokens+u.output_tokens).toLocaleString()}</b>tokens</div><div><b>${u.est_cost_usd==null?'n/a':'$'+u.est_cost_usd}</b>est. cost this run</div></div>
+  <div class="sub" style="margin-top:8px">${m.mock?'<b class="warn">MOCK results — not AI.</b> ':''}Percentages are weighted back to the full dataset using stratum weights. The AI is a second opinion, not ground truth: use the spot-check lists to verify. Sample: stratified by star rating × keyword-rule match.</div></div>`;
+  h+=`<div class="card"><h2>2 · Are the keyword rules right? (false positives)</h2><div class="sub">Precision = of reviews the rules tagged, the share where the AI also found a genuine complaint in that category. Recall = of reviews where the AI found one, the share the rules caught.</div>`+
+   tbl(['Category','Rule-tagged in sample','AI agrees','Precision','AI-found in sample','Recall'],R.rule_accuracy.map(r=>[esc(r.category),r.rule_flagged_in_sample,r.ai_confirmed,P(r.precision),r.ai_flagged_in_sample,P(r.recall)]))+
+   `<h2 style="margin-top:14px;font-size:14px">Weakest keywords (hit ≥3 times, AI agreed <50%)</h2><div class="sub">Tick to remove from the rules.</div>`+
+   (R.weak_keywords.length?tbl(['Remove','Category','Keyword','Hits','AI agreed','Example it got wrong'],R.weak_keywords.map((k,i)=>[`<input type="checkbox" class="rm" data-c="${esc(k.category)}" data-k="${esc(k.keyword)}">`,esc(k.category),`<code>${esc(k.keyword)}</code>`,k.hits,P(k.precision),k.false_positive_examples[0]?esc(k.false_positive_examples[0].text.slice(0,160))+'…':''])):'<i>None found.</i>')+`</div>`;
+  h+=`<div class="card"><h2>3 · What are the rules missing?</h2><div class="sub">Phrases the AI cited verbatim as complaints in reviews the rules did <b>not</b> tag. Each was re-checked against the whole sample: only phrases appearing in ≥2 reviews where the AI agreed ≥70% of the time are listed. ${R.unverified_evidence_count} AI evidence phrases were discarded because they were not found verbatim in the review.</div>`+
+   (R.suggested_keywords.length?tbl(['Add','Category','Phrase','Reviews containing it','AI agreed'],R.suggested_keywords.map(k=>[`<input type="checkbox" class="add" data-c="${esc(k.category)}" data-k="${esc(k.phrase)}">`,esc(k.category),`<code>${esc(k.phrase)}</code>`,k.reviews_with_phrase,P(k.precision)])):'<i>No phrase met the bar in this sample (try a larger sample).</i>')+
+   `<p><button id="apply">Apply ticked changes to the rules</button> <button class="ghost" id="reset">Reset rules to defaults</button> <span class="sub" id="applied">${Object.keys(ST.rules_override.add||{}).length||Object.keys(ST.rules_override.remove||{}).length?'Custom rules currently active in the dashboard.':''}</span></p>`+
+   `<h2 style="margin-top:14px;font-size:14px">1–2★ reviews with no keyword match ("Other negative")</h2><div class="sub">${R.other_negative.n_in_sample} in sample. What the AI found in them: ${Object.entries(R.other_negative.ai_category_counts).map(([k,v])=>`<b>${esc(k)}</b> ${v}`).join(' · ')||'–'}</div>`+
+   R.other_negative.examples.slice(0,6).map(e=>`<div class="ex">${e.rating}★ · ${esc(e.text)}<br><i>AI: ${esc(e.ai.join('; ')||'no complaint found')}</i></div>`).join('')+`</div>`;
+  const cats=Object.keys(R.rule_accuracy.reduce((a,r)=>(a[r.category]=1,a),{}));
+  h+=`<div class="card"><h2>4 · Complaint rates by department</h2><div class="sub">"Rules" = share of reviews-with-text matching the keyword rules (exact, full dataset). "AI" = weighted estimate from the labeled sample (shown only where the sample has ≥20 reviews for that department; small samples are noisy).</div>`+
+   tbl(['Department','Reviews w/ text','Sample n',...cats.flatMap(c=>[esc(c)+' rules',esc(c)+' AI'])],R.department_rates.map(r=>[esc(r.department),r.reviews_with_text.toLocaleString(),r.sample_n,...cats.flatMap(c=>[P(r['rules_'+c]),P(r['ai_'+c])])]))+`</div>`;
+  const xt=R.rating_vs_text_sentiment;
+  h+=`<div class="card"><h2>5 · Do star ratings match what the text says?</h2><div class="sub">Each row: share of that star rating whose <b>text</b> the AI judged positive / neutral / negative / mixed.</div>`+
+   tbl(['Stars','n','Positive','Neutral','Negative','Mixed','Has ≥1 complaint'],Object.entries(xt).map(([r,v])=>[r+'★',v.n,P(v.positive),P(v.neutral),P(v.negative),P(v.mixed),P(v.with_complaint)]))+
+   (xt[3]?`<p>For 3★ reviews, <b>${P(xt[3].neutral)}</b> read as neutral, ${P(xt[3].mixed)} mixed, ${P(xt[3].positive)} positive, ${P(xt[3].negative)} negative.</p>`:'')+`</div>`;
+  h+=`<div class="card"><h2>6 · Human spot-check</h2><div class="sub">Read these to verify the AI and the rules. Disagreements are the most informative reviews.</div>`+
+   Object.entries(R.spot_check).map(([c,v])=>`<details><summary><b>${esc(c)}</b> — rules said yes / AI said no (${v.rules_yes_ai_no.length}) · AI said yes / rules said no (${v.rules_no_ai_yes.length})</summary>`+
+     [['Rules tagged, AI found no such complaint',v.rules_yes_ai_no],['AI found a complaint, rules did not tag',v.rules_no_ai_yes]].map(([t,l])=>`<p><b>${t}</b></p>`+l.map(e=>`<div class="ex">${e.rating}★ · ${esc(e.text)}<br><i>rule hits: ${esc(JSON.stringify(e.rule_hits))} · AI: ${esc(e.ai.join('; ')||'none')}</i></div>`).join('')).join('')+`</details>`).join('')+`</div>`;
+  $('results').innerHTML=h;
+  const a=$('apply'); if(a){a.onclick=async()=>{const body={add:{},remove:{}};document.querySelectorAll('.add:checked').forEach(e=>(body.add[e.dataset.c]=body.add[e.dataset.c]||[]).push(e.dataset.k));document.querySelectorAll('.rm:checked').forEach(e=>(body.remove[e.dataset.c]=body.remove[e.dataset.c]||[]).push(e.dataset.k));
+    const r=await fetch('/api/apply_rules',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});$('applied').textContent=r.ok?'Saved. Reload the dashboard to see the updated rules.':'Failed';};
+    $('reset').onclick=async()=>{await fetch('/api/reset_rules',{method:'POST'});$('applied').textContent='Rules reset to defaults.';};}
+}
+status().then(()=>load());
+</script></body></html>
