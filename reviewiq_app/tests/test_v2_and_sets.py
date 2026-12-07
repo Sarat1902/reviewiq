@@ -149,7 +149,12 @@ def test_fresh_evidence_unchanged_and_recomputation_matches_export():
     assert float(exp["family_agreement"]) == s["family"]["agreement"] and float(exp["detail_agreement"]) == s["detail"]["agreement"]
     assert abs(float(exp["family_kappa"]) - s["family"]["kappa"]) < 1e-3 and abs(float(exp["family_macro_f1"]) - s["family"]["macro_f1"]) < 1e-3
     assert str(s["criteria_overall_pass"]) == exp["criteria_overall_pass"]
-    assert s["family"]["per_category"]["Fit & sizing"]["matches"] == 54 and s["detail"]["per_category"]["cut_unflattering"]["matches"] == 11
+    assert s["family"]["criterion_1_pass"] and s["family"]["criterion_2_pass"] and s["family"]["per_category"]["Fit & sizing"]["matches"] == 54 and s["detail"]["per_category"]["cut_unflattering"]["matches"] == 11
+
+def test_final_submission_manifest():
+    for line in (ROOT / "results/FINAL_SUBMISSION_SHA256.txt").read_text().splitlines():
+        digest, rel = line.split("  ", 1)
+        assert hashlib.sha256((ROOT / rel).read_bytes()).hexdigest() == digest, f"{rel} was modified after the final freeze"
 
 def test_opportunities_pages_and_data():
     import app as A

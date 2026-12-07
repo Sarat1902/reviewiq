@@ -1,3 +1,19 @@
+# ReviewIQ — final submission status
+
+**Frozen.** Tag `submission-v1`. Fresh pre-registered validation: **87% family-level agreement** (lower 90% bound 80.5%) and **80% detailed-category agreement**; both frozen success criteria passed. Original baseline: 30%. The gain cannot be attributed to the prompt alone (different sample and interface); one human rater; recommendations unvalidated.
+Start with `docs/SUBMISSION_SUMMARY.md`. Tests: `python tests/test_all.py && python tests/test_validation.py && python tests/test_evidence_integrity.py && python tests/test_v2_and_sets.py`.
+
+| Page | URL |
+|---|---|
+| Dashboard | `/` |
+| AI audit | `/audit` |
+| Opportunities (v2) / previous (v1) | `/opportunities` / `/opportunities/v1` |
+| Human validation: original / fresh / re-label | `/validate` / `/validate?set=fresh` / `/validate?set=rediag` |
+
+Artifact-to-commit map: `docs/VERSIONING.md`.
+
+---
+
 # ReviewIQ v2 — AI audit backend
 
 ```bash

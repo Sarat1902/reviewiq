@@ -172,7 +172,9 @@ def _fresh_validation():
     r = json.loads(p.read_text())
     return dict(n=r["n_scored"], family_agreement=r["family"]["agreement"], family_wilson90=r["family"]["wilson90"], family_kappa=r["family"]["kappa"],
                 family_macro_f1=r["family"]["macro_f1"], detail_agreement=r["detail"]["agreement"], detail_kappa=r["detail"]["kappa"],
-                criteria_met=r["criteria_overall_pass"], per_family={k: dict(human_n=v["human_n"], ai_n=v["ai_n"], precision=v["precision"], recall=v["recall"], low_n=v["low_n"])
+                criteria_met=r["criteria_overall_pass"], criterion_1_pass=r["family"]["criterion_1_pass"], criterion_2_pass=r["family"]["criterion_2_pass"],
+                per_detail={k: dict(human_n=v["human_n"], ai_n=v["ai_n"], precision=v["precision"], recall=v["recall"], low_n=v["low_n"]) for k, v in r["detail"]["per_category"].items()},
+                per_family={k: dict(human_n=v["human_n"], ai_n=v["ai_n"], precision=v["precision"], recall=v["recall"], low_n=v["low_n"])
                                                                      for k, v in r["family"]["per_category"].items()},
                 confidence_exploratory=dict(high=dict(n=r["confidence_exploratory"]["high"]["n"], family=r["confidence_exploratory"]["high"]["family_agreement"],
                                                       detail=r["confidence_exploratory"]["high"]["detail_agreement"]),

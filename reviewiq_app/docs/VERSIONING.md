@@ -29,3 +29,16 @@ Later work that changes the prompt or taxonomy must create a new version (v3) an
 | Independent recomputation of the fresh result | `scripts/final_evaluation.py`, `results/final_evaluation/summary.json` | this commit |
 | Fresh-evidence checksums ✔ | `results/validation_fresh/EVIDENCE_SHA256.txt` | this commit |
 | Final evaluation write-up | `docs/FINAL_EVALUATION.md` | this commit |
+
+## Final map (chronological)
+| Commit | What |
+|---|---|
+| `3c1d10d` | Original human validation evidence (locked, unmodified): the 30% baseline |
+| `cc8d508` | Human Validation module, regenerated v1 labels for the 1,000-review pool |
+| `a62177e` | Post-hoc analysis of the 70 disagreements, evidence checksums |
+| `0a415ae` | v2 instructions, v2 pool labels, fresh-validation protocol and criteria FROZEN (before the sample was drawn) |
+| `312b1f6` | Fresh sample drawn and Claude-labeled (sealed), v2 Opportunities page, diagnostic re-label set |
+| `7f3afdd` | Fresh validation evidence (locked, unmodified) |
+| `64683cc` | Independent recomputation, final evaluation documentation |
+| tag `submission-v1` | Final frozen state (this submission step; run `git rev-list -n1 submission-v1`) |
+Checksums: `results/PRESERVED_SHA256.txt`, `results/validation_analysis/EVIDENCE_SHA256.txt`, `results/validation_fresh/EVIDENCE_SHA256.txt`, `results/FINAL_SUBMISSION_SHA256.txt`.

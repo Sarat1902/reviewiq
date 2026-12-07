@@ -74,3 +74,14 @@ Entries state what was decided, why, and what was found, including failures and 
 | 52 | 2026-12-07 | **Corrected a stale statement.** The Opportunities page said "not yet validated"; it now states the fresh-test result, per-family precision/recall, and the confidence split with caveats. Estimates, labels, prompts and categories unchanged (regenerated numbers verified identical). Recommendations and praise stay tagged unvalidated. | Page screenshot checked; `test_opportunities_pages_and_data`. |
 | 53 | 2026-12-07 | **Development frozen as instructed.** No prompt, taxonomy or mapping change after the fresh sample. Any change would be v3 and need a new fresh sample. | `git diff` of prompt/taxonomy files empty. |
 | 54 | 2026-12-07 | **Still open for the submission:** the diagnostic re-label (if wanted), a second human rater, a pre-registered test of confidence routing, praise validation, and the earlier-noted dashboard rule bugs. | Stated, not hidden. |
+
+## Part 5 — Finalization for submission (2026-12-07)
+
+| # | Date | Decision / finding | Why / evidence |
+|---|---|---|---|
+| 55 | 2026-12-07 | **Re-verified from the pulled repo** (already at `64683cc` on top of `7f3afdd`): all checksum manifests pass; `final_evaluation.py` reproduces 87% / 80% / kappa / per-category figures from the raw paired labels. | `sha256sum -c`, script output. |
+| 56 | 2026-12-07 | **Opportunities page completed:** states that both pre-registered criteria PASSED with the values; added per-category fresh-test precision/recall to the explorer. Display change only; estimates, labels, prompts, taxonomy and criteria untouched. | `opportunities_v2.py`, `static/opportunities.html`. |
+| 57 | 2026-12-07 | **Single narrative document** (`SUBMISSION_SUMMARY.md`): original failure, diagnosis, revised approach, fresh result, category performance, exploratory confidence analysis, limitations. Attribution and same-model-family caveats kept in the main text, not buried. | Reader of the submission should not need to assemble the story. |
+| 58 | 2026-12-07 | **Final manifest** `results/FINAL_SUBMISSION_SHA256.txt` covers the final evaluation evidence, recomputation output, v2 labels, prompts, criteria and the final write-ups; enforced by a test. | `test_final_submission_manifest`. |
+| 59 | 2026-12-07 | **Tagged `submission-v1`** so the frozen state is addressable. Development frozen: any further change would be v3 plus a new fresh sample. | git tag. |
+| 60 | 2026-12-07 | **Page verification** with a real browser against all pages (`/`, `/audit`, `/opportunities`, `/opportunities/v1`, `/validate`, `?set=fresh` showing the locked report, `?set=rediag`): no console errors. Read-only; no labels written. | Playwright run. |
