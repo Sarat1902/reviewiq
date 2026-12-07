@@ -1,7 +1,7 @@
 # ReviewIQ — submission summary
 
 ReviewIQ analyzes the Kaggle Women's E-Commerce Clothing Reviews data (23,486 reviews) and turns dissatisfied reviews into
-prioritized business opportunities. Final state is tagged `submission-v1`. Development is frozen.
+prioritized business opportunities. Final frozen application state: commit `dc1b1fd` (any later commit changes documentation references only). Development is frozen.
 
 ## What the application does
 * **Dashboard (`/`)**: dataset overview, rating-based sentiment (labeled as a baseline), transparent keyword complaint categories, filters, review explorer, CSV upload.

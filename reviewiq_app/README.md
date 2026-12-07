@@ -1,6 +1,6 @@
 # ReviewIQ — final submission status
 
-**Frozen.** Tag `submission-v1`. Fresh pre-registered validation: **87% family-level agreement** (lower 90% bound 80.5%) and **80% detailed-category agreement**; both frozen success criteria passed. Original baseline: 30%. The gain cannot be attributed to the prompt alone (different sample and interface); one human rater; recommendations unvalidated.
+**Frozen.** Final application state: commit `dc1b1fd` (later commits change documentation references only). Fresh pre-registered validation: **87% family-level agreement** (lower 90% bound 80.5%) and **80% detailed-category agreement**; both frozen success criteria passed. Original baseline: 30%. The gain cannot be attributed to the prompt alone (different sample and interface); one human rater; recommendations unvalidated.
 Start with `docs/SUBMISSION_SUMMARY.md`. Tests: `python tests/test_all.py && python tests/test_validation.py && python tests/test_evidence_integrity.py && python tests/test_v2_and_sets.py`.
 
 | Page | URL |

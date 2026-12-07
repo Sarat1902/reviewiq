@@ -40,5 +40,5 @@ Later work that changes the prompt or taxonomy must create a new version (v3) an
 | `312b1f6` | Fresh sample drawn and Claude-labeled (sealed), v2 Opportunities page, diagnostic re-label set |
 | `7f3afdd` | Fresh validation evidence (locked, unmodified) |
 | `64683cc` | Independent recomputation, final evaluation documentation |
-| tag `submission-v1` | Final frozen state (this submission step; run `git rev-list -n1 submission-v1`) |
+| `dc1b1fd` | Final frozen application state: submission summary, final checksum manifest, Opportunities page shows both criteria passed. (A git tag could not be pushed from the build environment; create it with `git tag -a submission-v1 dc1b1fd && git push origin submission-v1`.) |
 Checksums: `results/PRESERVED_SHA256.txt`, `results/validation_analysis/EVIDENCE_SHA256.txt`, `results/validation_fresh/EVIDENCE_SHA256.txt`, `results/FINAL_SUBMISSION_SHA256.txt`.
