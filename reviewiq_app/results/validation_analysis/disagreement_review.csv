@@ -1,0 +1,71 @@
+review_id,reader_classification,size_direction_reversed,rationale
+7426,overlapping_definitions,0,"waist too wide on size-6 top; fit_body_area is the tightest fit, size/cut/fit all defensible"
+8374,overlapping_definitions,0,boxy/oversized tee: size_large vs cut boundary
+16353,overlapping_definitions,0,too much material in front; size vs cut boundary
+15351,overlapping_definitions,0,short torso + arms will not go through; length vs overall-small
+17085,human_label_contradicts_text,1,text says pants ran big; length too long. size_runs_small contradicts text
+19986,overlapping_definitions,0,short top + wide peplum; short read as small
+3912,human_label_contradicts_text,1,text says too big even in small; direction reversed
+4846,human_label_contradicts_text,1,"text says way too big, tent-like; direction reversed"
+16219,human_label_contradicts_text,1,text says far too loose; direction reversed
+2794,overlapping_definitions,0,not-as-pictured colors vs garish style; expectation gap vs style
+7525,overlapping_definitions,0,looks nothing like photo vs design is off
+20444,different_primary_choice,0,"color vs photo, ran large, too long: three genuine issues, neither label picks size"
+7445,overlapping_definitions,0,vest has wide opening by design; cut vs construction definition
+12128,human_label_contradicts_text,0,"faded color, odd front, voluminous back; construction_defect not supported"
+17058,overlapping_definitions,0,no elasticity: taxonomy gap between feel and durability
+17092,human_label_contradicts_text,0,scratchy foil-like fabric is fabric_feel
+14358,different_primary_choice,0,rise shorter than advertised + runs small
+14798,human_label_contradicts_text,0,more distressed than picture; fit_body_area unsupported
+4610,overlapping_definitions,0,20 minutes to put on (buttons only): usability not in taxonomy
+20782,overlapping_definitions,0,construction off per text; other is defensible but text names construction
+1639,human_label_contradicts_text,1,text says too big and droopy; direction reversed
+11723,different_primary_choice,0,"poor fit, gaping, cheap material, wrinkles: several genuine issues"
+5015,overlapping_definitions,0,skirt flares/bulky: cut vs style
+20146,overlapping_definitions,0,looks wide from sides on busty frame: cut/fit vs style
+18702,overlapping_definitions,0,no lining: not covered cleanly by any category
+20496,overlapping_definitions,0,huge armholes: fit/cut vs construction
+3967,different_primary_choice,0,"zipper location mismatch, runs large, flimsy fabric"
+13349,overlapping_definitions,0,jeans ripped after two washes: durability vs construction
+902,human_label_contradicts_text,0,inseam 28 not 24 as described; durability unsupported
+2199,human_label_contradicts_text,0,other colors different material than gray; durability unsupported
+6314,human_label_contradicts_text,0,too much fabric for petite frame; durability unsupported
+1441,different_primary_choice,0,oversized muumuu shape and cheap fabric both stated (human = AI secondary)
+20217,human_label_contradicts_text,0,pilling is fabric_durability; thin_sheer unsupported
+2428,positive_review_no_complaint,0,positive review; human assigned the topic mentioned
+3385,different_primary_choice,0,cannot button and see-through (human = AI secondary)
+1280,overlapping_definitions,0,shapeless bust line: cut vs fit (human = AI secondary)
+7605,different_primary_choice,0,"heavy fabric and large top, several issues"
+21427,overlapping_definitions,0,more cropped than expected: length vs fit
+13071,positive_review_no_complaint,0,review is positive; only minor caveats
+21802,human_label_contradicts_text,0,coat arrived creased; fit_body_area unsupported
+19564,different_primary_choice,0,"petite enormous, regular tight in arms (human = AI secondary)"
+4121,human_label_contradicts_text,0,"text says way too tight, runs small, order up; fit_body_area vs size_small"
+12686,human_label_contradicts_text,0,thin fabric not length
+21877,ambiguous_text,0,"vague: poor fabric, washed-out colors, terrible fit"
+14034,human_label_contradicts_text,0,large too snug; length unsupported
+153,human_label_contradicts_text,0,text says good length; length_wrong contradicts text
+11114,human_label_contradicts_text,0,item arrived pre-worn and stretched; not a photo mismatch
+19079,overlapping_definitions,0,"too boxy, too many buttons: cut/style vs other"
+16774,overlapping_definitions,0,cream vs ivory and boxier: expectation gap vs other
+3184,overlapping_definitions,0,"just ok, will return: other vs none_unclear definitions overlap"
+201,human_label_contradicts_text,0,text says swimming in a small; other unsupported
+11110,overlapping_definitions,0,looks like jodhpurs: style vs other
+1362,different_primary_choice,0,"torn dress with puckered seams, $300 (human = AI secondary)"
+19723,human_label_contradicts_text,0,embellishment bulky and stiff; no price complaint in text
+1106,different_primary_choice,0,thin cheap material and overpriced (human = AI secondary)
+20902,different_primary_choice,0,"rode high/too short, looked cheap (human = AI secondary)"
+11407,overlapping_definitions,0,generic poor quality with no specifics: taxonomy gap
+18191,human_label_contradicts_text,0,plasticky fabric; text says a small was perfect
+19896,human_label_contradicts_text,0,"heavy zipper at collarbone, waist too high; size_runs_large unsupported"
+2679,positive_review_no_complaint,0,positive: it fits
+14920,human_label_contradicts_text,1,text says runs two sizes too small; direction reversed
+17569,human_label_contradicts_text,0,thick fabric and generous cut; size_runs_small unsupported
+11637,positive_review_no_complaint,0,positive: fit is perfect
+19573,different_primary_choice,0,petite shipped as regular length plus tight arms
+16803,different_primary_choice,0,side zipper uncomfortable and detail under bust
+5541,human_label_contradicts_text,0,holes after one wash is fabric_durability
+17938,human_label_contradicts_text,0,see-through fabric is fabric_thin_sheer
+6359,human_label_contradicts_text,0,swim top way too small; style_dislike unsupported
+10413,human_label_contradicts_text,0,pants way too long; love the style
+16980,human_label_contradicts_text,0,text says runs very big; style_dislike unsupported

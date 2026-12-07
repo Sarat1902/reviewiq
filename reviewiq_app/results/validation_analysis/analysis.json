@@ -1,0 +1,398 @@
+{
+ "note": "POST-HOC EXPLORATORY. Same 100 reviews that produced the original result. Not a generalizable accuracy estimate.",
+ "originals_reproduced": {
+  "n": 100,
+  "agreement": 0.3,
+  "agreement_weighted": 0.2736,
+  "agreement_lenient_secondary": 0.37,
+  "kappa": 0.2483,
+  "macro_f1": 0.2847,
+  "n_disagreements": 70
+ },
+ "disagreement_types": {
+  "overlapping_definitions": 23,
+  "human_label_contradicts_text": 29,
+  "different_primary_choice": 13,
+  "positive_review_no_complaint": 4,
+  "ambiguous_text": 1
+ },
+ "size_direction_reversals": 6,
+ "sensitivity_ceiling_not_a_result": {
+  "if_all_human_contradicts_text_and_positive_reviews_counted_as_agreement": 0.63,
+  "meaning": "even under this maximal assumption agreement stays below 80%, so definition overlap and primary-issue choice also matter"
+ },
+ "label_usage": {
+  "size_runs_small": {
+   "human": 13,
+   "ai": 6
+  },
+  "size_runs_large": {
+   "human": 9,
+   "ai": 9
+  },
+  "length_wrong": {
+   "human": 4,
+   "ai": 7
+  },
+  "fit_body_area": {
+   "human": 13,
+   "ai": 9
+  },
+  "cut_unflattering": {
+   "human": 1,
+   "ai": 12
+  },
+  "fabric_thin_sheer": {
+   "human": 6,
+   "ai": 7
+  },
+  "fabric_feel": {
+   "human": 3,
+   "ai": 7
+  },
+  "fabric_durability": {
+   "human": 11,
+   "ai": 7
+  },
+  "construction_defect": {
+   "human": 7,
+   "ai": 7
+  },
+  "looks_different_than_photo": {
+   "human": 1,
+   "ai": 8
+  },
+  "style_dislike": {
+   "human": 15,
+   "ai": 6
+  },
+  "price_value": {
+   "human": 10,
+   "ai": 5
+  },
+  "other": {
+   "human": 7,
+   "ai": 5
+  },
+  "none_unclear": {
+   "human": 0,
+   "ai": 5
+  }
+ },
+ "cut_unflattering": {
+  "ai_n": 12,
+  "human_agrees": 1,
+  "human_used_label_total": 1,
+  "human_labels_for_ai_cut": {
+   "construction_defect": 2,
+   "style_dislike": 2,
+   "cut_unflattering": 1,
+   "fabric_feel": 1,
+   "size_runs_large": 3,
+   "fit_body_area": 1,
+   "size_runs_small": 1,
+   "other": 1
+  },
+  "reader_types_for_ai_cut_disagreements": {
+   "overlapping_definitions": 8,
+   "human_label_contradicts_text": 2,
+   "different_primary_choice": 1
+  },
+  "ai_secondary_for_ai_cut": {
+   "none": 2,
+   "fit_body_area": 4,
+   "looks_different_than_photo": 2,
+   "fabric_feel": 3,
+   "style_dislike": 1
+  },
+  "human_fit_and_sizing_family_share": [
+   6,
+   12
+  ],
+  "human_fit_and_sizing_family_share_ci90": [
+   0.286,
+   0.714
+  ],
+  "pool_share_ai_cut": 0.22
+ },
+ "human_label_for_cut_like_reviews": {
+  "human_cut_unflattering_total": 1
+ },
+ "broad_mapping_page_families": {
+  "mapping": {
+   "size_runs_small": "Fit & sizing",
+   "size_runs_large": "Fit & sizing",
+   "length_wrong": "Fit & sizing",
+   "fit_body_area": "Fit & sizing",
+   "cut_unflattering": "Fit & sizing",
+   "fabric_thin_sheer": "Fabric & materials",
+   "fabric_feel": "Fabric & materials",
+   "fabric_durability": "Fabric & materials",
+   "looks_different_than_photo": "Expectation gap (photos / style)",
+   "style_dislike": "Expectation gap (photos / style)",
+   "construction_defect": "Construction & QC",
+   "price_value": "Price & value",
+   "other": "Other / none",
+   "none_unclear": "Other / none"
+  },
+  "agreement": 0.56,
+  "kappa": 0.4107,
+  "per_group": [
+   {
+    "group": "Construction & QC",
+    "human_n": 7,
+    "ai_n": 7,
+    "matches": 2,
+    "precision": 0.286,
+    "recall": 0.286
+   },
+   {
+    "group": "Expectation gap (photos / style)",
+    "human_n": 16,
+    "ai_n": 14,
+    "matches": 7,
+    "precision": 0.5,
+    "recall": 0.438
+   },
+   {
+    "group": "Fabric & materials",
+    "human_n": 20,
+    "ai_n": 21,
+    "matches": 13,
+    "precision": 0.619,
+    "recall": 0.65
+   },
+   {
+    "group": "Fit & sizing",
+    "human_n": 40,
+    "ai_n": 43,
+    "matches": 28,
+    "precision": 0.651,
+    "recall": 0.7
+   },
+   {
+    "group": "Other / none",
+    "human_n": 7,
+    "ai_n": 10,
+    "matches": 1,
+    "precision": 0.1,
+    "recall": 0.143
+   },
+   {
+    "group": "Price & value",
+    "human_n": 10,
+    "ai_n": 5,
+    "matches": 5,
+    "precision": 1.0,
+    "recall": 0.5
+   }
+  ],
+  "confusion": {
+   "Construction & QC": {
+    "Construction & QC": 2,
+    "Expectation gap (photos / style)": 1,
+    "Fabric & materials": 1,
+    "Fit & sizing": 3,
+    "Other / none": 0,
+    "Price & value": 0
+   },
+   "Expectation gap (photos / style)": {
+    "Construction & QC": 1,
+    "Expectation gap (photos / style)": 7,
+    "Fabric & materials": 2,
+    "Fit & sizing": 5,
+    "Other / none": 1,
+    "Price & value": 0
+   },
+   "Fabric & materials": {
+    "Construction & QC": 1,
+    "Expectation gap (photos / style)": 1,
+    "Fabric & materials": 13,
+    "Fit & sizing": 4,
+    "Other / none": 1,
+    "Price & value": 0
+   },
+   "Fit & sizing": {
+    "Construction & QC": 0,
+    "Expectation gap (photos / style)": 3,
+    "Fabric & materials": 3,
+    "Fit & sizing": 28,
+    "Other / none": 6,
+    "Price & value": 0
+   },
+   "Other / none": {
+    "Construction & QC": 2,
+    "Expectation gap (photos / style)": 2,
+    "Fabric & materials": 0,
+    "Fit & sizing": 2,
+    "Other / none": 1,
+    "Price & value": 0
+   },
+   "Price & value": {
+    "Construction & QC": 1,
+    "Expectation gap (photos / style)": 0,
+    "Fabric & materials": 2,
+    "Fit & sizing": 1,
+    "Other / none": 1,
+    "Price & value": 5
+   }
+  },
+  "agreement_ci90_wilson": [
+   0.478,
+   0.639
+  ]
+ },
+ "broad_mapping_proposed": {
+  "mapping": {
+   "size_runs_small": "Size & fit",
+   "size_runs_large": "Size & fit",
+   "length_wrong": "Size & fit",
+   "fit_body_area": "Size & fit",
+   "cut_unflattering": "Shape & style",
+   "style_dislike": "Shape & style",
+   "fabric_thin_sheer": "Fabric",
+   "fabric_feel": "Fabric",
+   "fabric_durability": "Fabric",
+   "construction_defect": "Construction / QC",
+   "looks_different_than_photo": "Photo & description gap",
+   "price_value": "Price & value",
+   "other": "Other / none",
+   "none_unclear": "Other / none"
+  },
+  "agreement": 0.5,
+  "kappa": 0.3676,
+  "per_group": [
+   {
+    "group": "Construction / QC",
+    "human_n": 7,
+    "ai_n": 7,
+    "matches": 2,
+    "precision": 0.286,
+    "recall": 0.286
+   },
+   {
+    "group": "Fabric",
+    "human_n": 20,
+    "ai_n": 21,
+    "matches": 13,
+    "precision": 0.619,
+    "recall": 0.65
+   },
+   {
+    "group": "Other / none",
+    "human_n": 7,
+    "ai_n": 10,
+    "matches": 1,
+    "precision": 0.1,
+    "recall": 0.143
+   },
+   {
+    "group": "Photo & description gap",
+    "human_n": 1,
+    "ai_n": 8,
+    "matches": 0,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   {
+    "group": "Price & value",
+    "human_n": 10,
+    "ai_n": 5,
+    "matches": 5,
+    "precision": 1.0,
+    "recall": 0.5
+   },
+   {
+    "group": "Shape & style",
+    "human_n": 16,
+    "ai_n": 18,
+    "matches": 7,
+    "precision": 0.389,
+    "recall": 0.438
+   },
+   {
+    "group": "Size & fit",
+    "human_n": 39,
+    "ai_n": 31,
+    "matches": 22,
+    "precision": 0.71,
+    "recall": 0.564
+   }
+  ],
+  "confusion": {
+   "Construction / QC": {
+    "Construction / QC": 2,
+    "Fabric": 1,
+    "Other / none": 0,
+    "Photo & description gap": 1,
+    "Price & value": 0,
+    "Shape & style": 2,
+    "Size & fit": 1
+   },
+   "Fabric": {
+    "Construction / QC": 1,
+    "Fabric": 13,
+    "Other / none": 1,
+    "Photo & description gap": 1,
+    "Price & value": 0,
+    "Shape & style": 1,
+    "Size & fit": 3
+   },
+   "Other / none": {
+    "Construction / QC": 2,
+    "Fabric": 0,
+    "Other / none": 1,
+    "Photo & description gap": 1,
+    "Price & value": 0,
+    "Shape & style": 2,
+    "Size & fit": 1
+   },
+   "Photo & description gap": {
+    "Construction / QC": 0,
+    "Fabric": 0,
+    "Other / none": 1,
+    "Photo & description gap": 0,
+    "Price & value": 0,
+    "Shape & style": 0,
+    "Size & fit": 0
+   },
+   "Price & value": {
+    "Construction / QC": 1,
+    "Fabric": 2,
+    "Other / none": 1,
+    "Photo & description gap": 0,
+    "Price & value": 5,
+    "Shape & style": 0,
+    "Size & fit": 1
+   },
+   "Shape & style": {
+    "Construction / QC": 1,
+    "Fabric": 2,
+    "Other / none": 0,
+    "Photo & description gap": 3,
+    "Price & value": 0,
+    "Shape & style": 7,
+    "Size & fit": 3
+   },
+   "Size & fit": {
+    "Construction / QC": 0,
+    "Fabric": 3,
+    "Other / none": 6,
+    "Photo & description gap": 2,
+    "Price & value": 0,
+    "Shape & style": 6,
+    "Size & fit": 22
+   }
+  },
+  "agreement_ci90_wilson": [
+   0.419,
+   0.581
+  ]
+ },
+ "fine_agreement_excluding_flagged_rows": {
+  "n": 67,
+  "agreement": 0.4478,
+  "note": "reader-flagged rows removed; reader is the same model family as the labeler, so treat as illustrative"
+ },
+ "broad_page_excluding_flagged_rows": 0.6567
+}
