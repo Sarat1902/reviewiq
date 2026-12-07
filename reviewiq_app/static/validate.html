@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ReviewIQ – Human Validation</title>
+<style>
+:root{--ink:#1c2430;--mute:#667085;--line:#e4e7ec;--brand:#2b4c7e;--pos:#2e7d5b;--neg:#c0453a;--amb:#c98a1b}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 -apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f5f6f8;color:var(--ink)}
+header{background:var(--brand);color:#fff;padding:14px 28px;display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}header h1{margin:0;font-size:20px}header a{color:#fff;font-size:13px}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 20px 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 4px;font-size:17px}h3{margin:14px 0 6px;font-size:15px}.sub{color:var(--mute);font-size:12.5px;margin-bottom:10px}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--mute);font-size:12px}
+.rev{font-size:16px;line-height:1.65;white-space:pre-wrap;background:#fbfcfe;border-left:4px solid var(--brand);padding:14px 18px;border-radius:6px;margin:10px 0}
+.rev b.t{display:block;font-size:17px;margin-bottom:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px;margin-top:10px}
+.opt{border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.opt:hover{border-color:var(--brand)}.opt.sel{border-color:var(--brand);background:#eaf0fa;box-shadow:0 0 0 2px #2b4c7e33}
+.opt b{display:block;font-size:13px}.opt span{display:block;font-size:11.8px;color:var(--mute);line-height:1.35;margin-top:2px}
+.opt kbd{float:right;background:#eef0f3;border-radius:4px;padding:0 6px;font-size:11px;color:var(--mute)}
+.opt.none{border-style:dashed}
+button.b{background:var(--brand);color:#fff;border:0;border-radius:7px;padding:8px 14px;font:inherit;cursor:pointer}button.b.alt{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+button.b:disabled{opacity:.4;cursor:not-allowed}
+.nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.jump{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;margin-top:8px}
+.jump button{border:1px solid var(--line);background:#fff;border-radius:4px;font-size:11px;padding:3px 0;cursor:pointer}
+.jump button.done{background:#dff1e8;border-color:#a9d6bf}.jump button.cur{outline:2px solid var(--brand)}
+.bar{height:10px;background:#eef0f3;border-radius:5px;overflow:hidden}.bar div{height:100%;background:var(--pos)}
+.tag{display:inline-block;padding:1px 9px;border-radius:99px;font-size:11.5px;background:#eef0f3}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.kpi{border:1px solid var(--line);border-radius:8px;padding:10px 14px}.kpi b{font-size:24px;display:block}.kpi small{color:var(--mute)}
+.warn{border-left:4px solid var(--amb);background:#fffaf0;padding:8px 12px;border-radius:4px;font-size:13px;margin:8px 0}
+.dis{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0;font-size:13px}.dis .q{color:#344054;margin:6px 0;white-space:pre-wrap}
+.cm td,.cm th{text-align:center;padding:3px 5px;font-size:11.5px}.cm th.r{text-align:left;white-space:nowrap}
+.low{color:var(--neg)}.ok{color:var(--pos)}
+#modal{position:fixed;inset:0;background:#0006;display:none;align-items:center;justify-content:center}#modal .box{background:#fff;border-radius:10px;padding:22px;max-width:460px}
+textarea{width:100%;border:1px solid var(--line);border-radius:6px;padding:6px;font:inherit;height:48px}
+</style></head><body>
+<header><h1>ReviewIQ — Human Validation</h1><a href="/">← Dashboard</a><a href="/audit">AI Audit</a><a href="/opportunities">Opportunities</a></header>
+<div class="wrap" id="app">Loading…</div>
+<div id="modal"><div class="box"><h2>Lock your answers?</h2><p>Once locked you <b>cannot change</b> any label. ReviewIQ will then reveal Claude's labels and compute agreement against your labels.</p>
+<div class="nav"><button class="b" id="yes">Lock &amp; reveal results</button><button class="b alt" id="no">Keep editing</button></div></div></div>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nice=s=>s.replace(/_/g,' '),P=x=>x==null?'–':(100*x).toFixed(1)+'%',F=x=>x==null?'–':x.toFixed(2);
+const KEYS=['1','2','3','4','5','6','7','8','9','0','q','w','e','r'];
+let S=null,cur=0,saveTimer=null;
+
+async function load(){
+  const r=await fetch('/api/validate/state'); if(!r.ok){ $('app').innerHTML='<div class="card">'+esc((await r.json()).error)+'</div>'; return; }
+  S=await r.json();
+  if(S.locked){ showReport(); return; }
+  cur=Math.max(0,S.items.findIndex(i=>!i.answer)); if(cur<0)cur=0; drawLabeler();
+}
+
+function drawLabeler(){
+  const it=S.items[cur], ans=it.answer, n=S.items.length, done=S.items.filter(i=>i.answer).length;
+  const opts=Object.entries(S.categories).map(([k,d],j)=>`<button class="opt ${k==='none_unclear'?'none':''} ${ans&&ans.label===k?'sel':''}" data-k="${k}"><kbd>${KEYS[j]}</kbd><b>${nice(k)}</b><span>${esc(d)}</span></button>`).join('');
+  $('app').innerHTML=`
+  <div class="card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><div><h2>Review ${cur+1} of ${n}</h2>
+   <div class="sub">Label from the words only. You are not shown the star rating, any recommend flag, keyword tags or Claude's label — by design.</div></div>
+   <div style="min-width:220px"><div class="bar"><div style="width:${done}%"></div></div><div class="sub" id="savemsg">${done}/${n} answered · progress is saved automatically</div></div></div>
+   <span class="tag">Department: ${esc(it.cls)}</span>
+   <div class="rev"><b class="t">${esc(it.title)||'<i>(no title)</i>'}</b>${esc(it.text)}</div>
+   <b>What is the single most important issue this customer reports?</b> <span class="sub">Pick one. Use "other" for a real problem outside the list; use "no complaint / unclear" if there is no real problem or you cannot tell.</span>
+   <div class="opts">${opts}</div>
+   <div style="margin-top:10px"><span class="sub">Optional note (saved with your label, not shown to anyone else):</span><textarea id="note">${esc(ans?ans.note:'')}</textarea></div>
+   <div class="nav"><button class="b alt" id="prev" ${cur===0?'disabled':''}>← Previous</button><button class="b alt" id="next" ${cur===n-1?'disabled':''}>Next →</button>
+    <button class="b alt" id="nextun">Next unanswered</button><button class="b alt" id="clr" ${ans?'':'disabled'}>Clear my answer</button>
+    <span style="flex:1"></span><button class="b" id="review" ${done<n?'disabled':''}>Review &amp; lock${done<n?` (${n-done} left)`:''}</button></div>
+   <div class="jump">${S.items.map((x,i)=>`<button data-i="${i}" class="${x.answer?'done':''} ${i===cur?'cur':''}">${i+1}</button>`).join('')}</div>
+   <div class="sub" style="margin-top:6px">Shortcuts: ← → move, keys shown on each option select it. Green = answered. You can revise any answer until you lock.</div></div>`;
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(b.dataset.k));
+  document.querySelectorAll('.jump button').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;drawLabeler()});
+  $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('review').onclick=()=>{$('modal').style.display='flex'};
+  $('nextun').onclick=()=>{const k=S.items.findIndex((x,i)=>!x.answer&&i>cur),j=k>=0?k:S.items.findIndex(x=>!x.answer);if(j>=0){cur=j;drawLabeler()}};
+  $('clr').onclick=()=>save(null);
+  $('note').oninput=()=>{clearTimeout(saveTimer);saveTimer=setTimeout(()=>{if(S.items[cur].answer)save(S.items[cur].answer.label,false)},600)};
+}
+function go(d){cur=Math.min(S.items.length-1,Math.max(0,cur+d));drawLabeler()}
+function choose(k){save(k)}
+async function save(label,redraw=true){
+  const it=S.items[cur], note=$('note')?$('note').value:'';
+  const r=await fetch('/api/validate/answer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:it.id,label,note})});
+  if(!r.ok){alert((await r.json()).error);return}
+  it.answer=label?{label,note}:null;
+  if(label && !it.answer.at) it.answer.at='';
+  if(redraw)drawLabeler(); $('savemsg').textContent=S.items.filter(i=>i.answer).length+'/'+S.items.length+' answered · saved ✓';
+}
+document.addEventListener('keydown',e=>{
+  if(!S||S.locked||e.target.tagName==='TEXTAREA')return;
+  if(e.key==='ArrowLeft')go(-1);else if(e.key==='ArrowRight')go(1);
+  else{const j=KEYS.indexOf(e.key.toLowerCase());const ks=Object.keys(S.categories);if(j>=0&&j<ks.length)choose(ks[j])}
+});
+$('no').onclick=()=>{$('modal').style.display='none'};
+$('yes').onclick=async()=>{const r=await fetch('/api/validate/lock',{method:'POST'});$('modal').style.display='none';
+  if(!r.ok){alert((await r.json()).error);return} S.locked=true;showReport()};
+
+async function showReport(){
+  const R=await (await fetch('/api/validate/report')).json(), m=R.sampling;
+  const cats=R.categories;
+  let max=1;cats.forEach(h=>cats.forEach(a=>{if(h!==a)max=Math.max(max,R.confusion[h][a])}));
+  const cell=(h,a)=>{const v=R.confusion[h][a];const on=h===a;const al=v?(on?0.55:0.15+0.6*v/max):0;
+    return `<td style="background:${v?(on?`rgba(46,125,91,${al})`:`rgba(192,69,58,${al})`):'transparent'}">${v||''}</td>`};
+  const files=['human_labels.csv','evaluation_summary.csv','evaluation_by_issue.csv','confusion_matrix.csv','disagreements.csv','paired_labels.csv'];
+  $('app').innerHTML=`
+  <div class="card"><h2>Evaluation: Claude's primary issue vs. your labels</h2>
+   <div class="sub">Locked ${esc(R.locked_at)} · ${R.n} reviews · sampling seed ${m.seed} · <b>your labels are the reference</b>.</div>
+   <div class="grid">
+    <div class="kpi"><b>${P(R.agreement)}</b>overall agreement<br><small>90% range ${P(R.agreement_ci90[0])}–${P(R.agreement_ci90[1])}</small></div>
+    <div class="kpi"><b>${F(R.kappa)}</b>Cohen's kappa<br><small>${esc(R.kappa_band)} · 90% range ${F(R.kappa_ci90&&R.kappa_ci90[0])}–${F(R.kappa_ci90&&R.kappa_ci90[1])}</small></div>
+    <div class="kpi"><b>${F(R.macro_f1)}</b>macro F1<br><small>weighted F1 ${F(R.weighted_f1)}</small></div>
+    <div class="kpi"><b>${P(R.agreement_weighted)}</b>pool-weighted agreement<br><small>re-weights the stratified sample to the 1,000-review labeled pool</small></div>
+    <div class="kpi"><b>${P(R.agreement_lenient_secondary)}</b>lenient agreement<br><small>also counts Claude's secondary issue</small></div></div>
+   <div class="warn"><b>Read with care.</b> Single human rater, ${R.n} reviews, sample stratified on Claude's label (rare issues are over-represented, so overall agreement is <i>not</i> the share of all reviews Claude gets right). Categories with fewer than ${10} of your labels are marked unreliable. Agreement shows consistency with one person, not objective truth.</div>
+   <div class="nav">${files.map(f=>`<a href="/api/validate/export/${f}"><button class="b alt">⬇ ${f}</button></a>`).join('')}</div>
+   <div class="sub">The same CSVs were also saved in <code>reviewiq_app/results/validation/exports/</code> at lock time — commit them to keep the evidence.</div></div>
+  <div class="card"><h2>Agreement by issue type</h2><div class="sub">"Agreement" = of the reviews <i>you</i> put in this issue, the share Claude also did (equals recall). Precision = of the reviews Claude put in this issue, the share you did.</div>
+   <table><tr><th>Issue</th><th>Your n</th><th>Claude n</th><th>Matches</th><th>Agreement</th><th>Precision</th><th>Recall</th><th>F1</th><th></th></tr>
+   ${R.per_issue.map(p=>`<tr><td>${nice(p.issue)}</td><td>${p.human_n}</td><td>${p.ai_n}</td><td>${p.matches}</td><td>${P(p.agreement)}</td><td>${P(p.precision)}</td><td>${P(p.recall)}</td><td>${F(p.f1)}</td><td class="low">${p.low_n?'small n – unreliable':''}</td></tr>`).join('')}</table></div>
+  <div class="card"><h2>Confusion matrix</h2><div class="sub">Rows = your label (reference), columns = Claude's label. Green diagonal = agreement; red = disagreement (darker = more reviews).</div>
+   <div style="overflow-x:auto"><table class="cm"><tr><th></th>${cats.map(c=>`<th>${nice(c)}</th>`).join('')}</tr>
+   ${cats.map(h=>`<tr><th class="r">${nice(h)}</th>${cats.map(a=>cell(h,a)).join('')}</tr>`).join('')}</table></div>
+   <h3>Most frequent disagreements (yours → Claude's)</h3>
+   <table>${R.top_confusions.map(c=>`<tr><td>${nice(c.human)} → ${nice(c.ai)}</td><td>${c.n}</td></tr>`).join('')||'<tr><td>none</td></tr>'}</table></div>
+  <div class="card"><h2>Disagreement examples (${R.n_disagreements})</h2><div class="sub">Sorted by the most frequent confusion pair. Use these to decide whether the prompt, the taxonomy, or your own labeling needs another look.</div>
+   ${R.disagreements.map(d=>`<div class="dis"><b>#${d.id}</b> <span class="tag">${esc(d.cls)}</span> You: <b>${nice(d.human)}</b> · Claude: <b>${nice(d.ai)}</b>${d.ai_secondary?` (secondary: ${nice(d.ai_secondary)}${d.human_matches_ai_secondary?' — matches yours':''})`:''}
+    <div class="q"><b>${esc(d.title)}</b> ${esc(d.text)}</div><div class="sub">Claude's note: ${esc(d.ai_specific_problem)}${d.note?` · your note: ${esc(d.note)}`:''}</div></div>`).join('')}</div>`;
+}
+load();
+</script></body></html>

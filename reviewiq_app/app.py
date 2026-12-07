@@ -12,6 +12,7 @@ from flask import Flask, jsonify, request, send_from_directory, Response
 
 import ai_audit
 import core
+import validation
 
 HERE = Path(__file__).parent
 app = Flask(__name__, static_folder=None)
@@ -128,6 +129,73 @@ def reset_rules():
     if OVERRIDE.exists():
         OVERRIDE.unlink()
     return jsonify(ok=True)
+
+
+# ---------------------------------------------------------------- Human Validation (blinded labeling + evaluation)
+VSTORE = validation.Store(Path(os.environ.get("REVIEWIQ_VALIDATION_DIR", validation.VAL_DIR)))   # env override is for tests only
+BLIND_KEYS = ("id", "order", "cls", "title", "text")   # whitelist: nothing else ever reaches the browser before lock
+
+
+@app.get("/validate")
+def validate_page():
+    return send_from_directory(HERE / "static", "validate.html")
+
+
+@app.get("/api/validate/state")
+def validate_state():
+    if not VSTORE.exists():
+        return jsonify(error="validation set not built; run: python scripts/build_validation_set.py"), 404
+    st = VSTORE.state()
+    items = [{**{k: i[k] for k in BLIND_KEYS}, "answer": st["answers"].get(str(i["id"]))} for i in VSTORE.items()]
+    return jsonify(items=items, categories=validation.CATEGORIES, locked=st["locked"], locked_at=st["locked_at"],
+                   answered=len(st["answers"]), total=len(items), set_hash=st["set_hash"])
+
+
+@app.post("/api/validate/answer")
+def validate_answer():
+    b = request.get_json(force=True)
+    try:
+        if b.get("label") in (None, ""):
+            st = VSTORE.clear(int(b["id"]))
+        else:
+            st = VSTORE.answer(int(b["id"]), b["label"], b.get("note", ""))
+    except validation.Locked as e:
+        return jsonify(error=str(e)), 409
+    except (ValueError, KeyError, TypeError) as e:
+        return jsonify(error=str(e)), 400
+    return jsonify(ok=True, answered=len(st["answers"]))
+
+
+@app.post("/api/validate/lock")
+def validate_lock():
+    try:
+        st = VSTORE.lock()
+    except ValueError as e:
+        return jsonify(error=str(e)), 400
+    return jsonify(ok=True, locked_at=st["locked_at"])
+
+
+@app.get("/api/validate/report")
+def validate_report():
+    try:
+        return jsonify(VSTORE.report())
+    except validation.Locked as e:
+        return jsonify(error=str(e)), 403
+
+
+@app.get("/api/validate/export/<name>")
+def validate_export(name):
+    try:
+        if name == "human_labels.csv" and not VSTORE.state()["locked"]:
+            text = VSTORE.human_labels_csv()          # human-only, safe before lock
+        else:
+            files = validation.exports(VSTORE.report(), VSTORE.pairs(), VSTORE.state())
+            if name not in files:
+                return jsonify(error="unknown export"), 404
+            text = files[name]
+    except validation.Locked as e:
+        return jsonify(error=str(e)), 403
+    return Response(text, mimetype="text/csv", headers={"Content-Disposition": f"attachment; filename={name}"})
 
 
 def create():

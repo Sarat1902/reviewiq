@@ -1,0 +1,1043 @@
+{
+ "meta": {
+  "seed": 20261107,
+  "n": 100,
+  "floor_per_category": 5,
+  "pool_size": 1000,
+  "pool_by_category": {
+   "construction_defect": 58,
+   "cut_unflattering": 220,
+   "fabric_durability": 78,
+   "fabric_feel": 57,
+   "fabric_thin_sheer": 63,
+   "fit_body_area": 130,
+   "length_wrong": 52,
+   "looks_different_than_photo": 95,
+   "none_unclear": 12,
+   "other": 15,
+   "price_value": 19,
+   "size_runs_large": 124,
+   "size_runs_small": 48,
+   "style_dislike": 29
+  },
+  "allocation": {
+   "construction_defect": 7,
+   "cut_unflattering": 12,
+   "fabric_durability": 7,
+   "fabric_feel": 7,
+   "fabric_thin_sheer": 7,
+   "fit_body_area": 9,
+   "length_wrong": 7,
+   "looks_different_than_photo": 8,
+   "none_unclear": 5,
+   "other": 5,
+   "price_value": 5,
+   "size_runs_large": 9,
+   "size_runs_small": 6,
+   "style_dislike": 6
+  },
+  "created": "2026-12-07 19:05:58"
+ },
+ "items": [
+  {
+   "id": 8821,
+   "ai_category": "fabric_feel",
+   "ai_primary": "fabric_feel",
+   "ai_secondary": "length_wrong",
+   "ai_text_supports": true,
+   "ai_specific_problem": "sweater too itchy and clingy at waist",
+   "stratum": "fabric_feel",
+   "weight": 8.142857142857142
+  },
+  {
+   "id": 5851,
+   "ai_category": "fabric_feel",
+   "ai_primary": "fabric_feel",
+   "ai_secondary": "looks_different_than_photo",
+   "ai_text_supports": true,
+   "ai_specific_problem": "fabric sheds and itches terribly",
+   "stratum": "fabric_feel",
+   "weight": 8.142857142857142
+  },
+  {
+   "id": 7445,
+   "ai_category": "cut_unflattering",
+   "ai_primary": "cut_unflattering",
+   "ai_secondary": null,
+   "ai_text_supports": true,
+   "ai_specific_problem": "vest has wide front opening, not warm",
+   "stratum": "cut_unflattering",
+   "weight": 18.333333333333332
+  },
+  {
+   "id": 20496,
+   "ai_category": "fit_body_area",
+   "ai_primary": "fit_body_area",
+   "ai_secondary": "cut_unflattering",
+   "ai_text_supports": true,
+   "ai_specific_problem": "huge armholes show bra and inside back",
+   "stratum": "fit_body_area",
+   "weight": 14.444444444444445
+  },
+  {
+   "id": 13071,
+   "ai_category": "none_unclear",
+   "ai_primary": "other",
+   "ai_secondary": null,
+   "ai_text_supports": false,
+   "ai_specific_problem": "review is positive about romper",
+   "stratum": "none_unclear",
+   "weight": 2.4
+  },
+  {
+   "id": 7852,
+   "ai_category": "price_value",
+   "ai_primary": "price_value",
+   "ai_secondary": "fabric_feel",
+   "ai_text_supports": true,
+   "ai_specific_problem": "boxy and itchy for the price",
+   "stratum": "price_value",
+   "weight": 3.8
+  },
+  {
+   "id": 9373,
+   "ai_category": "fabric_durability",
+   "ai_primary": "fabric_durability",
+   "ai_secondary": "size_runs_small",
+   "ai_text_supports": true,
+   "ai_specific_problem": "shrank badly after cold delicate wash",
+   "stratum": "fabric_durability",
+   "weight": 11.142857142857142
+  },
+  {
+   "id": 14920,
+   "ai_category": "size_runs_small",
+   "ai_primary": "size_runs_small",
+   "ai_secondary": null,
+   "ai_text_supports": true,
+   "ai_specific_problem": "runs two sizes too small, fits a child",
+   "stratum": "size_runs_small",
+   "weight": 8.0
+  },
+  {
+   "id": 6031,
+   "ai_category": "fit_body_area",
+   "ai_primary": "fit_body_area",
+   "ai_secondary": null,
+   "ai_text_supports": true,
+   "ai_specific_problem": "neckline cut too low in front",
+   "stratum": "fit_body_area",
+   "weight": 14.444444444444445
+  },
+  {
+   "id": 7255,
+   "ai_category": "fit_body_area",
+   "ai_primary": "fit_body_area",
+   "ai_secondary": "fabric_thin_sheer",
+   "ai_text_supports": true,
+   "ai_specific_problem": "rigid elastic top will not go past mid-calf",
+   "stratum": "fit_body_area",
+   "weight": 14.444444444444445
+  },
+  {
+   "id": 98,
+   "ai_category": "size_runs_large",
+   "ai_primary": "size_runs_large",
+   "ai_secondary": "fabric_thin_sheer",
+   "ai_text_supports": true,
+   "ai_specific_problem": "huge and shapeless with thin support",
+   "stratum": "size_runs_large",
+   "weight": 13.777777777777779
+  },
+  {
+   "id": 11407,
+   "ai_category": "other",
+   "ai_primary": "other",
+   "ai_secondary": null,
+   "ai_text_supports": true,
+   "ai_specific_problem": "fabric quality and fit poor, no specifics",
+   "stratum": "other",
+   "weight": 3.0
+  },
+  {
+   "id": 14358,
+   "ai_category": "looks_different_than_photo",
+   "ai_primary": "looks_different_than_photo",
+   "ai_secondary": "size_runs_small",
+   "ai_text_supports": true,
+   "ai_specific_problem": "rise lower than advertised, runs small",
+   "stratum": "looks_different_than_photo",
+   "weight": 11.875
+  },
+  {
+   "id": 14798,
+   "ai_category": "looks_different_than_photo",
+   "ai_primary": "looks_different_than_photo",
+   "ai_secondary": null,
+   "ai_text_supports": true,
+   "ai_specific_problem": "jeans more distressed than in picture",
+   "stratum": "looks_different_than_photo",
+   "weight": 11.875
+  },
+  {
+   "id": 4121,
+   "ai_category": "size_runs_small",
+   "ai_primary": "size_runs_small",
+   "ai_secondary": null,
+   "ai_text_supports": true,
+   "ai_specific_problem": "way too tight, runs small",
+   "stratum": "size_runs_small",
+   "weight": 8.0
+  },
+  {
+   "id": 20902,
+   "ai_category": "length_wrong",
+   "ai_primary": "length_wrong",
+   "ai_secondary": "price_value",
+   "ai_text_supports": true,
+   "ai_specific_problem": "piece rides too high, needs to be longer",
+   "stratum": "length_wrong",
+   "weight": 7.428571428571429
+  },
+  {
+   "id": 13349,
+   "ai_category": "construction_defect",
+   "ai_primary": "construction_defect",
+   "ai_secondary": "size_runs_large",
+   "ai_text_supports": true,
+   "ai_specific_problem": "jeans ripped at front crotch after two washes",
+   "stratum": "construction_defect",
+   "weight": 8.285714285714286
+  },
+  {
+   "id": 20444,
+   "ai_category": "looks_different_than_photo",
+   "ai_primary": "looks_different_than_photo",
+   "ai_secondary": "size_runs_large",
+   "ai_text_supports": true,
+   "ai_specific_problem": "color more bronzy and shiny than photo",
+   "stratum": "looks_different_than_photo",
+   "weight": 11.875
+  },
+  {
+   "id": 17092,
+   "ai_category": "fabric_feel",
+   "ai_primary": "fabric_feel",
+   "ai_secondary": "cut_unflattering",
+   "ai_text_supports": true,
+   "ai_specific_problem": "slip fabric scratchy like foil wrapping paper",
+   "stratum": "fabric_feel",
+   "weight": 8.142857142857142
+  },
+  {
+   "id": 20146,
+   "ai_category": "cut_unflattering",
+   "ai_primary": "cut_unflattering",
+   "ai_secondary": "fit_body_area",
+   "ai_text_supports": true,
+   "ai_specific_problem": "looks wide from side on busty frame",
+   "stratum": "cut_unflattering",
+   "weight": 18.333333333333332
+  },
+  {
+   "id": 17938,
+   "ai_category": "fabric_thin_sheer",
+   "ai_primary": "fabric_thin_sheer",
+   "ai_secondary": "length_wrong",
+   "ai_text_supports": true,
+   "ai_specific_problem": "black fabric see-through up close, short",
+   "stratum": "fabric_thin_sheer",
+   "weight": 9.0
+  },
+  {
+   "id": 16219,
+   "ai_category": "size_runs_large",
+   "ai_primary": "size_runs_large",
+   "ai_secondary": null,
+   "ai_text_supports": true,
+   "ai_specific_problem": "even sized-down medium far too loose",
+   "stratum": "size_runs_large",
+   "weight": 13.777777777777779
+  },
+  {
+   "id": 3967,
+   "ai_category": "looks_different_than_photo",
+   "ai_primary": "looks_different_than_photo",
+   "ai_secondary": "size_runs_large",
+   "ai_text_supports": true,
+   "ai_specific_problem": "pants zip in front not side zip as listed",
+   "stratum": "looks_different_than_photo",
+   "weight": 11.875
+  },
+  {
+   "id": 18702,
+   "ai_category": "fabric_thin_sheer",
+   "ai_primary": "fabric_thin_sheer",
+   "ai_secondary": null,
+   "ai_text_supports": true,
+   "ai_specific_problem": "dress has no lining",
+   "stratum": "fabric_thin_sheer",
+   "weight": 9.0
+  },
+  {
+   "id": 6359,
+   "ai_category": "fit_body_area",
+   "ai_primary": "fit_body_area",
+   "ai_secondary": "size_runs_small",
+   "ai_text_supports": true,
+   "ai_specific_problem": "swim top too small, poor coverage under arms and bust",
+   "stratum": "fit_body_area",
+   "weight": 14.444444444444445
+  },
+  {
+   "id": 2428,
+   "ai_category": "none_unclear",
+   "ai_primary": "other",
+   "ai_secondary": null,
+   "ai_text_supports": false,
+   "ai_specific_problem": "no problem described, review is positive",
+   "stratum": "none_unclear",
+   "weight": 2.4
+  },
+  {
+   "id": 4925,
+   "ai_category": "fabric_durability",
+   "ai_primary": "fabric_durability",
+   "ai_secondary": null,
+   "ai_text_supports": true,
+   "ai_specific_problem": "sleeve shredded off body after washing",
+   "stratum": "fabric_durability",
+   "weight": 11.142857142857142
+  },
+  {
+   "id": 12128,
+   "ai_category": "cut_unflattering",
+   "ai_primary": "cut_unflattering",
+   "ai_secondary": "looks_different_than_photo",
+   "ai_text_supports": true,
+   "ai_specific_problem": "front lies oddly, back voluminous, faded look",
+   "stratum": "cut_unflattering",
+   "weight": 18.333333333333332
+  },
+  {
+   "id": 16803,
+   "ai_category": "construction_defect",
+   "ai_primary": "construction_defect",
+   "ai_secondary": "cut_unflattering",
+   "ai_text_supports": true,
+   "ai_specific_problem": "side zipper uncomfortable, detail under bust not flat",
+   "stratum": "construction_defect",
+   "weight": 8.285714285714286
+  },
+  {
+   "id": 20009,
+   "ai_category": "style_dislike",
+   "ai_primary": "style_dislike",
+   "ai_secondary": null,
+   "ai_text_supports": true,
+   "ai_specific_problem": "extra tier layer unflattering on short frame",
+   "stratum": "style_dislike",
+   "weight": 4.833333333333333
+  },
+  {
+   "id": 7525,
+   "ai_category": "looks_different_than_photo",
+   "ai_primary": "looks_different_than_photo",
+   "ai_secondary": "cut_unflattering",
+   "ai_text_supports": true,
+   "ai_specific_problem": "looks unlike photo, high cowl, long sleeves",
+   "stratum": "looks_different_than_photo",
+   "weight": 11.875
+  },
+  {
+   "id": 3385,
+   "ai_category": "size_runs_small",
+   "ai_primary": "size_runs_small",
+   "ai_secondary": "fabric_thin_sheer",
+   "ai_text_supports": true,
+   "ai_specific_problem": "could not button, and extremely see-through",
+   "stratum": "size_runs_small",
+   "weight": 8.0
+  },
+  {
+   "id": 5015,
+   "ai_category": "cut_unflattering",
+   "ai_primary": "cut_unflattering",
+   "ai_secondary": "fabric_feel",
+   "ai_text_supports": true,
+   "ai_specific_problem": "skirt flares out and fabric looks bulky",
+   "stratum": "cut_unflattering",
+   "weight": 18.333333333333332
+  },
+  {
+   "id": 17468,
+   "ai_category": "style_dislike",
+   "ai_primary": "style_dislike",
+   "ai_secondary": null,
+   "ai_text_supports": true,
+   "ai_specific_problem": "customer does not love shirt, best as sleep tank",
+   "stratum": "style_dislike",
+   "weight": 4.833333333333333
+  },
+  {
+   "id": 17058,
+   "ai_category": "fabric_feel",
+   "ai_primary": "fabric_feel",
+   "ai_secondary": null,
+   "ai_text_supports": true,
+   "ai_specific_problem": "leggings have no elasticity",
+   "stratum": "fabric_feel",
+   "weight": 8.142857142857142
+  },
+  {
+   "id": 5541,
+   "ai_category": "fabric_durability",
+   "ai_primary": "fabric_durability",
+   "ai_secondary": null,
+   "ai_text_supports": true,
+   "ai_specific_problem": "holes appeared after one gentle wash",
+   "stratum": "fabric_durability",
+   "weight": 11.142857142857142
+  },
+  {
+   "id": 10431,
+   "ai_category": "fabric_durability",
+   "ai_primary": "fabric_durability",
+   "ai_secondary": null,
+   "ai_text_supports": true,
+   "ai_specific_problem": "mesh tore at back shoulder after a month",
+   "stratum": "fabric_durability",
+   "weight": 11.142857142857142
+  },
+  {
+   "id": 9917,
+   "ai_category": "cut_unflattering",
+   "ai_primary": "cut_unflattering",
+   "ai_secondary": "fit_body_area",
+   "ai_text_supports": true,
+   "ai_specific_problem": "shoulders off, sleeves long, button too low, baggy",
+   "stratum": "cut_unflattering",
+   "weight": 18.333333333333332
+  },
+  {
+   "id": 1441,
+   "ai_category": "cut_unflattering",
+   "ai_primary": "cut_unflattering",
+   "ai_secondary": "fabric_feel",
+   "ai_text_supports": true,
+   "ai_specific_problem": "oversized muumuu shape, cheap-feeling fabric",
+   "stratum": "cut_unflattering",
+   "weight": 18.333333333333332
+  },
+  {
+   "id": 2794,
+   "ai_category": "looks_different_than_photo",
+   "ai_primary": "looks_different_than_photo",
+   "ai_secondary": "fabric_feel",
+   "ai_text_supports": true,
+   "ai_specific_problem": "garish netting and spandex showing wrinkles and panty lines",
+   "stratum": "looks_different_than_photo",
+   "weight": 11.875
+  },
+  {
+   "id": 4544,
+   "ai_category": "style_dislike",
+   "ai_primary": "style_dislike",
+   "ai_secondary": null,
+   "ai_text_supports": true,
+   "ai_specific_problem": "did not flatter; quality just ok",
+   "stratum": "style_dislike",
+   "weight": 4.833333333333333
+  },
+  {
+   "id": 7771,
+   "ai_category": "fabric_durability",
+   "ai_primary": "fabric_durability",
+   "ai_secondary": "price_value",
+   "ai_text_supports": true,
+   "ai_specific_problem": "holes in tag area and snag on first wear",
+   "stratum": "fabric_durability",
+   "weight": 11.142857142857142
+  },
+  {
+   "id": 6889,
+   "ai_category": "style_dislike",
+   "ai_primary": "style_dislike",
+   "ai_secondary": null,
+   "ai_text_supports": true,
+   "ai_specific_problem": "too much going on with ruffle and halter",
+   "stratum": "style_dislike",
+   "weight": 4.833333333333333
+  },
+  {
+   "id": 15351,
+   "ai_category": "length_wrong",
+   "ai_primary": "length_wrong",
+   "ai_secondary": "fit_body_area",
+   "ai_text_supports": true,
+   "ai_specific_problem": "romper torso too short, arms won't go through",
+   "stratum": "length_wrong",
+   "weight": 7.428571428571429
+  },
+  {
+   "id": 1362,
+   "ai_category": "construction_defect",
+   "ai_primary": "construction_defect",
+   "ai_secondary": "price_value",
+   "ai_text_supports": true,
+   "ai_specific_problem": "arrived torn with puckered seams",
+   "stratum": "construction_defect",
+   "weight": 8.285714285714286
+  },
+  {
+   "id": 19896,
+   "ai_category": "fit_body_area",
+   "ai_primary": "fit_body_area",
+   "ai_secondary": "construction_defect",
+   "ai_text_supports": true,
+   "ai_specific_problem": "heavy zipper sits on collarbone, waist too high",
+   "stratum": "fit_body_area",
+   "weight": 14.444444444444445
+  },
+  {
+   "id": 4846,
+   "ai_category": "size_runs_large",
+   "ai_primary": "size_runs_large",
+   "ai_secondary": null,
+   "ai_text_supports": true,
+   "ai_specific_problem": "blouse tent-like even after sizing up",
+   "stratum": "size_runs_large",
+   "weight": 13.777777777777779
+  },
+  {
+   "id": 902,
+   "ai_category": "length_wrong",
+   "ai_primary": "length_wrong",
+   "ai_secondary": null,
+   "ai_text_supports": true,
+   "ai_specific_problem": "inseam 28 not 24 as described for petite",
+   "stratum": "length_wrong",
+   "weight": 7.428571428571429
+  },
+  {
+   "id": 11114,
+   "ai_category": "other",
+   "ai_primary": "other",
+   "ai_secondary": "fabric_durability",
+   "ai_text_supports": true,
+   "ai_specific_problem": "item arrived previously worn with knees stretched out",
+   "stratum": "other",
+   "weight": 3.0
+  },
+  {
+   "id": 16353,
+   "ai_category": "cut_unflattering",
+   "ai_primary": "cut_unflattering",
+   "ai_secondary": null,
+   "ai_text_supports": true,
+   "ai_specific_problem": "too much material in front",
+   "stratum": "cut_unflattering",
+   "weight": 18.333333333333332
+  },
+  {
+   "id": 2253,
+   "ai_category": "fabric_durability",
+   "ai_primary": "fabric_durability",
+   "ai_secondary": null,
+   "ai_text_supports": true,
+   "ai_specific_problem": "acrylic fair isle pills within a week",
+   "stratum": "fabric_durability",
+   "weight": 11.142857142857142
+  },
+  {
+   "id": 11723,
+   "ai_category": "fit_body_area",
+   "ai_primary": "fit_body_area",
+   "ai_secondary": "construction_defect",
+   "ai_text_supports": true,
+   "ai_specific_problem": "vest gaps at buttons, rides up, cheap skirt material",
+   "stratum": "fit_body_area",
+   "weight": 14.444444444444445
+  },
+  {
+   "id": 7426,
+   "ai_category": "cut_unflattering",
+   "ai_primary": "cut_unflattering",
+   "ai_secondary": "fit_body_area",
+   "ai_text_supports": true,
+   "ai_specific_problem": "peplum waist hangs wide like flour sack",
+   "stratum": "cut_unflattering",
+   "weight": 18.333333333333332
+  },
+  {
+   "id": 19723,
+   "ai_category": "fabric_feel",
+   "ai_primary": "fabric_feel",
+   "ai_secondary": "style_dislike",
+   "ai_text_supports": true,
+   "ai_specific_problem": "embellishment makes jeans bulky and stiff in thigh",
+   "stratum": "fabric_feel",
+   "weight": 8.142857142857142
+  },
+  {
+   "id": 12686,
+   "ai_category": "fabric_thin_sheer",
+   "ai_primary": "fabric_thin_sheer",
+   "ai_secondary": "fabric_feel",
+   "ai_text_supports": true,
+   "ai_specific_problem": "thin cami fabric not soft like cotton jersey",
+   "stratum": "fabric_thin_sheer",
+   "weight": 9.0
+  },
+  {
+   "id": 20217,
+   "ai_category": "fabric_durability",
+   "ai_primary": "fabric_durability",
+   "ai_secondary": null,
+   "ai_text_supports": true,
+   "ai_specific_problem": "pilled badly after first wearing",
+   "stratum": "fabric_durability",
+   "weight": 11.142857142857142
+  },
+  {
+   "id": 11637,
+   "ai_category": "none_unclear",
+   "ai_primary": "other",
+   "ai_secondary": null,
+   "ai_text_supports": false,
+   "ai_specific_problem": "positive review describing no real problem",
+   "stratum": "none_unclear",
+   "weight": 2.4
+  },
+  {
+   "id": 18022,
+   "ai_category": "fabric_thin_sheer",
+   "ai_primary": "fabric_thin_sheer",
+   "ai_secondary": "fabric_durability",
+   "ai_text_supports": true,
+   "ai_specific_problem": "very thin, sheer, may stretch out",
+   "stratum": "fabric_thin_sheer",
+   "weight": 9.0
+  },
+  {
+   "id": 17085,
+   "ai_category": "length_wrong",
+   "ai_primary": "length_wrong",
+   "ai_secondary": "size_runs_large",
+   "ai_text_supports": true,
+   "ai_specific_problem": "pants too long in 28, waist loose in 29",
+   "stratum": "length_wrong",
+   "weight": 7.428571428571429
+  },
+  {
+   "id": 21877,
+   "ai_category": "other",
+   "ai_primary": "other",
+   "ai_secondary": "looks_different_than_photo",
+   "ai_text_supports": true,
+   "ai_specific_problem": "vague poor fabric and terrible fit, washed out colors",
+   "stratum": "other",
+   "weight": 3.0
+  },
+  {
+   "id": 14034,
+   "ai_category": "size_runs_small",
+   "ai_primary": "size_runs_small",
+   "ai_secondary": "other",
+   "ai_text_supports": true,
+   "ai_specific_problem": "large too snug showing bumps, no XL offered",
+   "stratum": "size_runs_small",
+   "weight": 8.0
+  },
+  {
+   "id": 3184,
+   "ai_category": "none_unclear",
+   "ai_primary": "other",
+   "ai_secondary": null,
+   "ai_text_supports": false,
+   "ai_specific_problem": "just ok, no reason stated",
+   "stratum": "none_unclear",
+   "weight": 2.4
+  },
+  {
+   "id": 153,
+   "ai_category": "style_dislike",
+   "ai_primary": "style_dislike",
+   "ai_secondary": "fabric_feel",
+   "ai_text_supports": true,
+   "ai_specific_problem": "tacky metallic-looking fabric, odd cut",
+   "stratum": "style_dislike",
+   "weight": 4.833333333333333
+  },
+  {
+   "id": 11763,
+   "ai_category": "construction_defect",
+   "ai_primary": "construction_defect",
+   "ai_secondary": null,
+   "ai_text_supports": true,
+   "ai_specific_problem": "two buttons split in half when unbuttoning",
+   "stratum": "construction_defect",
+   "weight": 8.285714285714286
+  },
+  {
+   "id": 6314,
+   "ai_category": "size_runs_large",
+   "ai_primary": "size_runs_large",
+   "ai_secondary": null,
+   "ai_text_supports": true,
+   "ai_specific_problem": "too much fabric on 5'4 customer; needs petite",
+   "stratum": "size_runs_large",
+   "weight": 13.777777777777779
+  },
+  {
+   "id": 4610,
+   "ai_category": "construction_defect",
+   "ai_primary": "construction_defect",
+   "ai_secondary": null,
+   "ai_text_supports": true,
+   "ai_specific_problem": "romper takes 20 minutes to get on, buttons only",
+   "stratum": "construction_defect",
+   "weight": 8.285714285714286
+  },
+  {
+   "id": 20587,
+   "ai_category": "size_runs_small",
+   "ai_primary": "size_runs_small",
+   "ai_secondary": "fit_body_area",
+   "ai_text_supports": true,
+   "ai_specific_problem": "arms too tight even in largest size",
+   "stratum": "size_runs_small",
+   "weight": 8.0
+  },
+  {
+   "id": 2199,
+   "ai_category": "looks_different_than_photo",
+   "ai_primary": "looks_different_than_photo",
+   "ai_secondary": "fabric_feel",
+   "ai_text_supports": true,
+   "ai_specific_problem": "other colors shiny synthetic, not cottony like gray",
+   "stratum": "looks_different_than_photo",
+   "weight": 11.875
+  },
+  {
+   "id": 10413,
+   "ai_category": "length_wrong",
+   "ai_primary": "length_wrong",
+   "ai_secondary": "fit_body_area",
+   "ai_text_supports": true,
+   "ai_specific_problem": "jeans far too long, tight zipper area",
+   "stratum": "length_wrong",
+   "weight": 7.428571428571429
+  },
+  {
+   "id": 20782,
+   "ai_category": "construction_defect",
+   "ai_primary": "construction_defect",
+   "ai_secondary": "fabric_thin_sheer",
+   "ai_text_supports": true,
+   "ai_specific_problem": "odd top-to-skirt transition and unlined thin skirt",
+   "stratum": "construction_defect",
+   "weight": 8.285714285714286
+  },
+  {
+   "id": 2645,
+   "ai_category": "price_value",
+   "ai_primary": "price_value",
+   "ai_secondary": null,
+   "ai_text_supports": true,
+   "ai_specific_problem": "scarf-like dress overpriced for poor quality stitching",
+   "stratum": "price_value",
+   "weight": 3.8
+  },
+  {
+   "id": 16980,
+   "ai_category": "size_runs_large",
+   "ai_primary": "size_runs_large",
+   "ai_secondary": null,
+   "ai_text_supports": true,
+   "ai_specific_problem": "dress runs very large, potato-sack look",
+   "stratum": "size_runs_large",
+   "weight": 13.777777777777779
+  },
+  {
+   "id": 5379,
+   "ai_category": "size_runs_large",
+   "ai_primary": "size_runs_large",
+   "ai_secondary": "construction_defect",
+   "ai_text_supports": true,
+   "ai_specific_problem": "xxs significantly oversized, pattern mismatched at placket",
+   "stratum": "size_runs_large",
+   "weight": 13.777777777777779
+  },
+  {
+   "id": 2679,
+   "ai_category": "none_unclear",
+   "ai_primary": "other",
+   "ai_secondary": null,
+   "ai_text_supports": false,
+   "ai_specific_problem": "positive review about fit",
+   "stratum": "none_unclear",
+   "weight": 2.4
+  },
+  {
+   "id": 2371,
+   "ai_category": "fabric_thin_sheer",
+   "ai_primary": "fabric_thin_sheer",
+   "ai_secondary": "fabric_durability",
+   "ai_text_supports": true,
+   "ai_specific_problem": "tops too sheer and delicate, tear easily",
+   "stratum": "fabric_thin_sheer",
+   "weight": 9.0
+  },
+  {
+   "id": 1280,
+   "ai_category": "cut_unflattering",
+   "ai_primary": "cut_unflattering",
+   "ai_secondary": "fit_body_area",
+   "ai_text_supports": true,
+   "ai_specific_problem": "bust line shapeless, poor on larger chests",
+   "stratum": "cut_unflattering",
+   "weight": 18.333333333333332
+  },
+  {
+   "id": 21695,
+   "ai_category": "price_value",
+   "ai_primary": "price_value",
+   "ai_secondary": "fabric_thin_sheer",
+   "ai_text_supports": true,
+   "ai_specific_problem": "thin legging-like jeans not worth price",
+   "stratum": "price_value",
+   "weight": 3.8
+  },
+  {
+   "id": 21802,
+   "ai_category": "other",
+   "ai_primary": "other",
+   "ai_secondary": "construction_defect",
+   "ai_text_supports": true,
+   "ai_specific_problem": "coat arrived creased, wrinkles would not come out",
+   "stratum": "other",
+   "weight": 3.0
+  },
+  {
+   "id": 11215,
+   "ai_category": "fit_body_area",
+   "ai_primary": "fit_body_area",
+   "ai_secondary": "style_dislike",
+   "ai_text_supports": true,
+   "ai_specific_problem": "low waist and weird liner",
+   "stratum": "fit_body_area",
+   "weight": 14.444444444444445
+  },
+  {
+   "id": 19564,
+   "ai_category": "size_runs_large",
+   "ai_primary": "size_runs_large",
+   "ai_secondary": "fit_body_area",
+   "ai_text_supports": true,
+   "ai_specific_problem": "petite size enormous, regular tight in arms",
+   "stratum": "size_runs_large",
+   "weight": 13.777777777777779
+  },
+  {
+   "id": 19986,
+   "ai_category": "length_wrong",
+   "ai_primary": "length_wrong",
+   "ai_secondary": "cut_unflattering",
+   "ai_text_supports": true,
+   "ai_specific_problem": "top very short with very wide peplum",
+   "stratum": "length_wrong",
+   "weight": 7.428571428571429
+  },
+  {
+   "id": 18191,
+   "ai_category": "fabric_feel",
+   "ai_primary": "fabric_feel",
+   "ai_secondary": "cut_unflattering",
+   "ai_text_supports": true,
+   "ai_specific_problem": "jumpsuit fabric plasticky, tie hangs badly",
+   "stratum": "fabric_feel",
+   "weight": 8.142857142857142
+  },
+  {
+   "id": 11110,
+   "ai_category": "style_dislike",
+   "ai_primary": "style_dislike",
+   "ai_secondary": null,
+   "ai_text_supports": true,
+   "ai_specific_problem": "mixed-media details look like jodhpurs not leggings",
+   "stratum": "style_dislike",
+   "weight": 4.833333333333333
+  },
+  {
+   "id": 8374,
+   "ai_category": "cut_unflattering",
+   "ai_primary": "cut_unflattering",
+   "ai_secondary": "looks_different_than_photo",
+   "ai_text_supports": true,
+   "ai_specific_problem": "very boxy fit, black looks navy",
+   "stratum": "cut_unflattering",
+   "weight": 18.333333333333332
+  },
+  {
+   "id": 21398,
+   "ai_category": "size_runs_small",
+   "ai_primary": "size_runs_small",
+   "ai_secondary": "fit_body_area",
+   "ai_text_supports": true,
+   "ai_specific_problem": "too tight over chest and arms, cropped length",
+   "stratum": "size_runs_small",
+   "weight": 8.0
+  },
+  {
+   "id": 19573,
+   "ai_category": "other",
+   "ai_primary": "other",
+   "ai_secondary": "fit_body_area",
+   "ai_text_supports": true,
+   "ai_specific_problem": "petite dresses shipped in regular length; tight arms",
+   "stratum": "other",
+   "weight": 3.0
+  },
+  {
+   "id": 7605,
+   "ai_category": "fabric_feel",
+   "ai_primary": "fabric_feel",
+   "ai_secondary": "size_runs_large",
+   "ai_text_supports": true,
+   "ai_specific_problem": "fabric heavy and stiff, top loose",
+   "stratum": "fabric_feel",
+   "weight": 8.142857142857142
+  },
+  {
+   "id": 1485,
+   "ai_category": "fit_body_area",
+   "ai_primary": "fit_body_area",
+   "ai_secondary": null,
+   "ai_text_supports": true,
+   "ai_specific_problem": "ruffle hits below bust, looks pregnant on large bust",
+   "stratum": "fit_body_area",
+   "weight": 14.444444444444445
+  },
+  {
+   "id": 16774,
+   "ai_category": "looks_different_than_photo",
+   "ai_primary": "looks_different_than_photo",
+   "ai_secondary": "cut_unflattering",
+   "ai_text_supports": true,
+   "ai_specific_problem": "cream color rather than ivory, boxier than expected",
+   "stratum": "looks_different_than_photo",
+   "weight": 11.875
+  },
+  {
+   "id": 21427,
+   "ai_category": "length_wrong",
+   "ai_primary": "length_wrong",
+   "ai_secondary": "looks_different_than_photo",
+   "ai_text_supports": true,
+   "ai_specific_problem": "cropped sweater shows midriff when arms raised",
+   "stratum": "length_wrong",
+   "weight": 7.428571428571429
+  },
+  {
+   "id": 17569,
+   "ai_category": "cut_unflattering",
+   "ai_primary": "cut_unflattering",
+   "ai_secondary": "fabric_feel",
+   "ai_text_supports": true,
+   "ai_specific_problem": "thick fabric does not swing, generous cut adds bulk",
+   "stratum": "cut_unflattering",
+   "weight": 18.333333333333332
+  },
+  {
+   "id": 203,
+   "ai_category": "price_value",
+   "ai_primary": "price_value",
+   "ai_secondary": "fabric_durability",
+   "ai_text_supports": true,
+   "ai_specific_problem": "cheap fabric for cost, burlap sack cut",
+   "stratum": "price_value",
+   "weight": 3.8
+  },
+  {
+   "id": 21833,
+   "ai_category": "fabric_thin_sheer",
+   "ai_primary": "fabric_thin_sheer",
+   "ai_secondary": "fit_body_area",
+   "ai_text_supports": true,
+   "ai_specific_problem": "material very sheer, tight at bust",
+   "stratum": "fabric_thin_sheer",
+   "weight": 9.0
+  },
+  {
+   "id": 1639,
+   "ai_category": "fit_body_area",
+   "ai_primary": "fit_body_area",
+   "ai_secondary": "cut_unflattering",
+   "ai_text_supports": true,
+   "ai_specific_problem": "top too big and droopy, armholes gape showing bra",
+   "stratum": "fit_body_area",
+   "weight": 14.444444444444445
+  },
+  {
+   "id": 201,
+   "ai_category": "size_runs_large",
+   "ai_primary": "size_runs_large",
+   "ai_secondary": "fabric_thin_sheer",
+   "ai_text_supports": true,
+   "ai_specific_problem": "top huge, thin translucent fabric",
+   "stratum": "size_runs_large",
+   "weight": 13.777777777777779
+  },
+  {
+   "id": 1106,
+   "ai_category": "fabric_thin_sheer",
+   "ai_primary": "fabric_thin_sheer",
+   "ai_secondary": "price_value",
+   "ai_text_supports": true,
+   "ai_specific_problem": "thin cheap-feeling material overpriced",
+   "stratum": "fabric_thin_sheer",
+   "weight": 9.0
+  },
+  {
+   "id": 15652,
+   "ai_category": "price_value",
+   "ai_primary": "price_value",
+   "ai_secondary": "construction_defect",
+   "ai_text_supports": true,
+   "ai_specific_problem": "poor quality not worth the price",
+   "stratum": "price_value",
+   "weight": 3.8
+  },
+  {
+   "id": 19098,
+   "ai_category": "construction_defect",
+   "ai_primary": "construction_defect",
+   "ai_secondary": null,
+   "ai_text_supports": true,
+   "ai_specific_problem": "zippers broke on first try-on",
+   "stratum": "construction_defect",
+   "weight": 8.285714285714286
+  },
+  {
+   "id": 3912,
+   "ai_category": "size_runs_large",
+   "ai_primary": "size_runs_large",
+   "ai_secondary": "cut_unflattering",
+   "ai_text_supports": true,
+   "ai_specific_problem": "too big even in small, voluminous maternity-like below bust",
+   "stratum": "size_runs_large",
+   "weight": 13.777777777777779
+  },
+  {
+   "id": 19079,
+   "ai_category": "cut_unflattering",
+   "ai_primary": "cut_unflattering",
+   "ai_secondary": "style_dislike",
+   "ai_text_supports": true,
+   "ai_specific_problem": "too boxy with too many buttons",
+   "stratum": "cut_unflattering",
+   "weight": 18.333333333333332
+  }
+ ]
+}
