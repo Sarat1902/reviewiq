@@ -1,0 +1,25 @@
+metric,value
+n_reviews_scored,100
+family_agreement,0.87
+family_agreement_wilson90_low,0.8048
+family_agreement_wilson90_high,0.9157
+criterion_family_agreement_min,0.8
+criterion_family_agreement_pass,True
+criterion_wilson90_lower_min,0.7
+criterion_wilson90_lower_pass,True
+criteria_overall_pass,True
+family_kappa,0.7861
+family_kappa_ci90_low,0.6946
+family_kappa_ci90_high,0.8683
+family_macro_f1,0.8013
+detail_agreement,0.8
+detail_agreement_ci90_low,0.73
+detail_agreement_ci90_high,0.86
+detail_kappa,0.7782
+detail_macro_f1,0.7884
+detail_agreement_lenient_secondary,0.86
+intra_rater_family_same,10/10
+intra_rater_detail_same,10/10
+protocol_commit,0a415ae4d927e185384ab7a8c8a2ab2a494395ea
+seed,20261208
+locked_at,2026-12-07 23:04:51

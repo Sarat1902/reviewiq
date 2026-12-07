@@ -1,0 +1,15 @@
+human \ ai,none_unclear,size_runs_small,size_runs_large,length_wrong,fit_body_area,cut_unflattering,fabric_thin_sheer,fabric_feel,fabric_durability,construction_defect,looks_different_than_photo,style_dislike,price_value,other
+none_unclear,2,0,0,0,0,0,0,0,0,0,0,0,0,0
+size_runs_small,0,9,1,0,0,0,0,0,0,0,0,0,0,0
+size_runs_large,0,0,16,0,0,1,0,0,0,0,0,0,0,0
+length_wrong,0,0,0,5,0,0,0,0,0,0,0,0,0,0
+fit_body_area,0,2,0,0,7,0,0,0,0,0,0,0,0,2
+cut_unflattering,1,0,0,0,2,11,0,0,0,0,0,1,0,0
+fabric_thin_sheer,0,0,0,0,0,0,4,0,0,0,0,0,0,0
+fabric_feel,0,0,0,1,1,0,0,5,0,0,0,1,0,0
+fabric_durability,0,0,0,0,0,0,0,0,6,0,0,0,0,1
+construction_defect,0,0,0,0,0,0,0,0,0,5,0,0,0,0
+looks_different_than_photo,0,0,0,0,0,0,0,0,1,1,6,0,0,0
+style_dislike,0,0,0,0,2,1,0,0,0,0,1,2,0,0
+price_value,0,0,0,0,0,0,0,0,0,0,0,0,1,0
+other,0,0,0,0,0,0,0,0,0,0,0,0,0,1

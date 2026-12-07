@@ -1,0 +1,8 @@
+category,human_n,ai_n,matches,precision,recall,f1,low_sample_flag
+Fit & sizing,58,59,54,0.9153,0.931,0.9231,False
+Fabric & materials,19,16,15,0.9375,0.7895,0.8571,False
+Construction & quality control,5,6,5,0.8333,1.0,0.9091,True
+Expectation gap (photos / style),14,11,9,0.8182,0.6429,0.72,False
+Price & value,1,1,1,1.0,1.0,1.0,True
+Other,1,4,1,0.25,1.0,0.4,True
+No complaint / unclear,2,3,2,0.6667,1.0,0.8,True
