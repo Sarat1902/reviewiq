@@ -40,27 +40,37 @@ textarea{width:100%;border:1px solid var(--line);border-radius:6px;padding:6px;f
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const nice=s=>s.replace(/_/g,' '),P=x=>x==null?'–':(100*x).toFixed(1)+'%',F=x=>x==null?'–':x.toFixed(2);
-const KEYS=['1','2','3','4','5','6','7','8','9','0','q','w','e','r'];
+const KEYS=['1','2','3','4','5','6','7','8','9','0','q','w','e','r','t','y','u'];
+const SET=new URLSearchParams(location.search).get('set'),API='/api/validate'+(SET?'/'+SET:'');
 let S=null,cur=0,saveTimer=null;
 
 async function load(){
-  const r=await fetch('/api/validate/state'); if(!r.ok){ $('app').innerHTML='<div class="card">'+esc((await r.json()).error)+'</div>'; return; }
+  const r=await fetch(API+'/state'); if(!r.ok){ $('app').innerHTML='<div class="card">'+esc((await r.json()).error)+'</div>'; return; }
   S=await r.json();
+  S.cats=S.schema?S.schema.categories:Object.entries(S.categories).map(([k,d])=>({key:k,label:nice(k),definition:d,family:null}));
+  S.keys=S.cats.map(c=>c.key);
   if(S.locked){ showReport(); return; }
   cur=Math.max(0,S.items.findIndex(i=>!i.answer)); if(cur<0)cur=0; drawLabeler();
 }
 
 function drawLabeler(){
   const it=S.items[cur], ans=it.answer, n=S.items.length, done=S.items.filter(i=>i.answer).length;
-  const opts=Object.entries(S.categories).map(([k,d],j)=>`<button class="opt ${k==='none_unclear'?'none':''} ${ans&&ans.label===k?'sel':''}" data-k="${k}"><kbd>${KEYS[j]}</kbd><b>${nice(k)}</b><span>${esc(d)}</span></button>`).join('');
+  const sch=S.schema, noneKey=sch?sch.none_key:'none_unclear';
+  const optBtn=(c,j)=>`<button class="opt ${c.key===noneKey?'none':''} ${ans&&ans.label===c.key?'sel':''}" data-k="${c.key}"><kbd>${KEYS[j]||''}</kbd><b>${esc(c.label)}</b><span>${esc(c.definition)}</span></button>`;
+  let opts='',lastFam=null;
+  S.cats.forEach((c,j)=>{ if(c.family&&c.family!==lastFam){opts+=`<div style="grid-column:1/-1;font-weight:700;margin-top:8px;color:var(--brand)">${esc(c.family)}</div>`;lastFam=c.family}
+    if(!c.family&&sch&&j===0)opts+=`<div style="grid-column:1/-1;font-weight:700;color:var(--brand)">Step 0 - Is a problem stated?</div>`;
+    opts+=optBtn(c,j)});
+  const guide=sch&&sch.guide?`<details ${cur<3?'open':''} class="warn" style="background:#f3f6fb;border-color:var(--brand)"><summary><b>Labeling rules (same rules the AI follows)</b></summary><ol>${sch.guide.map(g=>`<li>${esc(g)}</li>`).join('')}</ol><b>Boundary rules</b><ul>${(sch.boundaries||[]).map(g=>`<li>${esc(g)}</li>`).join('')}</ul></details>`:'';
+  const sec=sch&&sch.allow_secondary?`<div style="margin-top:10px"><span class="sub">Optional second issue (the runner-up real problem, if any):</span> <select id="secsel"><option value="">none</option>${S.cats.filter(c=>c.key!==noneKey).map(c=>`<option value="${c.key}" ${ans&&ans.secondary===c.key?'selected':''}>${esc(c.label)}</option>`).join('')}</select></div>`:'';
   $('app').innerHTML=`
-  <div class="card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><div><h2>Review ${cur+1} of ${n}</h2>
-   <div class="sub">Label from the words only. You are not shown the star rating, any recommend flag, keyword tags or Claude's label — by design.</div></div>
+  <div class="card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><div><h2>${sch?esc(sch.title)+' — ':''}Review ${cur+1} of ${n}</h2>
+   <div class="sub">${sch?esc(sch.intro):'Label from the words only. You are not shown the star rating, any recommend flag, keyword tags or Claude\'s label — by design.'}</div></div>
    <div style="min-width:220px"><div class="bar"><div style="width:${done}%"></div></div><div class="sub" id="savemsg">${done}/${n} answered · progress is saved automatically</div></div></div>
    <span class="tag">Department: ${esc(it.cls)}</span>
    <div class="rev"><b class="t">${esc(it.title)||'<i>(no title)</i>'}</b>${esc(it.text)}</div>
    <b>What is the single most important issue this customer reports?</b> <span class="sub">Pick one. Use "other" for a real problem outside the list; use "no complaint / unclear" if there is no real problem or you cannot tell.</span>
-   <div class="opts">${opts}</div>
+   ${guide}<div class="opts">${opts}</div>${sec}
    <div style="margin-top:10px"><span class="sub">Optional note (saved with your label, not shown to anyone else):</span><textarea id="note">${esc(ans?ans.note:'')}</textarea></div>
    <div class="nav"><button class="b alt" id="prev" ${cur===0?'disabled':''}>← Previous</button><button class="b alt" id="next" ${cur===n-1?'disabled':''}>Next →</button>
     <button class="b alt" id="nextun">Next unanswered</button><button class="b alt" id="clr" ${ans?'':'disabled'}>Clear my answer</button>
@@ -72,29 +82,32 @@ function drawLabeler(){
   $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('review').onclick=()=>{$('modal').style.display='flex'};
   $('nextun').onclick=()=>{const k=S.items.findIndex((x,i)=>!x.answer&&i>cur),j=k>=0?k:S.items.findIndex(x=>!x.answer);if(j>=0){cur=j;drawLabeler()}};
   $('clr').onclick=()=>save(null);
+  if($('secsel'))$('secsel').onchange=()=>{if(S.items[cur].answer)save(S.items[cur].answer.label,false)};
   $('note').oninput=()=>{clearTimeout(saveTimer);saveTimer=setTimeout(()=>{if(S.items[cur].answer)save(S.items[cur].answer.label,false)},600)};
 }
 function go(d){cur=Math.min(S.items.length-1,Math.max(0,cur+d));drawLabeler()}
 function choose(k){save(k)}
 async function save(label,redraw=true){
   const it=S.items[cur], note=$('note')?$('note').value:'';
-  const r=await fetch('/api/validate/answer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:it.id,label,note})});
+  const r=await fetch(API+'/answer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:it.id,label,note,secondary:$('secsel')?($('secsel').value||null):null})});
   if(!r.ok){alert((await r.json()).error);return}
-  it.answer=label?{label,note}:null;
+  it.answer=label?{label,note,secondary:$('secsel')?($('secsel').value||null):null}:null;
   if(label && !it.answer.at) it.answer.at='';
   if(redraw)drawLabeler(); $('savemsg').textContent=S.items.filter(i=>i.answer).length+'/'+S.items.length+' answered · saved ✓';
 }
 document.addEventListener('keydown',e=>{
   if(!S||S.locked||e.target.tagName==='TEXTAREA')return;
   if(e.key==='ArrowLeft')go(-1);else if(e.key==='ArrowRight')go(1);
-  else{const j=KEYS.indexOf(e.key.toLowerCase());const ks=Object.keys(S.categories);if(j>=0&&j<ks.length)choose(ks[j])}
+  else{const j=KEYS.indexOf(e.key.toLowerCase());const ks=S.keys;if(j>=0&&j<ks.length)choose(ks[j])}
 });
 $('no').onclick=()=>{$('modal').style.display='none'};
-$('yes').onclick=async()=>{const r=await fetch('/api/validate/lock',{method:'POST'});$('modal').style.display='none';
+$('yes').onclick=async()=>{const r=await fetch(API+'/lock',{method:'POST'});$('modal').style.display='none';
   if(!r.ok){alert((await r.json()).error);return} S.locked=true;showReport()};
 
 async function showReport(){
-  const R=await (await fetch('/api/validate/report')).json(), m=R.sampling;
+  const R=await (await fetch(API+'/report')).json();
+  if(R.kind==='fresh')return showFresh(R); if(R.kind==='rediagnostic')return showRediag(R);
+  const m=R.sampling;
   const cats=R.categories;
   let max=1;cats.forEach(h=>cats.forEach(a=>{if(h!==a)max=Math.max(max,R.confusion[h][a])}));
   const cell=(h,a)=>{const v=R.confusion[h][a];const on=h===a;const al=v?(on?0.55:0.15+0.6*v/max):0;
@@ -110,7 +123,7 @@ async function showReport(){
     <div class="kpi"><b>${P(R.agreement_weighted)}</b>pool-weighted agreement<br><small>re-weights the stratified sample to the 1,000-review labeled pool</small></div>
     <div class="kpi"><b>${P(R.agreement_lenient_secondary)}</b>lenient agreement<br><small>also counts Claude's secondary issue</small></div></div>
    <div class="warn"><b>Read with care.</b> Single human rater, ${R.n} reviews, sample stratified on Claude's label (rare issues are over-represented, so overall agreement is <i>not</i> the share of all reviews Claude gets right). Categories with fewer than ${10} of your labels are marked unreliable. Agreement shows consistency with one person, not objective truth.</div>
-   <div class="nav">${files.map(f=>`<a href="/api/validate/export/${f}"><button class="b alt">⬇ ${f}</button></a>`).join('')}</div>
+   <div class="nav">${files.map(f=>`<a href="${API}/export/${f}"><button class="b alt">⬇ ${f}</button></a>`).join('')}</div>
    <div class="sub">The same CSVs were also saved in <code>reviewiq_app/results/validation/exports/</code> at lock time — commit them to keep the evidence.</div></div>
   <div class="card"><h2>Agreement by issue type</h2><div class="sub">"Agreement" = of the reviews <i>you</i> put in this issue, the share Claude also did (equals recall). Precision = of the reviews Claude put in this issue, the share you did.</div>
    <table><tr><th>Issue</th><th>Your n</th><th>Claude n</th><th>Matches</th><th>Agreement</th><th>Precision</th><th>Recall</th><th>F1</th><th></th></tr>
@@ -124,5 +137,31 @@ async function showReport(){
    ${R.disagreements.map(d=>`<div class="dis"><b>#${d.id}</b> <span class="tag">${esc(d.cls)}</span> You: <b>${nice(d.human)}</b> · Claude: <b>${nice(d.ai)}</b>${d.ai_secondary?` (secondary: ${nice(d.ai_secondary)}${d.human_matches_ai_secondary?' — matches yours':''})`:''}
     <div class="q"><b>${esc(d.title)}</b> ${esc(d.text)}</div><div class="sub">Claude's note: ${esc(d.ai_specific_problem)}${d.note?` · your note: ${esc(d.note)}`:''}</div></div>`).join('')}</div>`;
 }
+const PK=x=>x==null?'–':(100*x).toFixed(1)+'%';
+function perTable(x,title){return `<h3>${title}</h3><table><tr><th>Category</th><th>Your n</th><th>Claude n</th><th>Matches</th><th>Precision</th><th>Recall</th><th>F1</th><th></th></tr>${x.per_issue.map(p=>`<tr><td>${esc(nice(p.issue))}</td><td>${p.human_n}</td><td>${p.ai_n}</td><td>${p.matches}</td><td>${PK(p.precision)}</td><td>${PK(p.recall)}</td><td>${F(p.f1)}</td><td class="low">${p.low_n?'small n':''}</td></tr>`).join('')}</table>`}
+function cmTable(x){const cats=x.categories;let max=1;cats.forEach(h=>cats.forEach(a=>{if(h!==a)max=Math.max(max,x.confusion[h][a])}));
+ return `<div style="overflow-x:auto"><table class="cm"><tr><th></th>${cats.map(c=>`<th>${esc(nice(c))}</th>`).join('')}</tr>${cats.map(h=>`<tr><th class="r">${esc(nice(h))}</th>${cats.map(a=>{const v=x.confusion[h][a],on=h===a;return `<td style="background:${v?(on?'rgba(46,125,91,.5)':`rgba(192,69,58,${.15+.6*v/max})`):'transparent'}">${v||''}</td>`}).join('')}</tr>`).join('')}</table></div>`}
+function showFresh(R){const c=R.criteria,f=R.family,d=R.detail,g=R.complaint_gate,ir=R.intra_rater;
+ const files=['human_labels.csv','evaluation_summary.csv','family_by_category.csv','detail_by_category.csv','confusion_family.csv','confusion_detail.csv','disagreements.csv','paired_labels.csv'];
+ $('app').innerHTML=`<div class="card"><h2>Fresh validation result (criteria frozen before labeling)</h2>
+  <div class="sub">Locked ${esc(R.locked_at)} · ${R.n} reviews scored · seed ${R.meta.seed} · protocol commit ${esc(R.meta.protocol_commit)} · Claude labels sealed until lock</div>
+  <div class="grid"><div class="kpi"><b>${PK(f.agreement)}</b>family-level agreement<br><small>target ≥ ${PK(c.family_agreement_min)}: <b class="${c.family_agreement_pass?'ok':'low'}">${c.family_agreement_pass?'PASS':'FAIL'}</b></small></div>
+   <div class="kpi"><b>${PK(c.family_agreement_wilson90[0])}</b>lower bound, 90% interval<br><small>target ≥ ${PK(c.wilson90_lower_min)}: <b class="${c.wilson90_lower_pass?'ok':'low'}">${c.wilson90_lower_pass?'PASS':'FAIL'}</b> (upper ${PK(c.family_agreement_wilson90[1])})</small></div>
+   <div class="kpi"><b class="${c.overall_pass?'ok':'low'}">${c.overall_pass?'CRITERIA MET':'CRITERIA NOT MET'}</b>both required</div>
+   <div class="kpi"><b>${F(f.kappa)}</b>family kappa<br><small>macro F1 ${F(f.macro_f1)}</small></div>
+   <div class="kpi"><b>${PK(d.agreement)}</b>detailed-category agreement<br><small>kappa ${F(d.kappa)} · macro F1 ${F(d.macro_f1)} · lenient ${PK(d.agreement_lenient_secondary)}</small></div>
+   <div class="kpi"><b>${ir.family_same}/${ir.n}</b>your own consistency (family)<br><small>detail ${ir.detail_same}/${ir.n} on repeated reviews</small></div></div>
+  <div class="warn">Criteria were committed before Claude labeled this sample and are not changed after seeing results. Detailed-category agreement is reported separately and is not a pass/fail criterion. Single human rater; Claude's disagreement analysis elsewhere comes from the same model family as the labeler and is not ground truth.</div>
+  <div class="nav">${files.map(f=>`<a href="${API}/export/${f}"><button class="b alt">⬇ ${f}</button></a>`).join('')}</div></div>
+  <div class="card"><h2>Family level</h2>${perTable(f,'Per family')}<h3>Confusion matrix</h3>${cmTable(f)}</div>
+  <div class="card"><h2>Detailed categories (reported separately)</h2>${perTable(d,'Per detailed category')}<h3>Confusion matrix</h3>${cmTable(d)}</div>
+  <div class="card"><h2>Complaint gate and Claude's confidence</h2><table><tr><th></th><th>Claude: complaint</th><th>Claude: none</th></tr><tr><td>You: complaint</td><td>${g.human_yes_ai_yes}</td><td>${g.human_yes_ai_no}</td></tr><tr><td>You: none</td><td>${g.human_no_ai_yes}</td><td>${g.human_no_ai_no}</td></tr></table>
+  <div class="sub">Family agreement when Claude said high confidence: ${PK(R.by_ai_confidence.high.family_agreement)} (n=${R.by_ai_confidence.high.n}); low confidence: ${PK(R.by_ai_confidence.low.family_agreement)} (n=${R.by_ai_confidence.low.n}).</div></div>`}
+function showRediag(R){const f=R.flagged,c=R.control,row=(t,b)=>`<tr><td>${t}</td><td>${b.n}</td><td>${b.same_as_original_human}</td><td>${b.matches_ai}</td><td>${b.original_matched_ai}</td><td>${b.changed_to_ai}</td><td>${b.changed_to_other}</td></tr>`;
+ $('app').innerHTML=`<div class="card"><h2>Diagnostic re-label results</h2><div class="sub">Locked ${esc(R.locked_at)}. <b>Diagnostic only</b>: same rater, items seen before, so this is NOT independent validation and does NOT replace the original 30% result.</div>
+ <table><tr><th>Group</th><th>n</th><th>Same as your original</th><th>Matches Claude now</th><th>Original matched Claude</th><th>Changed to Claude's</th><th>Changed to something else</th></tr>${row('Previously flagged (looked inconsistent)',f)}${row('Controls (you and Claude had agreed)',c)}</table>
+ <div class="sub">You were not told which reviews were flagged and which were controls.</div>
+ <div class="nav">${['human_labels.csv','rediagnostic_pairs.csv','rediagnostic_summary.csv'].map(x=>`<a href="${API}/export/${x}"><button class="b alt">⬇ ${x}</button></a>`).join('')}</div></div>
+ <div class="card"><h2>Reviews where your answer changed (${R.changes.length})</h2>${R.changes.map(x=>`<div class="dis"><b>#${x.id}</b> <span class="tag">${x.group}</span> original: <b>${esc(nice(x.original))}</b> → now: <b>${esc(nice(x.relabel))}</b> · Claude: ${esc(nice(x.ai))}<div class="q"><b>${esc(x.title)}</b> ${esc(x.text)}</div></div>`).join('')||'<div class="sub">none</div>'}</div>`}
 load();
 </script></body></html>

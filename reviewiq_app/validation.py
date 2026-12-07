@@ -224,11 +224,11 @@ def kappa_band(k: float | None) -> str:
     return "almost perfect"
 
 
-def evaluate(rows: list[dict], boot: int = 2000, seed: int = 7) -> dict:
+def evaluate(rows: list[dict], boot: int = 2000, seed: int = 7, categories=None) -> dict:
     """rows need: human, ai_category, weight (+ text/ids for examples). Human = reference."""
     n = len(rows)
     pr = [(r["human"], r["ai_category"]) for r in rows]
-    cats = [c for c in CATEGORIES if any(h == c or a == c for h, a in pr)]
+    cats = [c for c in (categories or CATEGORIES) if any(h == c or a == c for h, a in pr)]
     cm = {h: {a: 0 for a in cats} for h in cats}
     for h, a in pr:
         cm[h][a] += 1

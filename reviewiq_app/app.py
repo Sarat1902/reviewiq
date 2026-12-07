@@ -13,6 +13,7 @@ from flask import Flask, jsonify, request, send_from_directory, Response
 import ai_audit
 import core
 import validation
+import validation_sets
 
 HERE = Path(__file__).parent
 app = Flask(__name__, static_folder=None)
@@ -195,6 +196,81 @@ def validate_export(name):
             text = files[name]
     except validation.Locked as e:
         return jsonify(error=str(e)), 403
+    return Response(text, mimetype="text/csv", headers={"Content-Disposition": f"attachment; filename={name}"})
+
+
+# ---- additional blinded sets (diagnostic re-label, fresh v2 validation). Same rules as the main set: no AI info before lock.
+SET_DIRS = {"rediag": HERE / "results" / "validation_rediag", "fresh": HERE / "results" / "validation_fresh"}
+SET_STORES: dict = {}
+
+
+def _set(name):
+    if name not in SET_DIRS:
+        return None
+    if name not in SET_STORES:
+        SET_STORES[name] = validation_sets.SetStore(SET_DIRS[name])
+    return SET_STORES[name]
+
+
+@app.get("/api/validate/<setname>/state")
+def vset_state(setname):
+    st_ = _set(setname)
+    if st_ is None or not st_.exists():
+        return jsonify(error="this validation set has not been built yet"), 404
+    st, sc = st_.state(), st_.schema()
+    items = [{**{k: i[k] for k in BLIND_KEYS}, "answer": st["answers"].get(str(i["id"]))} for i in st_.items()]
+    return jsonify(items=items, schema=sc, locked=st["locked"], locked_at=st["locked_at"], answered=len(st["answers"]), total=len(items))
+
+
+@app.post("/api/validate/<setname>/answer")
+def vset_answer(setname):
+    st_ = _set(setname)
+    if st_ is None or not st_.exists():
+        return jsonify(error="unknown set"), 404
+    b = request.get_json(force=True)
+    try:
+        st = st_.clear(int(b["id"])) if b.get("label") in (None, "") else st_.answer(int(b["id"]), b["label"], b.get("secondary"), b.get("note", ""))
+    except validation.Locked as e:
+        return jsonify(error=str(e)), 409
+    except (ValueError, KeyError, TypeError) as e:
+        return jsonify(error=str(e)), 400
+    return jsonify(ok=True, answered=len(st["answers"]))
+
+
+@app.post("/api/validate/<setname>/lock")
+def vset_lock(setname):
+    st_ = _set(setname)
+    if st_ is None or not st_.exists():
+        return jsonify(error="unknown set"), 404
+    try:
+        st = st_.lock()
+    except ValueError as e:
+        return jsonify(error=str(e)), 400
+    return jsonify(ok=True, locked_at=st["locked_at"])
+
+
+@app.get("/api/validate/<setname>/report")
+def vset_report(setname):
+    st_ = _set(setname)
+    if st_ is None or not st_.exists():
+        return jsonify(error="unknown set"), 404
+    try:
+        return jsonify(st_.report())
+    except validation.Locked as e:
+        return jsonify(error=str(e)), 403
+
+
+@app.get("/api/validate/<setname>/export/<name>")
+def vset_export(setname, name):
+    st_ = _set(setname)
+    if st_ is None or not st_.exists():
+        return jsonify(error="unknown set"), 404
+    try:
+        text = st_.human_labels_csv() if (name == "human_labels.csv" and not st_.state()["locked"]) else st_.exports().get(name)
+    except validation.Locked as e:
+        return jsonify(error=str(e)), 403
+    if text is None:
+        return jsonify(error="unknown export"), 404
     return Response(text, mimetype="text/csv", headers={"Content-Disposition": f"attachment; filename={name}"})
 
 

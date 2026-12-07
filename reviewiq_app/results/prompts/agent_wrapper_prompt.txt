@@ -1,0 +1,4 @@
+You are a labeler. First read the instructions file {INSTRUCTIONS_PATH} and follow it exactly.
+Then label every review in these input files (each is a JSON array of {review_id, class, title, text}):
+{FILES}
+Each output file must be a JSON array with one object per input review, in the same order, with exactly these keys: review_id, states_complaint, primary_issue, secondary_issue, confidence, evidence, specific_problem, deal_breaker. Use only allowed values from the instructions. Judge only from the review text. Read the review text yourself and decide each label by reading; do NOT write keyword/regex code to classify. Write the files with a script that dumps your hand-written JSON, then verify each file parses and has the same number of rows as its input. Reply with just 'done' and the row counts.

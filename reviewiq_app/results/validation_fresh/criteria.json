@@ -1,0 +1,18 @@
+{
+ "version": 1,
+ "frozen_on": "2026-12-07",
+ "scored_reviews": 100,
+ "level": "family (7 categories incl. 'No complaint / unclear')",
+ "family_agreement_min": 0.8,
+ "family_wilson90_lower_min": 0.7,
+ "interval": "Wilson score interval, two-sided 90% (z=1.645) on the proportion of scored reviews where family(human)==family(Claude)",
+ "both_required": true,
+ "detail_level": "reported separately; no pass/fail criterion",
+ "also_reported": [
+  "Cohen's kappa (family and detail)",
+  "macro F1 (family and detail)",
+  "per-category precision/recall/F1 with counts",
+  "complaint-gate 2x2",
+  "intra-rater consistency on 10 repeats"
+ ]
+}
