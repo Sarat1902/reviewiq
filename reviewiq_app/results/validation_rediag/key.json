@@ -1,0 +1,252 @@
+{
+ "meta": {
+  "kind": "rediagnostic",
+  "seed": 20261209,
+  "n": 40,
+  "n_flagged": 29,
+  "n_control": 11,
+  "note": "diagnostic only; original result unchanged"
+ },
+ "items": [
+  {
+   "id": 6314,
+   "group": "flagged",
+   "original_human": "fabric_durability",
+   "ai_category": "size_runs_large"
+  },
+  {
+   "id": 17938,
+   "group": "flagged",
+   "original_human": "style_dislike",
+   "ai_category": "fabric_thin_sheer"
+  },
+  {
+   "id": 5851,
+   "group": "control",
+   "original_human": "fabric_feel",
+   "ai_category": "fabric_feel"
+  },
+  {
+   "id": 14920,
+   "group": "flagged",
+   "original_human": "size_runs_large",
+   "ai_category": "size_runs_small"
+  },
+  {
+   "id": 902,
+   "group": "flagged",
+   "original_human": "fabric_durability",
+   "ai_category": "length_wrong"
+  },
+  {
+   "id": 21695,
+   "group": "control",
+   "original_human": "price_value",
+   "ai_category": "price_value"
+  },
+  {
+   "id": 19896,
+   "group": "flagged",
+   "original_human": "size_runs_large",
+   "ai_category": "fit_body_area"
+  },
+  {
+   "id": 6889,
+   "group": "control",
+   "original_human": "style_dislike",
+   "ai_category": "style_dislike"
+  },
+  {
+   "id": 19098,
+   "group": "control",
+   "original_human": "construction_defect",
+   "ai_category": "construction_defect"
+  },
+  {
+   "id": 12128,
+   "group": "flagged",
+   "original_human": "construction_defect",
+   "ai_category": "cut_unflattering"
+  },
+  {
+   "id": 4121,
+   "group": "flagged",
+   "original_human": "fit_body_area",
+   "ai_category": "size_runs_small"
+  },
+  {
+   "id": 17468,
+   "group": "control",
+   "original_human": "style_dislike",
+   "ai_category": "style_dislike"
+  },
+  {
+   "id": 6359,
+   "group": "flagged",
+   "original_human": "style_dislike",
+   "ai_category": "fit_body_area"
+  },
+  {
+   "id": 17092,
+   "group": "flagged",
+   "original_human": "fabric_durability",
+   "ai_category": "fabric_feel"
+  },
+  {
+   "id": 7771,
+   "group": "control",
+   "original_human": "fabric_durability",
+   "ai_category": "fabric_durability"
+  },
+  {
+   "id": 14034,
+   "group": "flagged",
+   "original_human": "length_wrong",
+   "ai_category": "size_runs_small"
+  },
+  {
+   "id": 18191,
+   "group": "flagged",
+   "original_human": "size_runs_large",
+   "ai_category": "fabric_feel"
+  },
+  {
+   "id": 17569,
+   "group": "flagged",
+   "original_human": "size_runs_small",
+   "ai_category": "cut_unflattering"
+  },
+  {
+   "id": 201,
+   "group": "flagged",
+   "original_human": "other",
+   "ai_category": "size_runs_large"
+  },
+  {
+   "id": 9917,
+   "group": "control",
+   "original_human": "cut_unflattering",
+   "ai_category": "cut_unflattering"
+  },
+  {
+   "id": 153,
+   "group": "flagged",
+   "original_human": "length_wrong",
+   "ai_category": "style_dislike"
+  },
+  {
+   "id": 11215,
+   "group": "control",
+   "original_human": "fit_body_area",
+   "ai_category": "fit_body_area"
+  },
+  {
+   "id": 5541,
+   "group": "flagged",
+   "original_human": "style_dislike",
+   "ai_category": "fabric_durability"
+  },
+  {
+   "id": 15652,
+   "group": "control",
+   "original_human": "price_value",
+   "ai_category": "price_value"
+  },
+  {
+   "id": 2199,
+   "group": "flagged",
+   "original_human": "fabric_durability",
+   "ai_category": "looks_different_than_photo"
+  },
+  {
+   "id": 16980,
+   "group": "flagged",
+   "original_human": "style_dislike",
+   "ai_category": "size_runs_large"
+  },
+  {
+   "id": 19723,
+   "group": "flagged",
+   "original_human": "price_value",
+   "ai_category": "fabric_feel"
+  },
+  {
+   "id": 1639,
+   "group": "flagged",
+   "original_human": "size_runs_small",
+   "ai_category": "fit_body_area"
+  },
+  {
+   "id": 21802,
+   "group": "flagged",
+   "original_human": "fit_body_area",
+   "ai_category": "other"
+  },
+  {
+   "id": 16219,
+   "group": "flagged",
+   "original_human": "size_runs_small",
+   "ai_category": "size_runs_large"
+  },
+  {
+   "id": 3912,
+   "group": "flagged",
+   "original_human": "size_runs_small",
+   "ai_category": "size_runs_large"
+  },
+  {
+   "id": 17085,
+   "group": "flagged",
+   "original_human": "size_runs_small",
+   "ai_category": "length_wrong"
+  },
+  {
+   "id": 4846,
+   "group": "flagged",
+   "original_human": "size_runs_small",
+   "ai_category": "size_runs_large"
+  },
+  {
+   "id": 11763,
+   "group": "control",
+   "original_human": "construction_defect",
+   "ai_category": "construction_defect"
+  },
+  {
+   "id": 12686,
+   "group": "flagged",
+   "original_human": "length_wrong",
+   "ai_category": "fabric_thin_sheer"
+  },
+  {
+   "id": 5379,
+   "group": "control",
+   "original_human": "size_runs_large",
+   "ai_category": "size_runs_large"
+  },
+  {
+   "id": 11114,
+   "group": "flagged",
+   "original_human": "looks_different_than_photo",
+   "ai_category": "other"
+  },
+  {
+   "id": 20217,
+   "group": "flagged",
+   "original_human": "fabric_thin_sheer",
+   "ai_category": "fabric_durability"
+  },
+  {
+   "id": 14798,
+   "group": "flagged",
+   "original_human": "fit_body_area",
+   "ai_category": "looks_different_than_photo"
+  },
+  {
+   "id": 10413,
+   "group": "flagged",
+   "original_human": "style_dislike",
+   "ai_category": "length_wrong"
+  }
+ ]
+}

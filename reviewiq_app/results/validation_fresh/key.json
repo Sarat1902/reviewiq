@@ -1,0 +1,1023 @@
+{
+ "meta": {
+  "kind": "fresh",
+  "seed": 20261208,
+  "n": 100,
+  "n_repeats": 10,
+  "protocol_commit": "0a415ae4d927e185384ab7a8c8a2ab2a494395ea",
+  "criteria": {
+   "version": 1,
+   "frozen_on": "2026-12-07",
+   "scored_reviews": 100,
+   "level": "family (7 categories incl. 'No complaint / unclear')",
+   "family_agreement_min": 0.8,
+   "family_wilson90_lower_min": 0.7,
+   "interval": "Wilson score interval, two-sided 90% (z=1.645) on the proportion of scored reviews where family(human)==family(Claude)",
+   "both_required": true,
+   "detail_level": "reported separately; no pass/fail criterion",
+   "also_reported": [
+    "Cohen's kappa (family and detail)",
+    "macro F1 (family and detail)",
+    "per-category precision/recall/F1 with counts",
+    "complaint-gate 2x2",
+    "intra-rater consistency on 10 repeats"
+   ]
+  },
+  "instructions_sha256": "953960ef8c3b9526bc7084afc15b60af7176f55643e1f366fc7ca77adbede87c",
+  "labeler": "Claude Code subagents (sonnet), frozen v2 instructions, no star rating shown",
+  "population_size": 3210,
+  "excluded_development_pool": 1000
+ },
+ "items": [
+  {
+   "id": 9921,
+   "ai_primary": "cut_unflattering",
+   "ai_secondary": null,
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "shirt not flattering",
+   "repeat_of": null
+  },
+  {
+   "id": 8441,
+   "ai_primary": "fit_body_area",
+   "ai_secondary": "cut_unflattering",
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "unflattering around the hips",
+   "repeat_of": null
+  },
+  {
+   "id": 17836,
+   "ai_primary": "cut_unflattering",
+   "ai_secondary": null,
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "body of shirt shapeless",
+   "repeat_of": null
+  },
+  {
+   "id": 6882,
+   "ai_primary": "construction_defect",
+   "ai_secondary": "fabric_feel",
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "snagged on arrival; cheap-looking fabric",
+   "repeat_of": null
+  },
+  {
+   "id": 15645,
+   "ai_primary": "fit_body_area",
+   "ai_secondary": "cut_unflattering",
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "sleeve hits bicep, arms look huge",
+   "repeat_of": null
+  },
+  {
+   "id": 5107,
+   "ai_primary": "fabric_thin_sheer",
+   "ai_secondary": null,
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "very sheer fabric",
+   "repeat_of": null
+  },
+  {
+   "id": 19481,
+   "ai_primary": "fabric_feel",
+   "ai_secondary": "size_runs_small",
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "strange fabric feel, runs small",
+   "repeat_of": null
+  },
+  {
+   "id": 604,
+   "ai_primary": "size_runs_small",
+   "ai_secondary": "length_wrong",
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "runs very small and short",
+   "repeat_of": null
+  },
+  {
+   "id": 7978,
+   "ai_primary": "style_dislike",
+   "ai_secondary": null,
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "dislikes the embroidery",
+   "repeat_of": null
+  },
+  {
+   "id": 4483,
+   "ai_primary": "cut_unflattering",
+   "ai_secondary": null,
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "flared shape unflattering on shorter women",
+   "repeat_of": null
+  },
+  {
+   "id": 9817,
+   "ai_primary": "fabric_durability",
+   "ai_secondary": "looks_different_than_photo",
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "quality concerns; shorter than model",
+   "repeat_of": null
+  },
+  {
+   "id": 15675,
+   "ai_primary": "looks_different_than_photo",
+   "ai_secondary": "cut_unflattering",
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "color and tie differ from picture",
+   "repeat_of": null
+  },
+  {
+   "id": 9679,
+   "ai_primary": "looks_different_than_photo",
+   "ai_secondary": "fabric_feel",
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "fabric heavier than pictured",
+   "repeat_of": null
+  },
+  {
+   "id": 23260,
+   "ai_primary": "size_runs_small",
+   "ai_secondary": "fit_body_area",
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "skirt tiny for size 12",
+   "repeat_of": null
+  },
+  {
+   "id": 18054,
+   "ai_primary": "looks_different_than_photo",
+   "ai_secondary": "length_wrong",
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "slits larger than pictured, short front",
+   "repeat_of": null
+  },
+  {
+   "id": 9699,
+   "ai_primary": "fit_body_area",
+   "ai_secondary": null,
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "too small in the bust",
+   "repeat_of": null
+  },
+  {
+   "id": 19672,
+   "ai_primary": "other",
+   "ai_secondary": null,
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "wrap closure gaps open",
+   "repeat_of": null
+  },
+  {
+   "id": 18630,
+   "ai_primary": "construction_defect",
+   "ai_secondary": "fabric_feel",
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "eight snags on arrival",
+   "repeat_of": null
+  },
+  {
+   "id": 21214,
+   "ai_primary": "size_runs_large",
+   "ai_secondary": "length_wrong",
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "runs large, smaller size too short",
+   "repeat_of": null
+  },
+  {
+   "id": 14603,
+   "ai_primary": "fit_body_area",
+   "ai_secondary": "size_runs_large",
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "shoulders and back too small",
+   "repeat_of": null
+  },
+  {
+   "id": 13724,
+   "ai_primary": "cut_unflattering",
+   "ai_secondary": "fit_body_area",
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "unflattering fit, too large on top",
+   "repeat_of": null
+  },
+  {
+   "id": 5754,
+   "ai_primary": "size_runs_large",
+   "ai_secondary": "fit_body_area",
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "too big in body, tight in arms; color off",
+   "repeat_of": null
+  },
+  {
+   "id": 5571,
+   "ai_primary": "none_unclear",
+   "ai_secondary": null,
+   "ai_confidence": "high",
+   "ai_states_complaint": false,
+   "ai_specific_problem": "",
+   "repeat_of": null
+  },
+  {
+   "id": 4453,
+   "ai_primary": "fit_body_area",
+   "ai_secondary": "style_dislike",
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "ran big, upper part fit; too busy design",
+   "repeat_of": null
+  },
+  {
+   "id": 16180,
+   "ai_primary": "size_runs_large",
+   "ai_secondary": "looks_different_than_photo",
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "dress huge like a tent",
+   "repeat_of": null
+  },
+  {
+   "id": 2001,
+   "ai_primary": "fit_body_area",
+   "ai_secondary": "style_dislike",
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "shoulders too wide; pleats look bad",
+   "repeat_of": null
+  },
+  {
+   "id": 8412,
+   "ai_primary": "length_wrong",
+   "ai_secondary": "cut_unflattering",
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "dress too short; awkward drop waist",
+   "repeat_of": null
+  },
+  {
+   "id": 5122,
+   "ai_primary": "fit_body_area",
+   "ai_secondary": "cut_unflattering",
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "odd wide sleeve tops and tight bust",
+   "repeat_of": null
+  },
+  {
+   "id": 14420,
+   "ai_primary": "cut_unflattering",
+   "ai_secondary": null,
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "strange unflattering bodice cut",
+   "repeat_of": null
+  },
+  {
+   "id": 205,
+   "ai_primary": "size_runs_large",
+   "ai_secondary": "looks_different_than_photo",
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "chest and waist too big; sleeves bigger than photo",
+   "repeat_of": null
+  },
+  {
+   "id": 1688,
+   "ai_primary": "size_runs_large",
+   "ai_secondary": "looks_different_than_photo",
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "runs very large; waist not cinched like model",
+   "repeat_of": null
+  },
+  {
+   "id": 12386,
+   "ai_primary": "length_wrong",
+   "ai_secondary": "fabric_thin_sheer",
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "top too short, fabric sheer",
+   "repeat_of": null
+  },
+  {
+   "id": 19317,
+   "ai_primary": "cut_unflattering",
+   "ai_secondary": null,
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "dress looks sack-like on",
+   "repeat_of": null
+  },
+  {
+   "id": 5224,
+   "ai_primary": "size_runs_small",
+   "ai_secondary": null,
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "could not get dress over chest",
+   "repeat_of": null
+  },
+  {
+   "id": 12413,
+   "ai_primary": "looks_different_than_photo",
+   "ai_secondary": null,
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "color not as expected",
+   "repeat_of": null
+  },
+  {
+   "id": 19599,
+   "ai_primary": "length_wrong",
+   "ai_secondary": null,
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "skirt far too long",
+   "repeat_of": null
+  },
+  {
+   "id": 12524,
+   "ai_primary": "length_wrong",
+   "ai_secondary": "other",
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "cropped length hits calf",
+   "repeat_of": null
+  },
+  {
+   "id": 5277,
+   "ai_primary": "size_runs_large",
+   "ai_secondary": null,
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "too oversized and bulky",
+   "repeat_of": null
+  },
+  {
+   "id": 13523,
+   "ai_primary": "fit_body_area",
+   "ai_secondary": "cut_unflattering",
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "skirt too loose in width",
+   "repeat_of": null
+  },
+  {
+   "id": 3643,
+   "ai_primary": "fabric_durability",
+   "ai_secondary": "size_runs_large",
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "shrinks after washing; sizing runs huge",
+   "repeat_of": null
+  },
+  {
+   "id": 11164,
+   "ai_primary": "construction_defect",
+   "ai_secondary": "fabric_durability",
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "fraying yarn, label stitched outside, snags",
+   "repeat_of": null
+  },
+  {
+   "id": 21973,
+   "ai_primary": "size_runs_large",
+   "ai_secondary": "fabric_feel",
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "skirt swallowed petite frame",
+   "repeat_of": null
+  },
+  {
+   "id": 18686,
+   "ai_primary": "fit_body_area",
+   "ai_secondary": null,
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "tight arm bands, gaping armholes",
+   "repeat_of": null
+  },
+  {
+   "id": 6332,
+   "ai_primary": "fit_body_area",
+   "ai_secondary": null,
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "gaping armholes",
+   "repeat_of": null
+  },
+  {
+   "id": 1829,
+   "ai_primary": "cut_unflattering",
+   "ai_secondary": null,
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "pattern and seaming make hips look wide",
+   "repeat_of": null
+  },
+  {
+   "id": 21599,
+   "ai_primary": "size_runs_small",
+   "ai_secondary": "fit_body_area",
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "too tight at tummy and hips",
+   "repeat_of": null
+  },
+  {
+   "id": 7974,
+   "ai_primary": "size_runs_large",
+   "ai_secondary": "looks_different_than_photo",
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "excess fabric, runs large",
+   "repeat_of": null
+  },
+  {
+   "id": 8674,
+   "ai_primary": "style_dislike",
+   "ai_secondary": null,
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "plain, did not meet expectations",
+   "repeat_of": null
+  },
+  {
+   "id": 13204,
+   "ai_primary": "size_runs_small",
+   "ai_secondary": null,
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "jeans far too tight",
+   "repeat_of": null
+  },
+  {
+   "id": 22044,
+   "ai_primary": "none_unclear",
+   "ai_secondary": null,
+   "ai_confidence": "high",
+   "ai_states_complaint": false,
+   "ai_specific_problem": "",
+   "repeat_of": null
+  },
+  {
+   "id": 9175,
+   "ai_primary": "size_runs_large",
+   "ai_secondary": "cut_unflattering",
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "dress far too large and full",
+   "repeat_of": null
+  },
+  {
+   "id": 903,
+   "ai_primary": "construction_defect",
+   "ai_secondary": "size_runs_large",
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "frayed bottom hem",
+   "repeat_of": null
+  },
+  {
+   "id": 13482,
+   "ai_primary": "none_unclear",
+   "ai_secondary": null,
+   "ai_confidence": "low",
+   "ai_states_complaint": false,
+   "ai_specific_problem": "",
+   "repeat_of": null
+  },
+  {
+   "id": 11020,
+   "ai_primary": "fabric_durability",
+   "ai_secondary": null,
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "jeans wore through at thighs",
+   "repeat_of": null
+  },
+  {
+   "id": 9590,
+   "ai_primary": "looks_different_than_photo",
+   "ai_secondary": "price_value",
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "colors much more intense than online",
+   "repeat_of": null
+  },
+  {
+   "id": 15468,
+   "ai_primary": "fabric_durability",
+   "ai_secondary": "size_runs_small",
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "fabric pilled on arrival, poor quality",
+   "repeat_of": null
+  },
+  {
+   "id": 21803,
+   "ai_primary": "size_runs_large",
+   "ai_secondary": "fit_body_area",
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "runs big, low armholes",
+   "repeat_of": null
+  },
+  {
+   "id": 900005,
+   "ai_primary": "size_runs_small",
+   "ai_secondary": "fit_body_area",
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "skirt tiny for size 12",
+   "repeat_of": 23260
+  },
+  {
+   "id": 7435,
+   "ai_primary": "fabric_feel",
+   "ai_secondary": "length_wrong",
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "scratchy, stiff, short, boxy",
+   "repeat_of": null
+  },
+  {
+   "id": 22206,
+   "ai_primary": "size_runs_small",
+   "ai_secondary": null,
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "dress runs small",
+   "repeat_of": null
+  },
+  {
+   "id": 7125,
+   "ai_primary": "fit_body_area",
+   "ai_secondary": null,
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "tight pinching armpit area",
+   "repeat_of": null
+  },
+  {
+   "id": 20134,
+   "ai_primary": "fabric_thin_sheer",
+   "ai_secondary": "other",
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "fabric extremely thin",
+   "repeat_of": null
+  },
+  {
+   "id": 900003,
+   "ai_primary": "length_wrong",
+   "ai_secondary": "cut_unflattering",
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "dress too short; awkward drop waist",
+   "repeat_of": 8412
+  },
+  {
+   "id": 11338,
+   "ai_primary": "size_runs_large",
+   "ai_secondary": "fabric_thin_sheer",
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "top is huge and tent-like",
+   "repeat_of": null
+  },
+  {
+   "id": 3895,
+   "ai_primary": "looks_different_than_photo",
+   "ai_secondary": "cut_unflattering",
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "swing shape differs from photo; excess fabric at stomach",
+   "repeat_of": null
+  },
+  {
+   "id": 1756,
+   "ai_primary": "size_runs_small",
+   "ai_secondary": "fabric_feel",
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "too small to zip; stiff top",
+   "repeat_of": null
+  },
+  {
+   "id": 18130,
+   "ai_primary": "fit_body_area",
+   "ai_secondary": "other",
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "cups too small",
+   "repeat_of": null
+  },
+  {
+   "id": 15979,
+   "ai_primary": "fabric_durability",
+   "ai_secondary": null,
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "color splotchy after washing",
+   "repeat_of": null
+  },
+  {
+   "id": 7761,
+   "ai_primary": "fabric_durability",
+   "ai_secondary": null,
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "run, holes and pilling after first wears",
+   "repeat_of": null
+  },
+  {
+   "id": 8297,
+   "ai_primary": "size_runs_small",
+   "ai_secondary": "fit_body_area",
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "runs small; high neckline; big armholes",
+   "repeat_of": null
+  },
+  {
+   "id": 17627,
+   "ai_primary": "cut_unflattering",
+   "ai_secondary": "looks_different_than_photo",
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "gathers look like pregnancy top",
+   "repeat_of": null
+  },
+  {
+   "id": 17323,
+   "ai_primary": "fabric_feel",
+   "ai_secondary": null,
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "stiff, sheeny cheap-feeling fabric",
+   "repeat_of": null
+  },
+  {
+   "id": 2778,
+   "ai_primary": "cut_unflattering",
+   "ai_secondary": "size_runs_large",
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "peplum bottom wide and bulky",
+   "repeat_of": null
+  },
+  {
+   "id": 900009,
+   "ai_primary": "fit_body_area",
+   "ai_secondary": null,
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "tight arm bands, gaping armholes",
+   "repeat_of": 18686
+  },
+  {
+   "id": 900002,
+   "ai_primary": "cut_unflattering",
+   "ai_secondary": null,
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "strange unflattering bodice cut",
+   "repeat_of": 14420
+  },
+  {
+   "id": 2593,
+   "ai_primary": "cut_unflattering",
+   "ai_secondary": "looks_different_than_photo",
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "too flowing, wanted straight cut",
+   "repeat_of": null
+  },
+  {
+   "id": 21352,
+   "ai_primary": "cut_unflattering",
+   "ai_secondary": "fabric_thin_sheer",
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "bulky, unflattering, see-through knit",
+   "repeat_of": null
+  },
+  {
+   "id": 900006,
+   "ai_primary": "fit_body_area",
+   "ai_secondary": "style_dislike",
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "shoulders too wide; pleats look bad",
+   "repeat_of": 2001
+  },
+  {
+   "id": 12463,
+   "ai_primary": "size_runs_small",
+   "ai_secondary": "cut_unflattering",
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "arms, chest, hips too tight",
+   "repeat_of": null
+  },
+  {
+   "id": 4706,
+   "ai_primary": "other",
+   "ai_secondary": null,
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "arrived with a stain",
+   "repeat_of": null
+  },
+  {
+   "id": 18642,
+   "ai_primary": "size_runs_large",
+   "ai_secondary": "looks_different_than_photo",
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "top very wide, shorter than pictured",
+   "repeat_of": null
+  },
+  {
+   "id": 10941,
+   "ai_primary": "size_runs_large",
+   "ai_secondary": "cut_unflattering",
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "runs very large, shapeless, wide shoulders",
+   "repeat_of": null
+  },
+  {
+   "id": 20183,
+   "ai_primary": "other",
+   "ai_secondary": null,
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "dye transferred to skin",
+   "repeat_of": null
+  },
+  {
+   "id": 900008,
+   "ai_primary": "fit_body_area",
+   "ai_secondary": "cut_unflattering",
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "sleeve hits bicep, arms look huge",
+   "repeat_of": 15645
+  },
+  {
+   "id": 946,
+   "ai_primary": "cut_unflattering",
+   "ai_secondary": "fit_body_area",
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "dress not flattering, makes wearer look wide",
+   "repeat_of": null
+  },
+  {
+   "id": 18971,
+   "ai_primary": "construction_defect",
+   "ai_secondary": null,
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "poor zipper and button stitching",
+   "repeat_of": null
+  },
+  {
+   "id": 900010,
+   "ai_primary": "size_runs_large",
+   "ai_secondary": "looks_different_than_photo",
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "dress huge like a tent",
+   "repeat_of": 16180
+  },
+  {
+   "id": 10029,
+   "ai_primary": "price_value",
+   "ai_secondary": "fit_body_area",
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "not worth $150; weird fit and stiff trim",
+   "repeat_of": null
+  },
+  {
+   "id": 17246,
+   "ai_primary": "cut_unflattering",
+   "ai_secondary": "fabric_feel",
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "excess fabric sticks out at hips",
+   "repeat_of": null
+  },
+  {
+   "id": 3969,
+   "ai_primary": "style_dislike",
+   "ai_secondary": null,
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "material and sleeves look pirate-like and cheap",
+   "repeat_of": null
+  },
+  {
+   "id": 6448,
+   "ai_primary": "fabric_feel",
+   "ai_secondary": null,
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "poor quality material",
+   "repeat_of": null
+  },
+  {
+   "id": 900001,
+   "ai_primary": "size_runs_large",
+   "ai_secondary": "looks_different_than_photo",
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "runs very large; waist not cinched like model",
+   "repeat_of": 1688
+  },
+  {
+   "id": 12664,
+   "ai_primary": "size_runs_small",
+   "ai_secondary": null,
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "skirt runs very small",
+   "repeat_of": null
+  },
+  {
+   "id": 11816,
+   "ai_primary": "construction_defect",
+   "ai_secondary": "fabric_feel",
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "buttonholes too small for buttons",
+   "repeat_of": null
+  },
+  {
+   "id": 14338,
+   "ai_primary": "style_dislike",
+   "ai_secondary": "cut_unflattering",
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "dislikes design, boxy, ruffles",
+   "repeat_of": null
+  },
+  {
+   "id": 981,
+   "ai_primary": "looks_different_than_photo",
+   "ai_secondary": "fit_body_area",
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "colors much less vibrant; neckline too wide and deep",
+   "repeat_of": null
+  },
+  {
+   "id": 22313,
+   "ai_primary": "size_runs_small",
+   "ai_secondary": "fabric_feel",
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "too tight in chest and arms",
+   "repeat_of": null
+  },
+  {
+   "id": 4807,
+   "ai_primary": "size_runs_large",
+   "ai_secondary": "looks_different_than_photo",
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "dress massive even in small",
+   "repeat_of": null
+  },
+  {
+   "id": 2270,
+   "ai_primary": "other",
+   "ai_secondary": "fabric_feel",
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "neck opening too small to put on",
+   "repeat_of": null
+  },
+  {
+   "id": 10426,
+   "ai_primary": "size_runs_large",
+   "ai_secondary": "style_dislike",
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "dress huge like a sack",
+   "repeat_of": null
+  },
+  {
+   "id": 22710,
+   "ai_primary": "fabric_feel",
+   "ai_secondary": "size_runs_large",
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "too itchy for sensitive skin",
+   "repeat_of": null
+  },
+  {
+   "id": 900004,
+   "ai_primary": "size_runs_small",
+   "ai_secondary": null,
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "dress runs small",
+   "repeat_of": 22206
+  },
+  {
+   "id": 20677,
+   "ai_primary": "length_wrong",
+   "ai_secondary": "cut_unflattering",
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "cropped and boxy",
+   "repeat_of": null
+  },
+  {
+   "id": 22435,
+   "ai_primary": "length_wrong",
+   "ai_secondary": "fabric_thin_sheer",
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "top too short, sheer",
+   "repeat_of": null
+  },
+  {
+   "id": 5200,
+   "ai_primary": "size_runs_large",
+   "ai_secondary": "fabric_feel",
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "runs way too big; stiff fabric",
+   "repeat_of": null
+  },
+  {
+   "id": 10248,
+   "ai_primary": "fabric_thin_sheer",
+   "ai_secondary": null,
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "thin, see-through fabric",
+   "repeat_of": null
+  },
+  {
+   "id": 17464,
+   "ai_primary": "fabric_thin_sheer",
+   "ai_secondary": "fit_body_area",
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "white bottom slightly see-through",
+   "repeat_of": null
+  },
+  {
+   "id": 900007,
+   "ai_primary": "looks_different_than_photo",
+   "ai_secondary": "price_value",
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "colors much more intense than online",
+   "repeat_of": 9590
+  },
+  {
+   "id": 15078,
+   "ai_primary": "size_runs_large",
+   "ai_secondary": "fabric_feel",
+   "ai_confidence": "low",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "midsection wide and boxy",
+   "repeat_of": null
+  },
+  {
+   "id": 2111,
+   "ai_primary": "fabric_durability",
+   "ai_secondary": null,
+   "ai_confidence": "high",
+   "ai_states_complaint": true,
+   "ai_specific_problem": "shrinks when washed",
+   "repeat_of": null
+  }
+ ]
+}

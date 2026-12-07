@@ -1,0 +1,2655 @@
+{
+ "meta": {
+  "version": "v2",
+  "created": "2026-12-07 20:15:21",
+  "prompt_version": "v2.0",
+  "labels_file": "results/labels/v2/ai_labels_v2_pool1000.json",
+  "labels_sha256": "0a8a166e4288df76350928eb9f5bfe89b985a24b2bef9ae6281b424a482b83c0",
+  "instructions_sha256": "953960ef8c3b9526bc7084afc15b60af7176f55643e1f366fc7ca77adbede87c",
+  "labeler": "Claude Code subagents (sonnet), v2 instructions, star rating not shown to the labeler",
+  "population_dissatisfied_with_text": 4210,
+  "sample_labeled": 1000
+ },
+ "measured": {
+  "total_reviews": 23486,
+  "not_recommended": 4172,
+  "recommend_rate": 0.8224,
+  "avg_rating": 4.196,
+  "classes": [
+   {
+    "cls": "Dresses",
+    "n": 6319,
+    "recommend_rate": 0.8082,
+    "avg_rating": 4.151,
+    "not_recommended": 1212,
+    "excess_not_recommended": 89.5
+   },
+   {
+    "cls": "Blouses",
+    "n": 3097,
+    "recommend_rate": 0.8101,
+    "avg_rating": 4.154,
+    "not_recommended": 588,
+    "excess_not_recommended": 37.9
+   },
+   {
+    "cls": "Sweaters",
+    "n": 1428,
+    "recommend_rate": 0.8004,
+    "avg_rating": 4.179,
+    "not_recommended": 285,
+    "excess_not_recommended": 31.3
+   },
+   {
+    "cls": "Knits",
+    "n": 4843,
+    "recommend_rate": 0.8177,
+    "avg_rating": 4.162,
+    "not_recommended": 883,
+    "excess_not_recommended": 22.7
+   },
+   {
+    "cls": "Trend",
+    "n": 119,
+    "recommend_rate": 0.7395,
+    "avg_rating": 3.815,
+    "not_recommended": 31,
+    "excess_not_recommended": 9.9
+   },
+   {
+    "cls": "Swim",
+    "n": 350,
+    "recommend_rate": 0.8057,
+    "avg_rating": 4.197,
+    "not_recommended": 68,
+    "excess_not_recommended": 5.8
+   },
+   {
+    "cls": "Outerwear",
+    "n": 328,
+    "recommend_rate": 0.8171,
+    "avg_rating": 4.198,
+    "not_recommended": 60,
+    "excess_not_recommended": 1.7
+   },
+   {
+    "cls": "Shorts",
+    "n": 317,
+    "recommend_rate": 0.8391,
+    "avg_rating": 4.256,
+    "not_recommended": 51,
+    "excess_not_recommended": -5.3
+   },
+   {
+    "cls": "Intimates",
+    "n": 154,
+    "recommend_rate": 0.8571,
+    "avg_rating": 4.279,
+    "not_recommended": 22,
+    "excess_not_recommended": -5.4
+   },
+   {
+    "cls": "Legwear",
+    "n": 165,
+    "recommend_rate": 0.8606,
+    "avg_rating": 4.279,
+    "not_recommended": 23,
+    "excess_not_recommended": -6.3
+   },
+   {
+    "cls": "Sleep",
+    "n": 228,
+    "recommend_rate": 0.8553,
+    "avg_rating": 4.285,
+    "not_recommended": 33,
+    "excess_not_recommended": -7.5
+   },
+   {
+    "cls": "Layering",
+    "n": 146,
+    "recommend_rate": 0.8836,
+    "avg_rating": 4.377,
+    "not_recommended": 17,
+    "excess_not_recommended": -8.9
+   },
+   {
+    "cls": "Pants",
+    "n": 1388,
+    "recommend_rate": 0.8329,
+    "avg_rating": 4.266,
+    "not_recommended": 232,
+    "excess_not_recommended": -14.6
+   },
+   {
+    "cls": "Jackets",
+    "n": 704,
+    "recommend_rate": 0.8452,
+    "avg_rating": 4.295,
+    "not_recommended": 109,
+    "excess_not_recommended": -16.1
+   },
+   {
+    "cls": "Fine gauge",
+    "n": 1100,
+    "recommend_rate": 0.8373,
+    "avg_rating": 4.261,
+    "not_recommended": 179,
+    "excess_not_recommended": -16.4
+   },
+   {
+    "cls": "Skirts",
+    "n": 945,
+    "recommend_rate": 0.8455,
+    "avg_rating": 4.246,
+    "not_recommended": 146,
+    "excess_not_recommended": -21.9
+   },
+   {
+    "cls": "Lounge",
+    "n": 691,
+    "recommend_rate": 0.8596,
+    "avg_rating": 4.301,
+    "not_recommended": 97,
+    "excess_not_recommended": -25.7
+   },
+   {
+    "cls": "Jeans",
+    "n": 1147,
+    "recommend_rate": 0.8814,
+    "avg_rating": 4.361,
+    "not_recommended": 136,
+    "excess_not_recommended": -67.8
+   }
+  ],
+  "products_evaluated": 150,
+  "worst_products": [
+   {
+    "item": "868",
+    "cls": "Knits",
+    "dept": "Tops",
+    "n": 430,
+    "recommend_rate": 0.756,
+    "class_recommend_rate": 0.818,
+    "avg_rating": 3.95,
+    "not_recommended": 105,
+    "excess_not_recommended": 26.6,
+    "reliably_below_class": true
+   },
+   {
+    "item": "1087",
+    "cls": "Dresses",
+    "dept": "Dresses",
+    "n": 129,
+    "recommend_rate": 0.674,
+    "class_recommend_rate": 0.808,
+    "avg_rating": 3.75,
+    "not_recommended": 42,
+    "excess_not_recommended": 17.3,
+    "reliably_below_class": true
+   },
+   {
+    "item": "866",
+    "cls": "Knits",
+    "dept": "Tops",
+    "n": 121,
+    "recommend_rate": 0.727,
+    "class_recommend_rate": 0.818,
+    "avg_rating": 3.82,
+    "not_recommended": 33,
+    "excess_not_recommended": 10.9,
+    "reliably_below_class": true
+   },
+   {
+    "item": "1082",
+    "cls": "Dresses",
+    "dept": "Dresses",
+    "n": 147,
+    "recommend_rate": 0.735,
+    "class_recommend_rate": 0.808,
+    "avg_rating": 3.86,
+    "not_recommended": 39,
+    "excess_not_recommended": 10.8,
+    "reliably_below_class": true
+   },
+   {
+    "item": "1079",
+    "cls": "Dresses",
+    "dept": "Dresses",
+    "n": 63,
+    "recommend_rate": 0.651,
+    "class_recommend_rate": 0.808,
+    "avg_rating": 3.62,
+    "not_recommended": 22,
+    "excess_not_recommended": 9.9,
+    "reliably_below_class": true
+   },
+   {
+    "item": "1075",
+    "cls": "Dresses",
+    "dept": "Dresses",
+    "n": 69,
+    "recommend_rate": 0.667,
+    "class_recommend_rate": 0.808,
+    "avg_rating": 3.75,
+    "not_recommended": 23,
+    "excess_not_recommended": 9.8,
+    "reliably_below_class": true
+   },
+   {
+    "item": "844",
+    "cls": "Blouses",
+    "dept": "Tops",
+    "n": 50,
+    "recommend_rate": 0.62,
+    "class_recommend_rate": 0.81,
+    "avg_rating": 3.66,
+    "not_recommended": 19,
+    "excess_not_recommended": 9.5,
+    "reliably_below_class": true
+   },
+   {
+    "item": "818",
+    "cls": "Blouses",
+    "dept": "Tops",
+    "n": 53,
+    "recommend_rate": 0.642,
+    "class_recommend_rate": 0.81,
+    "avg_rating": 3.74,
+    "not_recommended": 19,
+    "excess_not_recommended": 8.9,
+    "reliably_below_class": true
+   },
+   {
+    "item": "870",
+    "cls": "Knits",
+    "dept": "Tops",
+    "n": 53,
+    "recommend_rate": 0.66,
+    "class_recommend_rate": 0.818,
+    "avg_rating": 3.66,
+    "not_recommended": 18,
+    "excess_not_recommended": 8.3,
+    "reliably_below_class": true
+   },
+   {
+    "item": "975",
+    "cls": "Jackets",
+    "dept": "Jackets",
+    "n": 116,
+    "recommend_rate": 0.776,
+    "class_recommend_rate": 0.845,
+    "avg_rating": 4.26,
+    "not_recommended": 26,
+    "excess_not_recommended": 8.0,
+    "reliably_below_class": true
+   },
+   {
+    "item": "941",
+    "cls": "Sweaters",
+    "dept": "Tops",
+    "n": 83,
+    "recommend_rate": 0.711,
+    "class_recommend_rate": 0.8,
+    "avg_rating": 3.99,
+    "not_recommended": 24,
+    "excess_not_recommended": 7.4,
+    "reliably_below_class": true
+   },
+   {
+    "item": "1084",
+    "cls": "Dresses",
+    "dept": "Dresses",
+    "n": 72,
+    "recommend_rate": 0.708,
+    "class_recommend_rate": 0.808,
+    "avg_rating": 3.46,
+    "not_recommended": 21,
+    "excess_not_recommended": 7.2,
+    "reliably_below_class": true
+   },
+   {
+    "item": "986",
+    "cls": "Jackets",
+    "dept": "Jackets",
+    "n": 32,
+    "recommend_rate": 0.625,
+    "class_recommend_rate": 0.845,
+    "avg_rating": 3.47,
+    "not_recommended": 12,
+    "excess_not_recommended": 7.0,
+    "reliably_below_class": true
+   },
+   {
+    "item": "840",
+    "cls": "Blouses",
+    "dept": "Tops",
+    "n": 59,
+    "recommend_rate": 0.695,
+    "class_recommend_rate": 0.81,
+    "avg_rating": 3.83,
+    "not_recommended": 18,
+    "excess_not_recommended": 6.8,
+    "reliably_below_class": true
+   },
+   {
+    "item": "1055",
+    "cls": "Pants",
+    "dept": "Bottoms",
+    "n": 25,
+    "recommend_rate": 0.56,
+    "class_recommend_rate": 0.833,
+    "avg_rating": 3.36,
+    "not_recommended": 11,
+    "excess_not_recommended": 6.8,
+    "reliably_below_class": true
+   }
+  ],
+  "top10_products_share": {
+   "reviews": 1231,
+   "share_of_all_reviews": 0.0524,
+   "not_recommended": 346,
+   "share_of_all_not_recommended": 0.0829
+  }
+ },
+ "estimates": {
+  "families": [
+   {
+    "family": "Fit & sizing",
+    "est_reviews": 2351,
+    "share_of_dissatisfied": 0.558,
+    "sampling_range90": [
+     2240,
+     2484
+    ],
+    "sample_n": 551,
+    "low_confidence_share": 0.4,
+    "deal_breaker_share": 0.41,
+    "top_classes": [
+     {
+      "cls": "Dresses",
+      "est_reviews": 704
+     },
+     {
+      "cls": "Knits",
+      "est_reviews": 535
+     },
+     {
+      "cls": "Blouses",
+      "est_reviews": 353
+     },
+     {
+      "cls": "Pants",
+      "est_reviews": 141
+     }
+    ],
+    "action": "Make fit information explicit first (per-product 'runs small/large' notes, garment measurements, model height). Pattern changes only for styles where the same area or size complaint repeats.",
+    "validated": false,
+    "details": [
+     {
+      "detail": "size_runs_large",
+      "label": "Runs large (too big / too loose)",
+      "definition": "The garment is too BIG, baggy or loose overall for the size ordered; the customer needs a SMALLER size.",
+      "est_reviews": 703,
+      "sampling_range90": [
+       617,
+       798
+      ],
+      "sample_n": 166,
+      "low_confidence_share": 0.25,
+      "deal_breaker_share": 0.37,
+      "top_classes": [
+       {
+        "cls": "Dresses",
+        "est_reviews": 202
+       },
+       {
+        "cls": "Knits",
+        "est_reviews": 172
+       },
+       {
+        "cls": "Blouses",
+        "est_reviews": 118
+       },
+       {
+        "cls": "Sweaters",
+        "est_reviews": 50
+       }
+      ],
+      "example_problems": [
+       {
+        "phrase": "runs very large",
+        "n": 4
+       },
+       {
+        "phrase": "far too much fabric",
+        "n": 2
+       },
+       {
+        "phrase": "huge, swimming in it",
+        "n": 2
+       },
+       {
+        "phrase": "runs really large",
+        "n": 2
+       },
+       {
+        "phrase": "runs very large, needed two sizes smaller",
+        "n": 1
+       }
+      ],
+      "action": "Add a per-product fit note (\"runs large - size down\") and garment measurements. If it recurs on the same styles, regrade the pattern.",
+      "validated": false,
+      "quotes": [
+       {
+        "id": 9085,
+        "cls": "Blouses",
+        "rating": 3,
+        "text": "This top runs 2 full sizes large. had to send back and didn?t want to bother with getting a new one.",
+        "evidence": "runs 2 full sizes large",
+        "confidence": "high"
+       },
+       {
+        "id": 8226,
+        "cls": "Knits",
+        "rating": 3,
+        "text": "I returned this as it was way too boxy/loose. ordered a size small but probably needed to size down.",
+        "evidence": "way too boxy/loose",
+        "confidence": "high"
+       },
+       {
+        "id": 12493,
+        "cls": "Knits",
+        "rating": 3,
+        "text": "I usually wear small, ordered xs and it's still way too large. quality not that great, just meh, returning it.",
+        "evidence": "it's still way too large",
+        "confidence": "high"
+       }
+      ]
+     },
+     {
+      "detail": "fit_body_area",
+      "label": "Poor fit in one body area",
+      "definition": "The size is roughly right but one area fits badly: bust, waist, hips, shoulders, arms, thighs, armholes, neckline gaping, rise.",
+      "est_reviews": 664,
+      "sampling_range90": [
+       582,
+       758
+      ],
+      "sample_n": 158,
+      "low_confidence_share": 0.47,
+      "deal_breaker_share": 0.41,
+      "top_classes": [
+       {
+        "cls": "Dresses",
+        "est_reviews": 230
+       },
+       {
+        "cls": "Knits",
+        "est_reviews": 151
+       },
+       {
+        "cls": "Blouses",
+        "est_reviews": 67
+       },
+       {
+        "cls": "Pants",
+        "est_reviews": 51
+       }
+      ],
+      "example_problems": [
+       {
+        "phrase": "armholes huge",
+        "n": 2
+       },
+       {
+        "phrase": "socks too narrow at thigh, pinching",
+        "n": 1
+       },
+       {
+        "phrase": "socks too tight over knee, poor circulation",
+        "n": 1
+       },
+       {
+        "phrase": "bigger size too big on top, gaping armholes",
+        "n": 1
+       },
+       {
+        "phrase": "cups show above wide necklines",
+        "n": 1
+       }
+      ],
+      "action": "Review the pattern at the problem area (bust, arms, hips, neckline) for the worst-offending styles; add fit notes for that area.",
+      "validated": false,
+      "quotes": [
+       {
+        "id": 14391,
+        "cls": "Intimates",
+        "rating": 2,
+        "text": "Fun, sexy underwear but rides up in the front. will return",
+        "evidence": "rides up in the front",
+        "confidence": "high"
+       },
+       {
+        "id": 15539,
+        "cls": "Lounge",
+        "rating": 3,
+        "text": "While the styling is cute, the fit was poor under the arms and there was quite a gap. i returned this.",
+        "evidence": "the fit was poor under the arms",
+        "confidence": "high"
+       },
+       {
+        "id": 2407,
+        "cls": "Sleep",
+        "rating": 2,
+        "text": "This one pulled across my shoulders and neck in a creepy way. did not like the way that it fit. returned",
+        "evidence": "pulled across my shoulders and neck in a creepy way",
+        "confidence": "high"
+       }
+      ]
+     },
+     {
+      "detail": "cut_unflattering",
+      "label": "Cut / shape looks bad (narrow use)",
+      "definition": "The customer says the SHAPE, silhouette, proportions or drape look bad on them and does NOT blame the size, one body area, or the photo. Examples of wording: 'frumpy', 'looks maternity', 'shapeless', 'awkward proportions'.",
+      "est_reviews": 612,
+      "sampling_range90": [
+       534,
+       699
+      ],
+      "sample_n": 131,
+      "low_confidence_share": 0.55,
+      "deal_breaker_share": 0.43,
+      "top_classes": [
+       {
+        "cls": "Dresses",
+        "est_reviews": 216
+       },
+       {
+        "cls": "Knits",
+        "est_reviews": 136
+       },
+       {
+        "cls": "Blouses",
+        "est_reviews": 122
+       },
+       {
+        "cls": "Sweaters",
+        "est_reviews": 34
+       }
+      ],
+      "example_problems": [
+       {
+        "phrase": "boxy and unflattering",
+        "n": 2
+       },
+       {
+        "phrase": "coat sloppy, especially around collar",
+        "n": 1
+       },
+       {
+        "phrase": "short, trapeze cut looks maternity",
+        "n": 1
+       },
+       {
+        "phrase": "shape unflattering on larger chest",
+        "n": 1
+       },
+       {
+        "phrase": "looks pregnant and frumpy; sheer",
+        "n": 1
+       }
+      ],
+      "action": "Narrow category under v2 (shape or proportion is the complaint and size is not blamed). Read the quotes before any redesign; many reviews that look like cut problems are labeled sizing or fit instead.",
+      "validated": false,
+      "quotes": [
+       {
+        "id": 18824,
+        "cls": "Blouses",
+        "rating": 4,
+        "text": "I loved the color of the top and the faded look but unfortunately had to return it because it was too boxy and just looked frumpy",
+        "evidence": "it was too boxy and just looked frumpy",
+        "confidence": "high"
+       },
+       {
+        "id": 22863,
+        "cls": "Sweaters",
+        "rating": 3,
+        "text": "This sweater was unflattering me, very boxy and did not fall on me like the model. soft fabric and looks nice off, however this one went back.",
+        "evidence": "very boxy and did not fall on me like the model",
+        "confidence": "high"
+       },
+       {
+        "id": 259,
+        "cls": "Blouses",
+        "rating": 3,
+        "text": "Fits well through the shoulders and arms, but there is zero waist, and it just looks like a bunch of extra fabric hanging from the top. super cute, but have to return because of that.",
+        "evidence": "there is zero waist",
+        "confidence": "high"
+       }
+      ]
+     },
+     {
+      "detail": "length_wrong",
+      "label": "Length wrong (too short / too long)",
+      "definition": "Hem, sleeve, inseam or torso length is the main problem, and the customer does not compare it to the listing.",
+      "est_reviews": 215,
+      "sampling_range90": [
+       162,
+       266
+      ],
+      "sample_n": 49,
+      "low_confidence_share": 0.45,
+      "deal_breaker_share": 0.45,
+      "top_classes": [
+       {
+        "cls": "Knits",
+        "est_reviews": 45
+       },
+       {
+        "cls": "Dresses",
+        "est_reviews": 42
+       },
+       {
+        "cls": "Blouses",
+        "est_reviews": 34
+       },
+       {
+        "cls": "Sweaters",
+        "est_reviews": 25
+       }
+      ],
+      "example_problems": [
+       {
+        "phrase": "top very short",
+        "n": 2
+       },
+       {
+        "phrase": "too short for long torso",
+        "n": 2
+       },
+       {
+        "phrase": "body short, arms long and baggy",
+        "n": 1
+       },
+       {
+        "phrase": "dress short and short-waisted, ill fitting",
+        "n": 1
+       },
+       {
+        "phrase": "top too short, color block rides up",
+        "n": 1
+       }
+      ],
+      "action": "State length on the listing (hem/sleeve/inseam in inches) and show the model's height; review length specs for the worst styles.",
+      "validated": false,
+      "quotes": [
+       {
+        "id": 16909,
+        "cls": "Jackets",
+        "rating": 3,
+        "text": "The jacket was nice and soft but it was too short on my torso with a cropped fit which i'm not a fan of that style. i returned it.",
+        "evidence": "it was too short on my torso",
+        "confidence": "high"
+       },
+       {
+        "id": 4817,
+        "cls": "Blouses",
+        "rating": 2,
+        "text": "I'm 5' 7 and bough a size 8 regular. this is so short that if you wear with jeans you can see a midriff. cute pattern, but i'm returning it.",
+        "evidence": "this is so short",
+        "confidence": "high"
+       },
+       {
+        "id": 836,
+        "cls": "Fine gauge",
+        "rating": 2,
+        "text": "This sweater is a cute design but did not work for me. i am 5'9\" and this is way to short/cropped and looks awkward. the quality was so so, it looked stretched out in the front. it's getting returned.",
+        "evidence": "way to short/cropped",
+        "confidence": "high"
+       }
+      ]
+     },
+     {
+      "detail": "size_runs_small",
+      "label": "Runs small (too small / too tight)",
+      "definition": "The garment is too SMALL or too tight overall for the size ordered; the customer needs a LARGER size or cannot get it on or closed because of its size.",
+      "est_reviews": 158,
+      "sampling_range90": [
+       121,
+       200
+      ],
+      "sample_n": 47,
+      "low_confidence_share": 0.23,
+      "deal_breaker_share": 0.51,
+      "top_classes": [
+       {
+        "cls": "Knits",
+        "est_reviews": 30
+       },
+       {
+        "cls": "Skirts",
+        "est_reviews": 30
+       },
+       {
+        "cls": "Pants",
+        "est_reviews": 17
+       },
+       {
+        "cls": "Dresses",
+        "est_reviews": 14
+       }
+      ],
+      "example_problems": [
+       {
+        "phrase": "runs small",
+        "n": 3
+       },
+       {
+        "phrase": "runs small and short",
+        "n": 2
+       },
+       {
+        "phrase": "skirt too small to zip",
+        "n": 1
+       },
+       {
+        "phrase": "far too small, needs larger size",
+        "n": 1
+       },
+       {
+        "phrase": "bottom runs too small",
+        "n": 1
+       }
+      ],
+      "action": "Add a per-product fit note (\"runs small - size up\") and a size chart with real garment measurements. If it recurs on the same styles, regrade the pattern.",
+      "validated": false,
+      "quotes": [
+       {
+        "id": 19332,
+        "cls": "Knits",
+        "rating": 2,
+        "text": "This shirt ran small and was more sheer than i expected. had to send it back.",
+        "evidence": "ran small and was more sheer than i expected",
+        "confidence": "high"
+       },
+       {
+        "id": 6052,
+        "cls": "Knits",
+        "rating": 3,
+        "text": "Purchased on sale, would have never purchased at full price. runs small and runs short. will be returning.",
+        "evidence": "runs small and runs short",
+        "confidence": "high"
+       },
+       {
+        "id": 15008,
+        "cls": "Shorts",
+        "rating": 3,
+        "text": "I was so excited for this romper, but was disappointed after trying it on. the material felt cheap for the price, and it runs quite small. will be returning. :(",
+        "evidence": "it runs quite small",
+        "confidence": "high"
+       }
+      ]
+     }
+    ],
+    "quotes": [
+     {
+      "id": 14391,
+      "cls": "Intimates",
+      "rating": 2,
+      "text": "Fun, sexy underwear but rides up in the front. will return",
+      "evidence": "rides up in the front",
+      "confidence": "high"
+     },
+     {
+      "id": 19332,
+      "cls": "Knits",
+      "rating": 2,
+      "text": "This shirt ran small and was more sheer than i expected. had to send it back.",
+      "evidence": "ran small and was more sheer than i expected",
+      "confidence": "high"
+     },
+     {
+      "id": 9085,
+      "cls": "Blouses",
+      "rating": 3,
+      "text": "This top runs 2 full sizes large. had to send back and didn?t want to bother with getting a new one.",
+      "evidence": "runs 2 full sizes large",
+      "confidence": "high"
+     }
+    ]
+   },
+   {
+    "family": "Fabric & materials",
+    "est_reviews": 817,
+    "share_of_dissatisfied": 0.194,
+    "sampling_range90": [
+     729,
+     905
+    ],
+    "sample_n": 202,
+    "low_confidence_share": 0.28,
+    "deal_breaker_share": 0.4,
+    "top_classes": [
+     {
+      "cls": "Knits",
+      "est_reviews": 192
+     },
+     {
+      "cls": "Dresses",
+      "est_reviews": 181
+     },
+     {
+      "cls": "Blouses",
+      "est_reviews": 122
+     },
+     {
+      "cls": "Sweaters",
+      "est_reviews": 67
+     }
+    ],
+    "action": "State fabric weight, opacity, feel and care on the listing; check the supplier and wash tests for the styles named in the quotes.",
+    "validated": false,
+    "details": [
+     {
+      "detail": "fabric_durability",
+      "label": "Fabric wears out",
+      "definition": "Fabric degrades with wear or washing: pilling, snagging, fading, shrinking, stretching out, holes or ripping after use or washing.",
+      "est_reviews": 305,
+      "sampling_range90": [
+       252,
+       360
+      ],
+      "sample_n": 81,
+      "low_confidence_share": 0.21,
+      "deal_breaker_share": 0.32,
+      "top_classes": [
+       {
+        "cls": "Knits",
+        "est_reviews": 96
+       },
+       {
+        "cls": "Jeans",
+        "est_reviews": 38
+       },
+       {
+        "cls": "Pants",
+        "est_reviews": 30
+       },
+       {
+        "cls": "Dresses",
+        "est_reviews": 28
+       }
+      ],
+      "example_problems": [
+       {
+        "phrase": "shrank badly after washing",
+        "n": 2
+       },
+       {
+        "phrase": "color faded, hook and eye fell off",
+        "n": 1
+       },
+       {
+        "phrase": "sleeve shredded after washing",
+        "n": 1
+       },
+       {
+        "phrase": "velcro pulled threads out of knit",
+        "n": 1
+       },
+       {
+        "phrase": "thin material, snags; size 4 too big",
+        "n": 1
+       }
+      ],
+      "action": "Audit fabric supplier and wash-testing for the affected styles; add care instructions.",
+      "validated": false,
+      "quotes": [
+       {
+        "id": 13997,
+        "cls": "Layering",
+        "rating": 3,
+        "text": "So comfortable and soft but starting pilling after one wear! sending back.",
+        "evidence": "starting pilling after one wear",
+        "confidence": "high"
+       },
+       {
+        "id": 6554,
+        "cls": "Jeans",
+        "rating": 3,
+        "text": "I loved the color of these but they bagged out with just one wear. they are going back to store.",
+        "evidence": "they bagged out with just one wear",
+        "confidence": "high"
+       },
+       {
+        "id": 7768,
+        "cls": "Jackets",
+        "rating": 2,
+        "text": "Beautiful fabric! unfortunately, i had to return it. after just one wear, it had pills all over the side. fabric is too delicate. sad to return!",
+        "evidence": "it had pills all over the side",
+        "confidence": "high"
+       }
+      ]
+     },
+     {
+      "detail": "fabric_feel",
+      "label": "Fabric feels bad",
+      "definition": "Fabric feels itchy, scratchy, stiff, rough, heavy, clingy, plasticky, too warm, or has no stretch at purchase.",
+      "est_reviews": 277,
+      "sampling_range90": [
+       215,
+       347
+      ],
+      "sample_n": 63,
+      "low_confidence_share": 0.35,
+      "deal_breaker_share": 0.54,
+      "top_classes": [
+       {
+        "cls": "Dresses",
+        "est_reviews": 98
+       },
+       {
+        "cls": "Blouses",
+        "est_reviews": 46
+       },
+       {
+        "cls": "Sweaters",
+        "est_reviews": 46
+       },
+       {
+        "cls": "Knits",
+        "est_reviews": 35
+       }
+      ],
+      "example_problems": [
+       {
+        "phrase": "fabric thick, not soft; arms small, body big",
+        "n": 1
+       },
+       {
+        "phrase": "wrinkles, water spots, cream is sheer",
+        "n": 1
+       },
+       {
+        "phrase": "fabric too itchy to wear",
+        "n": 1
+       },
+       {
+        "phrase": "sequins itch; heavy; straps fixed",
+        "n": 1
+       },
+       {
+        "phrase": "itchy material, not worth price",
+        "n": 1
+       }
+      ],
+      "action": "Describe fabric feel on the listing (itchy/stiff/stretch); switch the trim or fabric on the worst styles.",
+      "validated": false,
+      "quotes": [
+       {
+        "id": 22127,
+        "cls": "Legwear",
+        "rating": 1,
+        "text": "Super itchy! had to return.",
+        "evidence": "Super itchy!",
+        "confidence": "high"
+       },
+       {
+        "id": 20162,
+        "cls": "Knits",
+        "rating": 3,
+        "text": "Lovely color and sweet top, but the fabric was so itchy i couldn't wear it.",
+        "evidence": "the fabric was so itchy i couldn't wear it",
+        "confidence": "high"
+       },
+       {
+        "id": 15609,
+        "cls": "Blouses",
+        "rating": 2,
+        "text": "While i love the design and shape of this blouse, the fabric was of very poor quality. i will return it.",
+        "evidence": "the fabric was of very poor quality",
+        "confidence": "high"
+       }
+      ]
+     },
+     {
+      "detail": "fabric_thin_sheer",
+      "label": "Fabric too thin / see-through",
+      "definition": "Fabric is too thin, sheer, flimsy or unlined so it shows through.",
+      "est_reviews": 235,
+      "sampling_range90": [
+       180,
+       287
+      ],
+      "sample_n": 58,
+      "low_confidence_share": 0.29,
+      "deal_breaker_share": 0.36,
+      "top_classes": [
+       {
+        "cls": "Knits",
+        "est_reviews": 61
+       },
+       {
+        "cls": "Dresses",
+        "est_reviews": 56
+       },
+       {
+        "cls": "Blouses",
+        "est_reviews": 55
+       },
+       {
+        "cls": "Lounge",
+        "est_reviews": 16
+       }
+      ],
+      "example_problems": [
+       {
+        "phrase": "mesh top completely see-through",
+        "n": 1
+       },
+       {
+        "phrase": "thin material shows everything",
+        "n": 1
+       },
+       {
+        "phrase": "sweater sheer; cannot wear off shoulder",
+        "n": 1
+       },
+       {
+        "phrase": "extremely see-through; too small to button",
+        "n": 1
+       },
+       {
+        "phrase": "blouse extremely see-through",
+        "n": 1
+       }
+      ],
+      "action": "Specify fabric weight/opacity on the listing; add lining or thicker fabric to the styles named in the evidence.",
+      "validated": false,
+      "quotes": [
+       {
+        "id": 8302,
+        "cls": "Dresses",
+        "rating": 2,
+        "text": "This dress was adorable & fit great! regrettably, i had to return it since it wasn't lined.",
+        "evidence": "i had to return it since it wasn't lined",
+        "confidence": "high"
+       },
+       {
+        "id": 4108,
+        "cls": "Layering",
+        "rating": 2,
+        "text": "This top fit perfectly but too much of my bra was showing through the black lace. it would be a great top to use as loungewear, though.",
+        "evidence": "too much of my bra was showing through the black lace",
+        "confidence": "high"
+       },
+       {
+        "id": 3976,
+        "cls": "Trend",
+        "rating": 2,
+        "text": "The top is totally see through and fabric some what itchy.  it also feels cheap to the touch.  i love the idea but can't keep it for this price...i'm a shorty so i'd have to hem it too! sadly will return.",
+        "evidence": "the top is totally see through",
+        "confidence": "high"
+       }
+      ]
+     }
+    ],
+    "quotes": [
+     {
+      "id": 22127,
+      "cls": "Legwear",
+      "rating": 1,
+      "text": "Super itchy! had to return.",
+      "evidence": "Super itchy!",
+      "confidence": "high"
+     },
+     {
+      "id": 13997,
+      "cls": "Layering",
+      "rating": 3,
+      "text": "So comfortable and soft but starting pilling after one wear! sending back.",
+      "evidence": "starting pilling after one wear",
+      "confidence": "high"
+     },
+     {
+      "id": 20162,
+      "cls": "Knits",
+      "rating": 3,
+      "text": "Lovely color and sweet top, but the fabric was so itchy i couldn't wear it.",
+      "evidence": "the fabric was so itchy i couldn't wear it",
+      "confidence": "high"
+     }
+    ]
+   },
+   {
+    "family": "Expectation gap (photos / style)",
+    "est_reviews": 548,
+    "share_of_dissatisfied": 0.13,
+    "sampling_range90": [
+     475,
+     634
+    ],
+    "sample_n": 131,
+    "low_confidence_share": 0.49,
+    "deal_breaker_share": 0.37,
+    "top_classes": [
+     {
+      "cls": "Dresses",
+      "est_reviews": 132
+     },
+     {
+      "cls": "Knits",
+      "est_reviews": 101
+     },
+     {
+      "cls": "Blouses",
+      "est_reviews": 80
+     },
+     {
+      "cls": "Sweaters",
+      "est_reviews": 50
+     }
+    ],
+    "action": "Check photos, color accuracy and descriptions against the real product; show drape and fabric close-ups. Pure taste complaints are low priority.",
+    "validated": false,
+    "details": [
+     {
+      "detail": "looks_different_than_photo",
+      "label": "Not as pictured / described",
+      "definition": "The customer explicitly says color, fabric, length, features or style differ from the photo, listing or description.",
+      "est_reviews": 396,
+      "sampling_range90": [
+       337,
+       469
+      ],
+      "sample_n": 98,
+      "low_confidence_share": 0.45,
+      "deal_breaker_share": 0.4,
+      "top_classes": [
+       {
+        "cls": "Dresses",
+        "est_reviews": 91
+       },
+       {
+        "cls": "Knits",
+        "est_reviews": 61
+       },
+       {
+        "cls": "Blouses",
+        "est_reviews": 50
+       },
+       {
+        "cls": "Sweaters",
+        "est_reviews": 46
+       }
+      ],
+      "example_problems": [
+       {
+        "phrase": "color differs from picture",
+        "n": 2
+       },
+       {
+        "phrase": "zips in front not side as listed",
+        "n": 1
+       },
+       {
+        "phrase": "delivered top lacks straps shown in picture",
+        "n": 1
+       },
+       {
+        "phrase": "material worse than online picture",
+        "n": 1
+       },
+       {
+        "phrase": "peacock design differs from photos; maternity look",
+        "n": 1
+       }
+      ],
+      "action": "Re-shoot or color-correct photos; add a swatch/true-color note and fabric close-ups.",
+      "validated": false,
+      "quotes": [
+       {
+        "id": 14798,
+        "cls": "Jeans",
+        "rating": 2,
+        "text": "It's way more distressed than it looks in the picture and that was a no for me.",
+        "evidence": "way more distressed than it looks in the picture",
+        "confidence": "high"
+       },
+       {
+        "id": 14496,
+        "cls": "Fine gauge",
+        "rating": 1,
+        "text": "The fit was not flattering at all, but the worst part was the colors were really dull and not bright as shown in the online photos.",
+        "evidence": "the colors were really dull and not bright as shown",
+        "confidence": "high"
+       },
+       {
+        "id": 22539,
+        "cls": "Fine gauge",
+        "rating": 2,
+        "text": "I was very disappointed when it arrived and had elbow length sleeves. from the photo, it looked like full length sleeves. it went back.",
+        "evidence": "from the photo, it looked like full length sleeves",
+        "confidence": "high"
+       }
+      ]
+     },
+     {
+      "detail": "style_dislike",
+      "label": "Dislikes the style",
+      "definition": "The customer dislikes the design, color or look in person, with no defect, no photo comparison and no specific fit failure ('not me', 'not for my taste').",
+      "est_reviews": 152,
+      "sampling_range90": [
+       110,
+       201
+      ],
+      "sample_n": 33,
+      "low_confidence_share": 0.61,
+      "deal_breaker_share": 0.3,
+      "top_classes": [
+       {
+        "cls": "Dresses",
+        "est_reviews": 42
+       },
+       {
+        "cls": "Knits",
+        "est_reviews": 40
+       },
+       {
+        "cls": "Blouses",
+        "est_reviews": 29
+       },
+       {
+        "cls": "Skirts",
+        "est_reviews": 9
+       }
+      ],
+      "example_problems": [
+       {
+        "phrase": "too much going on, ruffle and halter",
+        "n": 1
+       },
+       {
+        "phrase": "dress is blah, not worth cost",
+        "n": 1
+       },
+       {
+        "phrase": "looks sloppy",
+        "n": 1
+       },
+       {
+        "phrase": "design execution not appealing",
+        "n": 1
+       },
+       {
+        "phrase": "looks like a lab coat",
+        "n": 1
+       }
+      ],
+      "action": "Mostly taste. Low priority unless concentrated in specific styles; consider better photos showing how it drapes.",
+      "validated": false,
+      "quotes": [
+       {
+        "id": 11110,
+        "cls": "Legwear",
+        "rating": 2,
+        "text": "Good quality fabric and structure but the mix media details and lines make them seem more like jodphurs than leggings. it's hard to see where i would wear them ... sorry but they have to go back.",
+        "evidence": "the mix media details and lines make them seem more like jodphurs",
+        "confidence": "high"
+       },
+       {
+        "id": 6889,
+        "cls": "Dresses",
+        "rating": 3,
+        "text": "I was very excited about this dress but when it came i saw it had too much going on. it either needs the ruffle taken away ( my first choice) or the halter part taken away. in the end i think it needs to go back.",
+        "evidence": "it had too much going on",
+        "confidence": "high"
+       },
+       {
+        "id": 15799,
+        "cls": "Dresses",
+        "rating": 1,
+        "text": "I was really excited when i ordered this dress for na upcoming beach vacation but was very disappointed when i finally saw it in person. it reminded me of those christmas nightgowns from the 90s with the red and white ruffles. pass!",
+        "evidence": "reminded me of those christmas nightgowns from the 90s",
+        "confidence": "high"
+       }
+      ]
+     }
+    ],
+    "quotes": [
+     {
+      "id": 14798,
+      "cls": "Jeans",
+      "rating": 2,
+      "text": "It's way more distressed than it looks in the picture and that was a no for me.",
+      "evidence": "way more distressed than it looks in the picture",
+      "confidence": "high"
+     },
+     {
+      "id": 14496,
+      "cls": "Fine gauge",
+      "rating": 1,
+      "text": "The fit was not flattering at all, but the worst part was the colors were really dull and not bright as shown in the online photos.",
+      "evidence": "the colors were really dull and not bright as shown",
+      "confidence": "high"
+     },
+     {
+      "id": 22539,
+      "cls": "Fine gauge",
+      "rating": 2,
+      "text": "I was very disappointed when it arrived and had elbow length sleeves. from the photo, it looked like full length sleeves. it went back.",
+      "evidence": "from the photo, it looked like full length sleeves",
+      "confidence": "high"
+     }
+    ]
+   },
+   {
+    "family": "Construction & quality control",
+    "est_reviews": 233,
+    "share_of_dissatisfied": 0.055,
+    "sampling_range90": [
+     181,
+     288
+    ],
+    "sample_n": 48,
+    "low_confidence_share": 0.29,
+    "deal_breaker_share": 0.42,
+    "top_classes": [
+     {
+      "cls": "Dresses",
+      "est_reviews": 112
+     },
+     {
+      "cls": "Knits",
+      "est_reviews": 25
+     },
+     {
+      "cls": "Blouses",
+      "est_reviews": 21
+     },
+     {
+      "cls": "Pants",
+      "est_reviews": 17
+     }
+    ],
+    "action": "Add inspection checkpoints (seams, zippers, buttons) with the supplier for the styles named in the quotes.",
+    "validated": false,
+    "details": [
+     {
+      "detail": "construction_defect",
+      "label": "Sewing / hardware defect",
+      "definition": "A manufacturing defect: bad seams, stitching, zipper, buttons, snaps, holes or tears on arrival, uneven hem, loose threads. A design choice is NOT a defect.",
+      "est_reviews": 233,
+      "sampling_range90": [
+       178,
+       292
+      ],
+      "sample_n": 48,
+      "low_confidence_share": 0.29,
+      "deal_breaker_share": 0.42,
+      "top_classes": [
+       {
+        "cls": "Dresses",
+        "est_reviews": 112
+       },
+       {
+        "cls": "Knits",
+        "est_reviews": 25
+       },
+       {
+        "cls": "Blouses",
+        "est_reviews": 21
+       },
+       {
+        "cls": "Pants",
+        "est_reviews": 17
+       }
+      ],
+      "example_problems": [
+       {
+        "phrase": "buttons split in half",
+        "n": 1
+       },
+       {
+        "phrase": "hole in seat, repackaged, thin",
+        "n": 1
+       },
+       {
+        "phrase": "fraying edge yarns",
+        "n": 1
+       },
+       {
+        "phrase": "seams split, two holes on sides",
+        "n": 1
+       },
+       {
+        "phrase": "warped neckline and crooked hem",
+        "n": 1
+       }
+      ],
+      "action": "Add inspection checkpoints (seams, zippers, buttons) with the supplier for the affected styles; track defect reports per Clothing ID.",
+      "validated": false,
+      "quotes": [
+       {
+        "id": 12847,
+        "cls": "Jackets",
+        "rating": 2,
+        "text": "The button fell off when i took it out of the bag, and i noticed that all of the thread had unraveled. will be returning :-(",
+        "evidence": "button fell off when i took it out of the bag",
+        "confidence": "high"
+       },
+       {
+        "id": 11763,
+        "cls": "Dresses",
+        "rating": 1,
+        "text": "I'm so disappointed. the dress looked lovely in the box, but when i started to unbutton it to try it on, two buttons split in half! it's going right back.",
+        "evidence": "two buttons split in half",
+        "confidence": "high"
+       },
+       {
+        "id": 4312,
+        "cls": "Dresses",
+        "rating": 2,
+        "text": "I ordered online. i sized up one size. it fit perfect. so flattering and so pretty. then i tried to take it off and the zipper stuck...badly. 30 minutes later i was sadly packing it up to ship back. the zipper is that awful.",
+        "evidence": "the zipper stuck...badly",
+        "confidence": "high"
+       }
+      ]
+     }
+    ],
+    "quotes": [
+     {
+      "id": 12847,
+      "cls": "Jackets",
+      "rating": 2,
+      "text": "The button fell off when i took it out of the bag, and i noticed that all of the thread had unraveled. will be returning :-(",
+      "evidence": "button fell off when i took it out of the bag",
+      "confidence": "high"
+     },
+     {
+      "id": 11763,
+      "cls": "Dresses",
+      "rating": 1,
+      "text": "I'm so disappointed. the dress looked lovely in the box, but when i started to unbutton it to try it on, two buttons split in half! it's going right back.",
+      "evidence": "two buttons split in half",
+      "confidence": "high"
+     },
+     {
+      "id": 4312,
+      "cls": "Dresses",
+      "rating": 2,
+      "text": "I ordered online. i sized up one size. it fit perfect. so flattering and so pretty. then i tried to take it off and the zipper stuck...badly. 30 minutes later i was sadly packing it up to ship back. the zipper is that awful.",
+      "evidence": "the zipper stuck...badly",
+      "confidence": "high"
+     }
+    ]
+   },
+   {
+    "family": "Other",
+    "est_reviews": 165,
+    "share_of_dissatisfied": 0.039,
+    "sampling_range90": [
+     123,
+     217
+    ],
+    "sample_n": 44,
+    "low_confidence_share": 0.48,
+    "deal_breaker_share": 0.55,
+    "top_classes": [
+     {
+      "cls": "Dresses",
+      "est_reviews": 63
+     },
+     {
+      "cls": "Knits",
+      "est_reviews": 25
+     },
+     {
+      "cls": "Skirts",
+      "est_reviews": 13
+     },
+     {
+      "cls": "Pants",
+      "est_reviews": 13
+     }
+    ],
+    "action": "Read the quotes; shipping, condition and usability issues have owners outside design.",
+    "validated": false,
+    "details": [
+     {
+      "detail": "other",
+      "label": "Other real problem",
+      "definition": "A real, named problem outside the list: shipping, packaging, wrong or used item, arrived creased, hard to put on, missing feature, store policy.",
+      "est_reviews": 165,
+      "sampling_range90": [
+       121,
+       211
+      ],
+      "sample_n": 44,
+      "low_confidence_share": 0.48,
+      "deal_breaker_share": 0.55,
+      "top_classes": [
+       {
+        "cls": "Dresses",
+        "est_reviews": 63
+       },
+       {
+        "cls": "Knits",
+        "est_reviews": 25
+       },
+       {
+        "cls": "Skirts",
+        "est_reviews": 13
+       },
+       {
+        "cls": "Pants",
+        "est_reviews": 13
+       }
+      ],
+      "example_problems": [
+       {
+        "phrase": "side zipper uncomfortable; detail will not lay flat",
+        "n": 1
+       },
+       {
+        "phrase": "skirt only half-lined",
+        "n": 1
+       },
+       {
+        "phrase": "vest has wide opening, not functional or warm",
+        "n": 1
+       },
+       {
+        "phrase": "received dirty stained dress",
+        "n": 1
+       },
+       {
+        "phrase": "heavy zipper on collarbone; waist too high",
+        "n": 1
+       }
+      ],
+      "action": "Read the quotes; shipping, condition, usability or missing-feature problems have owners outside design.",
+      "validated": false,
+      "quotes": [
+       {
+        "id": 4124,
+        "cls": "Knits",
+        "rating": 1,
+        "text": "This is adorable but if it truly has to be dry-cleaned that is deal killer",
+        "evidence": "if it truly has to be dry-cleaned that is deal killer",
+        "confidence": "high"
+       },
+       {
+        "id": 23249,
+        "cls": "Skirts",
+        "rating": 3,
+        "text": "I wanted to love this skirt it was good quality, but the front is a loose flap that is exposing so i had to return it",
+        "evidence": "the front is a loose flap that is exposing",
+        "confidence": "high"
+       },
+       {
+        "id": 5913,
+        "cls": "Dresses",
+        "rating": 2,
+        "text": "Love the shape and flow of this dress. but i was sent a dirty stained dress so this is going back.\n\nwould not recommend",
+        "evidence": "i was sent a dirty stained dress",
+        "confidence": "high"
+       }
+      ]
+     }
+    ],
+    "quotes": [
+     {
+      "id": 4124,
+      "cls": "Knits",
+      "rating": 1,
+      "text": "This is adorable but if it truly has to be dry-cleaned that is deal killer",
+      "evidence": "if it truly has to be dry-cleaned that is deal killer",
+      "confidence": "high"
+     },
+     {
+      "id": 23249,
+      "cls": "Skirts",
+      "rating": 3,
+      "text": "I wanted to love this skirt it was good quality, but the front is a loose flap that is exposing so i had to return it",
+      "evidence": "the front is a loose flap that is exposing",
+      "confidence": "high"
+     },
+     {
+      "id": 5913,
+      "cls": "Dresses",
+      "rating": 2,
+      "text": "Love the shape and flow of this dress. but i was sent a dirty stained dress so this is going back.\n\nwould not recommend",
+      "evidence": "i was sent a dirty stained dress",
+      "confidence": "high"
+     }
+    ]
+   },
+   {
+    "family": "Price & value",
+    "est_reviews": 44,
+    "share_of_dissatisfied": 0.01,
+    "sampling_range90": [
+     23,
+     71
+    ],
+    "sample_n": 11,
+    "low_confidence_share": 0.36,
+    "deal_breaker_share": 0.55,
+    "top_classes": [
+     {
+      "cls": "Dresses",
+      "est_reviews": 14
+     },
+     {
+      "cls": "Knits",
+      "est_reviews": 5
+     },
+     {
+      "cls": "Skirts",
+      "est_reviews": 4
+     },
+     {
+      "cls": "Blouses",
+      "est_reviews": 4
+     }
+    ],
+    "action": "Compare price to the quality customers describe before changing price; the sample is small.",
+    "validated": false,
+    "details": [
+     {
+      "detail": "price_value",
+      "label": "Not worth the price",
+      "definition": "The customer says it is not worth the price or is overpriced for what it is.",
+      "est_reviews": 44,
+      "sampling_range90": [
+       21,
+       69
+      ],
+      "sample_n": 11,
+      "low_confidence_share": 0.36,
+      "deal_breaker_share": 0.55,
+      "top_classes": [
+       {
+        "cls": "Dresses",
+        "est_reviews": 14
+       },
+       {
+        "cls": "Knits",
+        "est_reviews": 5
+       },
+       {
+        "cls": "Skirts",
+        "est_reviews": 4
+       },
+       {
+        "cls": "Blouses",
+        "est_reviews": 4
+       }
+      ],
+      "example_problems": [
+       {
+        "phrase": "poor quality not worth price",
+        "n": 1
+       },
+       {
+        "phrase": "cheap fabric, not worth the price",
+        "n": 1
+       },
+       {
+        "phrase": "pricey and needs dry cleaning",
+        "n": 1
+       },
+       {
+        "phrase": "overpriced for quality",
+        "n": 1
+       },
+       {
+        "phrase": "too pricey, hangs wide at chest",
+        "n": 1
+       }
+      ],
+      "action": "Compare price to the fabric/quality customers describe; test price or upgrade materials on the affected styles.",
+      "validated": false,
+      "quotes": [
+       {
+        "id": 9077,
+        "cls": "Sleep",
+        "rating": 2,
+        "text": "I'm very disappointed in the quality. it seems more like a pajama than a tunic. definitely not worth 100.00 dollars. i plan to return it.",
+        "evidence": "definitely not worth 100.00 dollars",
+        "confidence": "high"
+       },
+       {
+        "id": 783,
+        "cls": "Sweaters",
+        "rating": 1,
+        "text": "I was so excited to order this sweater but was so disappointed when it came. the knit is somewhat stiff and the sleeves are not as bell shaped as pictured on the model. overall i would of kept it if it were much less money, for the price it is just an ordinary sweater with no style.",
+        "evidence": "for the price it is just an ordinary sweater",
+        "confidence": "high"
+       },
+       {
+        "id": 2769,
+        "cls": "Jackets",
+        "rating": 3,
+        "text": "The kimono is as pictured. the colors are true to what is shown on line, though the description indicates \"green multi\"--it is not green. i returned the item, however. the quality is fine, but it seemed extremely over-priced to me. it seems to me that half the price would be fair for the quality.",
+        "evidence": "it seemed extremely over-priced to me",
+        "confidence": "high"
+       }
+      ]
+     }
+    ],
+    "quotes": [
+     {
+      "id": 9077,
+      "cls": "Sleep",
+      "rating": 2,
+      "text": "I'm very disappointed in the quality. it seems more like a pajama than a tunic. definitely not worth 100.00 dollars. i plan to return it.",
+      "evidence": "definitely not worth 100.00 dollars",
+      "confidence": "high"
+     },
+     {
+      "id": 783,
+      "cls": "Sweaters",
+      "rating": 1,
+      "text": "I was so excited to order this sweater but was so disappointed when it came. the knit is somewhat stiff and the sleeves are not as bell shaped as pictured on the model. overall i would of kept it if it were much less money, for the price it is just an ordinary sweater with no style.",
+      "evidence": "for the price it is just an ordinary sweater",
+      "confidence": "high"
+     },
+     {
+      "id": 2769,
+      "cls": "Jackets",
+      "rating": 3,
+      "text": "The kimono is as pictured. the colors are true to what is shown on line, though the description indicates \"green multi\"--it is not green. i returned the item, however. the quality is fine, but it seemed extremely over-priced to me. it seems to me that half the price would be fair for the quality.",
+      "evidence": "it seemed extremely over-priced to me",
+      "confidence": "high"
+     }
+    ]
+   },
+   {
+    "family": "No complaint / unclear",
+    "est_reviews": 52,
+    "share_of_dissatisfied": 0.012,
+    "sampling_range90": [
+     24,
+     79
+    ],
+    "sample_n": 13,
+    "low_confidence_share": 0.08,
+    "deal_breaker_share": 0.08,
+    "top_classes": [
+     {
+      "cls": "Dresses",
+      "est_reviews": 21
+     },
+     {
+      "cls": "Sweaters",
+      "est_reviews": 8
+     },
+     {
+      "cls": "Knits",
+      "est_reviews": 5
+     },
+     {
+      "cls": "Pants",
+      "est_reviews": 4
+     }
+    ],
+    "action": "",
+    "validated": false,
+    "details": [
+     {
+      "detail": "none_unclear",
+      "label": "No complaint / unclear",
+      "definition": "No real problem is stated (the review is positive or neutral) or the text gives no usable reason ('just ok', 'returning', unreadable).",
+      "est_reviews": 52,
+      "sampling_range90": [
+       25,
+       80
+      ],
+      "sample_n": 13,
+      "low_confidence_share": 0.08,
+      "deal_breaker_share": 0.08,
+      "top_classes": [
+       {
+        "cls": "Dresses",
+        "est_reviews": 21
+       },
+       {
+        "cls": "Sweaters",
+        "est_reviews": 8
+       },
+       {
+        "cls": "Knits",
+        "est_reviews": 5
+       },
+       {
+        "cls": "Pants",
+        "est_reviews": 4
+       }
+      ],
+      "example_problems": [],
+      "action": "",
+      "validated": false,
+      "quotes": [
+       {
+        "id": 3184,
+        "cls": "Knits",
+        "rating": 3,
+        "text": "I ordered this in black and red. i had high hopes based on the reviews this received, but it's just ok. i will be returning.",
+        "evidence": "",
+        "confidence": "high"
+       },
+       {
+        "id": 9122,
+        "cls": "Sleep",
+        "rating": 3,
+        "text": "Very pretty, romantic",
+        "evidence": "",
+        "confidence": "high"
+       },
+       {
+        "id": 17468,
+        "cls": "Sleep",
+        "rating": 3,
+        "text": "This shirt is cute, nice cut, but i don't love it. best as a sleeping tank.",
+        "evidence": "",
+        "confidence": "high"
+       }
+      ]
+     }
+    ],
+    "quotes": [
+     {
+      "id": 3184,
+      "cls": "Knits",
+      "rating": 3,
+      "text": "I ordered this in black and red. i had high hopes based on the reviews this received, but it's just ok. i will be returning.",
+      "evidence": "",
+      "confidence": "high"
+     },
+     {
+      "id": 9122,
+      "cls": "Sleep",
+      "rating": 3,
+      "text": "Very pretty, romantic",
+      "evidence": "",
+      "confidence": "high"
+     },
+     {
+      "id": 17468,
+      "cls": "Sleep",
+      "rating": 3,
+      "text": "This shirt is cute, nice cut, but i don't love it. best as a sleeping tank.",
+      "evidence": "",
+      "confidence": "high"
+     }
+    ]
+   }
+  ],
+  "population": 4210,
+  "sample_labeled": 1000,
+  "complaints_in_sample": 987,
+  "low_confidence_share": 0.382
+ },
+ "priorities": [
+  {
+   "rank": 1,
+   "family": "Fit & sizing",
+   "est_reviews": 2351,
+   "share_of_dissatisfied": 0.558,
+   "sampling_range90": [
+    2240,
+    2484
+   ],
+   "action": "Make fit information explicit first (per-product 'runs small/large' notes, garment measurements, model height). Pattern changes only for styles where the same area or size complaint repeats.",
+   "low_confidence_share": 0.4,
+   "top_details": [
+    {
+     "detail": "size_runs_large",
+     "est_reviews": 703
+    },
+    {
+     "detail": "fit_body_area",
+     "est_reviews": 664
+    },
+    {
+     "detail": "cut_unflattering",
+     "est_reviews": 612
+    }
+   ],
+   "validated": false
+  },
+  {
+   "rank": 2,
+   "family": "Fabric & materials",
+   "est_reviews": 817,
+   "share_of_dissatisfied": 0.194,
+   "sampling_range90": [
+    729,
+    905
+   ],
+   "action": "State fabric weight, opacity, feel and care on the listing; check the supplier and wash tests for the styles named in the quotes.",
+   "low_confidence_share": 0.28,
+   "top_details": [
+    {
+     "detail": "fabric_durability",
+     "est_reviews": 305
+    },
+    {
+     "detail": "fabric_feel",
+     "est_reviews": 277
+    },
+    {
+     "detail": "fabric_thin_sheer",
+     "est_reviews": 235
+    }
+   ],
+   "validated": false
+  },
+  {
+   "rank": 3,
+   "family": "Expectation gap (photos / style)",
+   "est_reviews": 548,
+   "share_of_dissatisfied": 0.13,
+   "sampling_range90": [
+    475,
+    634
+   ],
+   "action": "Check photos, color accuracy and descriptions against the real product; show drape and fabric close-ups. Pure taste complaints are low priority.",
+   "low_confidence_share": 0.49,
+   "top_details": [
+    {
+     "detail": "looks_different_than_photo",
+     "est_reviews": 396
+    },
+    {
+     "detail": "style_dislike",
+     "est_reviews": 152
+    }
+   ],
+   "validated": false
+  }
+ ],
+ "comparison": {
+  "families": [
+   {
+    "family": "Fit & sizing",
+    "v1_page": 2470,
+    "v1_regenerated": 2453,
+    "v2": 2351
+   },
+   {
+    "family": "Fabric & materials",
+    "v1_page": 797,
+    "v1_regenerated": 800,
+    "v2": 817
+   },
+   {
+    "family": "Construction & quality control",
+    "v1_page": 271,
+    "v1_regenerated": 263,
+    "v2": 233
+   },
+   {
+    "family": "Expectation gap (photos / style)",
+    "v1_page": 479,
+    "v1_regenerated": 504,
+    "v2": 548
+   },
+   {
+    "family": "Price & value",
+    "v1_page": 77,
+    "v1_regenerated": 80,
+    "v2": 44
+   },
+   {
+    "family": "Other",
+    "v1_page": 58,
+    "v1_regenerated": 55,
+    "v2": 165
+   },
+   {
+    "family": "No complaint / unclear",
+    "v1_page": null,
+    "v1_regenerated": 56,
+    "v2": 52
+   }
+  ],
+  "details": [
+   {
+    "detail": "size_runs_small",
+    "v1_page": 150,
+    "v1_regenerated": 158,
+    "v2": 158
+   },
+   {
+    "detail": "size_runs_large",
+    "v1_page": 477,
+    "v1_regenerated": 530,
+    "v2": 703
+   },
+   {
+    "detail": "length_wrong",
+    "v1_page": 242,
+    "v1_regenerated": 214,
+    "v2": 215
+   },
+   {
+    "detail": "fit_body_area",
+    "v1_page": 523,
+    "v1_regenerated": 529,
+    "v2": 664
+   },
+   {
+    "detail": "cut_unflattering",
+    "v1_page": 1078,
+    "v1_regenerated": 1022,
+    "v2": 612
+   },
+   {
+    "detail": "fabric_thin_sheer",
+    "v1_page": 235,
+    "v1_regenerated": 259,
+    "v2": 235
+   },
+   {
+    "detail": "fabric_feel",
+    "v1_page": 256,
+    "v1_regenerated": 237,
+    "v2": 277
+   },
+   {
+    "detail": "fabric_durability",
+    "v1_page": 306,
+    "v1_regenerated": 303,
+    "v2": 305
+   },
+   {
+    "detail": "construction_defect",
+    "v1_page": 271,
+    "v1_regenerated": 263,
+    "v2": 233
+   },
+   {
+    "detail": "looks_different_than_photo",
+    "v1_page": 361,
+    "v1_regenerated": 378,
+    "v2": 396
+   },
+   {
+    "detail": "style_dislike",
+    "v1_page": 118,
+    "v1_regenerated": 126,
+    "v2": 152
+   },
+   {
+    "detail": "price_value",
+    "v1_page": 77,
+    "v1_regenerated": 80,
+    "v2": 44
+   },
+   {
+    "detail": "other",
+    "v1_page": 58,
+    "v1_regenerated": 55,
+    "v2": 165
+   },
+   {
+    "detail": "none_unclear",
+    "v1_page": null,
+    "v1_regenerated": 56,
+    "v2": 52
+   }
+  ],
+  "label_agreement_v1regen_vs_v2": {
+   "n": 1000,
+   "detail_same": 0.779,
+   "family_same": 0.887
+  },
+  "note": "v1_page = numbers on the original v1 page (original labeling run, per-review labels lost); v1_regenerated = the same v1 instructions re-run on 2026-12-07; v2 = revised instructions. Differences between v1_page and v1_regenerated show run-to-run labeling variation alone."
+ },
+ "validation": {
+  "original_baseline": {
+   "labels": "v1 (regenerated 2026-12-07)",
+   "n": 100,
+   "detail_agreement": 0.3,
+   "kappa": 0.2483,
+   "macro_f1": 0.2847,
+   "family_agreement_post_hoc_exploratory": 0.56,
+   "note": "Locked human validation of the v1 labels. The family-level figure is a post-hoc exploratory analysis on the same 100 reviews."
+  },
+  "v2_status": "NOT YET VALIDATED. Pre-registered fresh validation (100 reviews, criteria frozen) is pending; see docs/FRESH_VALIDATION_PROTOCOL.md.",
+  "criteria": {
+   "family_agreement_min": 0.8,
+   "wilson90_lower_min": 0.7
+  },
+  "reader_bias_note": "The disagreement analysis that informed the v2 instructions was written by Claude, the same model family as the labeler, and is not ground truth."
+ },
+ "strengths": {
+  "carried_over_from_v1": true,
+  "validated": false,
+  "data": {
+   "population_happy_with_text": 17261,
+   "sample_labeled": 300,
+   "themes": [
+    {
+     "theme": "color_style_beauty",
+     "description": "Beautiful color, print, design, details, unique style.",
+     "share_of_happy": 0.338,
+     "ci90": [
+      0.287,
+      0.382
+     ],
+     "est_reviews": 5842,
+     "sample_n": 91,
+     "examples": [
+      {
+       "phrase": "unique origami design and pink print, sleeves flatter big arms",
+       "n": 1
+      },
+      {
+       "phrase": "sparkly gold detail, rich fabric wearable year-round",
+       "n": 1
+      },
+      {
+       "phrase": "gorgeous buttons, retro style, fits wonderfully when sized up",
+       "n": 1
+      },
+      {
+       "phrase": "pretty pattern with romantic lace, incredibly soft and flattering",
+       "n": 1
+      },
+      {
+       "phrase": "beautiful jumpsuit design",
+       "n": 1
+      }
+     ],
+     "quotes": [
+      {
+       "id": 22087,
+       "cls": "Blouses",
+       "rating": 4,
+       "text": "I saw this gorgeous blouse in a store over dark blue jeans on feb. 19. of course, the store stock only went up to a size 12. typical. with the way the 12 fit, i knew i had to size up from my usual size 14, and i did. i ordered it in a size 16, and it arrived on monday, feb. 22 -- with lightening-fas"
+      },
+      {
+       "id": 18735,
+       "cls": "Blouses",
+       "rating": 4,
+       "text": "I bought this in both the navy (a more saturated blue in person - gorgeous!) and green, but both are going back. it fit everywhere but in the upper arms, even across my chest, and i usually encounter the opposite. i think it might just be the way it's cut across the shoulders that don't allow for mu"
+      }
+     ],
+     "promote": "Make color/print/detail the hero: close-up photography and styling shots."
+    },
+    {
+     "theme": "fabric_soft_comfortable",
+     "description": "Soft, comfortable, nice feel, easy to wear.",
+     "share_of_happy": 0.176,
+     "ci90": [
+      0.137,
+      0.213
+     ],
+     "est_reviews": 3041,
+     "sample_n": 63,
+     "examples": [
+      {
+       "phrase": "comfortable romper, pretty embroidery, ivory fabric not sheer",
+       "n": 1
+      },
+      {
+       "phrase": "very comfortable socks",
+       "n": 1
+      },
+      {
+       "phrase": "soft, cozy and warm",
+       "n": 1
+      },
+      {
+       "phrase": "statement jeans comfortable and slimming like an optical illusion",
+       "n": 1
+      },
+      {
+       "phrase": "cozy soft gown, heirloom feel, color prettier than photo",
+       "n": 1
+      }
+     ],
+     "quotes": [
+      {
+       "id": 6989,
+       "cls": "Lounge",
+       "rating": 5,
+       "text": "I bought this dress in both colors. it has an easy fit, is very comfortable and works well for a day dress, running errands, play time, and general casual. i am small framed and somewhat slender. i ordered the xs. the fit is easy loose, the fabric just right for the type of dress, like a favorite su"
+      },
+      {
+       "id": 940,
+       "cls": "Jeans",
+       "rating": 5,
+       "text": "Purchased these jeans in a 27 and i am usually a 28 in skinny jeans. i got the 26's on but they were snug. these jeans are so comfy and sit higher on the waist. great jeans!"
+      }
+     ],
+     "promote": "Describe fabric feel in the headline; use 'soft', 'comfortable', 'easy to wear' where reviews support it."
+    },
+    {
+     "theme": "flattering_cut",
+     "description": "Looks flattering: cut, drape, shape, silhouette.",
+     "share_of_happy": 0.156,
+     "ci90": [
+      0.122,
+      0.198
+     ],
+     "est_reviews": 2691,
+     "sample_n": 43,
+     "examples": [
+      {
+       "phrase": "super flattering high quality top with v-cut and tassels",
+       "n": 1
+      },
+      {
+       "phrase": "soft knit works as tunic or dress, not sack-like",
+       "n": 1
+      },
+      {
+       "phrase": "perfect flow and length in small, green slate color",
+       "n": 1
+      },
+      {
+       "phrase": "great fit for curves, easy to throw over anything",
+       "n": 1
+      },
+      {
+       "phrase": "supportive slimming fabric, great gray color, length and rise",
+       "n": 1
+      }
+     ],
+     "quotes": [
+      {
+       "id": 15036,
+       "cls": "Sweaters",
+       "rating": 5,
+       "text": "I was trying on the cream knit turtleneck midi dress in the store, and wanted the shearling vest shown with it to work for me. the dress is sleeveless, very good looking on, but the vest on me was too much, looked like i was being swallowed by a huge shearling taco. i wanted and needed something to "
+      },
+      {
+       "id": 1227,
+       "cls": "Knits",
+       "rating": 5,
+       "text": "I always look for things to hide \"parts\" without making my \"parts\" look even more pronounced. this top is much cuter in person than online. it has floral edging around the neck and lace up area i didn't notice. the length is perfect, the sleeve length is perfect and it makes me feel thin (even thoug"
+      }
+     ],
+     "promote": "Lead with silhouette in photos and copy; show the flattering cuts on more body types."
+    },
+    {
+     "theme": "versatile_occasion",
+     "description": "Versatile: many outfits, seasons or occasions; layers well.",
+     "share_of_happy": 0.107,
+     "ci90": [
+      0.074,
+      0.142
+     ],
+     "est_reviews": 1842,
+     "sample_n": 29,
+     "examples": [
+      {
+       "phrase": "comfortable pants that dress up for office or down casual",
+       "n": 1
+      },
+      {
+       "phrase": "light boiled wool layers well, cozy hood collar, statement piece",
+       "n": 1
+      },
+      {
+       "phrase": "perfect white top, dresses up or down, boxy but proportioned",
+       "n": 1
+      },
+      {
+       "phrase": "thin shorts perfect for hot summer, match almost any top",
+       "n": 1
+      },
+      {
+       "phrase": "chic army green vest pairs with romper or white jeans",
+       "n": 1
+      }
+     ],
+     "quotes": [
+      {
+       "id": 8941,
+       "cls": "Knits",
+       "rating": 5,
+       "text": "I am glad to add this very versitile top to my wardrobe. it can be worn with a sweater in the cooler months (like i wore it today), a business jacket, or alone in the summer. i wore it with a fit-and-flare skirt today, but it goes with pants, jeans, shorts, etc.\nfyi: i am a 36 c(34d), short waist, b"
+      },
+      {
+       "id": 20173,
+       "cls": "Layering",
+       "rating": 4,
+       "text": "The size s arm holes are a little too over-sized and i find i keep adjusting the shoulders so the sides of my bra won't show (and sizing down to an xs made the body too tight). it's a bit pricey for a basic, thin tank, but it's a good every day, wear all the time staple."
+      }
+     ],
+     "promote": "Market outfit ideas: 'wear it 3 ways' content, season and occasion bundles."
+    },
+    {
+     "theme": "fit_true_to_size",
+     "description": "Fits well / true to size / fits their body as hoped.",
+     "share_of_happy": 0.101,
+     "ci90": [
+      0.077,
+      0.128
+     ],
+     "est_reviews": 1738,
+     "sample_n": 34,
+     "examples": [
+      {
+       "phrase": "fits perfectly in a smaller size, good length for petites",
+       "n": 1
+      },
+      {
+       "phrase": "fits perfectly, flattering, ideal medium blue without heavy whiskering",
+       "n": 1
+      },
+      {
+       "phrase": "fits beautifully, cozy with soft gorgeous collar",
+       "n": 1
+      },
+      {
+       "phrase": "cute jacket, great fit, removable belt",
+       "n": 1
+      },
+      {
+       "phrase": "fit like a glove, daughter loved it",
+       "n": 1
+      }
+     ],
+     "quotes": [
+      {
+       "id": 15855,
+       "cls": "Jeans",
+       "rating": 5,
+       "text": "Pilcro is an incredible denim brand and i've never been disappointed. these are no exception. minimal distress, perfect length (i'm 5'8 and they hit just like the model), great color and super comfy! they have some stretch to them and definitely fit baggier, so depending on how you want them to fit."
+      },
+      {
+       "id": 2859,
+       "cls": "Trend",
+       "rating": 5,
+       "text": "Love this dress! paid full price and completely worth it. fit tts for me- i'm 5'8\" 135 lbs., with a slim upper body so i had no issues with the neck being tight. definitely would be braless or need a strapless bra. gorgeous material, light and breezy dress. best retailer purchase in a long time!"
+      }
+     ],
+     "promote": "Feature fit/size confidence: 'true to size' badges and customer fit photos on products that earn it."
+    },
+    {
+     "theme": "as_pictured",
+     "description": "Looks as pictured / as described / better in person.",
+     "share_of_happy": 0.053,
+     "ci90": [
+      0.033,
+      0.075
+     ],
+     "est_reviews": 908,
+     "sample_n": 15,
+     "examples": [
+      {
+       "phrase": "looks as pictured with cream sweater and eyelet detail",
+       "n": 1
+      },
+      {
+       "phrase": "well-made design as pictured, no stray strings, good coverage",
+       "n": 1
+      },
+      {
+       "phrase": "looks and fits exactly as pictured, soft with design details",
+       "n": 1
+      },
+      {
+       "phrase": "as cute as catalog, soft, fits perfectly, goes with shorts or pants",
+       "n": 1
+      },
+      {
+       "phrase": "richer embroidery colors in person, well made with no loose threads",
+       "n": 1
+      }
+     ],
+     "quotes": [
+      {
+       "id": 15353,
+       "cls": "Dresses",
+       "rating": 5,
+       "text": "Love cloth and stone. this dress looks and fits exactly as pictured. soft and casual, with great design details."
+      },
+      {
+       "id": 13054,
+       "cls": "Jackets",
+       "rating": 5,
+       "text": "The photos shown here really do not do this bomber jacket justice! the colors of the embroidery are much deeper and richer in person! it is very well made, having no loose threads whatsoever. the retailer store where i bought mine featured this jacket over an ivory color lace blouse and it looked mu"
+      }
+     ],
+     "promote": "Quote 'looks even better in person' reviews on product pages; keep photography faithful."
+    },
+    {
+     "theme": "fabric_quality_durable",
+     "description": "Good quality fabric/construction; durable, holds up.",
+     "share_of_happy": 0.043,
+     "ci90": [
+      0.025,
+      0.064
+     ],
+     "est_reviews": 734,
+     "sample_n": 17,
+     "examples": [
+      {
+       "phrase": "amazing quality, warm under ski gear, survived handwash",
+       "n": 1
+      },
+      {
+       "phrase": "linen look with a touch of stretch that keeps shape",
+       "n": 1
+      },
+      {
+       "phrase": "high quality thick cotton with colorful pocket details",
+       "n": 1
+      },
+      {
+       "phrase": "great stretchy material, perfect length in petite",
+       "n": 1
+      },
+      {
+       "phrase": "quality opaque fabric, great layering staple",
+       "n": 1
+      }
+     ],
+     "quotes": [
+      {
+       "id": 3013,
+       "cls": "Jeans",
+       "rating": 4,
+       "text": "This review will be shorter as i already wrote another one and it was never posted..\n----------\n1) these are high quality jeans; the fabric weight is light enough you will be able to wear them year-round\n---\n2) i am 5'8\", 144 lbs, and the size 29 felt best on me; for this brand i typically wear a 28"
+      },
+      {
+       "id": 13611,
+       "cls": "Dresses",
+       "rating": 5,
+       "text": "The material is wonderful and the dress is lined. plenty of room in the bodice area for a 36d bust. will be wearing a lot this season."
+      }
+     ],
+     "promote": "Use quality proof (care, durability) in product copy; protect these suppliers/specs."
+    },
+    {
+     "theme": "value_for_price",
+     "description": "Great value for the price.",
+     "share_of_happy": 0.018,
+     "ci90": [
+      0.007,
+      0.031
+     ],
+     "est_reviews": 307,
+     "sample_n": 6,
+     "examples": [
+      {
+       "phrase": "nice-feeling basic sweater worth the sale price",
+       "n": 1
+      },
+      {
+       "phrase": "cute cover-up at a great sale price",
+       "n": 1
+      },
+      {
+       "phrase": "ultra soft, stretchy leggings that fit petite despite generic sizing",
+       "n": 1
+      },
+      {
+       "phrase": "comfortable, versatile shorts, a steal on sale",
+       "n": 1
+      },
+      {
+       "phrase": "warm vest worn dressed up or down",
+       "n": 1
+      }
+     ],
+     "quotes": [
+      {
+       "id": 20998,
+       "cls": "Fine gauge",
+       "rating": 4,
+       "text": "The sweater feels nice, but not as luxurious as some cashmere. for the sale price, it is worth it. found it a bit small, but still wearable. hopefully it will hold up well, as the zipper seems a bit delicate. overall it is a good basic piece."
+      },
+      {
+       "id": 21505,
+       "cls": "Jackets",
+       "rating": 5,
+       "text": "Ahh it's delightful! it's a little short in the fit, but it's so cute. and didn't cost an absurd amount like some more heavy weight or full trench coats. love it."
+      }
+     ],
+     "promote": "Highlight value; avoid discounting styles customers already see as good value."
+    },
+    {
+     "theme": "other",
+     "description": "Anything else.",
+     "share_of_happy": 0.009,
+     "ci90": [
+      0.0,
+      0.021
+     ],
+     "est_reviews": 159,
+     "sample_n": 2,
+     "examples": [
+      {
+       "phrase": "roomy sweater with flared sleeves",
+       "n": 1
+      },
+      {
+       "phrase": "classic winter dress they are glad to own",
+       "n": 1
+      }
+     ],
+     "quotes": [
+      {
+       "id": 19889,
+       "cls": "Dresses",
+       "rating": 5,
+       "text": "I am so glad that i got this one.i wish i got the bigger size,but got it on sale.i am glad,that i have it for next winter."
+      },
+      {
+       "id": 7099,
+       "cls": "Sweaters",
+       "rating": 4,
+       "text": "My store had only one of these, in a size xs (i tend to be more of a s in most retailer items). it was roomy. i am 5'2, 34d, & figured a petite small would be a perfect fit. i ordered the ps, it arrived today, & is still pretty big! the sleeves (which are quite flared) are a little shorter, as is th"
+      }
+     ],
+     "promote": "No clear marketing angle."
+    }
+   ],
+   "caveat_share": 0.589,
+   "caveat_examples": [
+    {
+     "phrase": "runs large, size down",
+     "n": 4
+    },
+    {
+     "phrase": "wish it came in more colors",
+     "n": 2
+    },
+    {
+     "phrase": "petite sold out; had to size down",
+     "n": 1
+    },
+    {
+     "phrase": "must size up one size",
+     "n": 1
+    },
+    {
+     "phrase": "doesn't fit smaller busts; gaps when sized up",
+     "n": 1
+    },
+    {
+     "phrase": "loose around top for small calves",
+     "n": 1
+    },
+    {
+     "phrase": "sheer unless sized up; needs long top",
+     "n": 1
+    },
+    {
+     "phrase": "too short in usual size; size up",
+     "n": 1
+    },
+    {
+     "phrase": "sized up but loose at hem; shows stomach",
+     "n": 1
+    },
+    {
+     "phrase": "runs small; had to size up",
+     "n": 1
+    }
+   ],
+   "by_class": [
+    {
+     "cls": "Knits",
+     "sample_n": 45,
+     "top": [
+      {
+       "theme": "color_style_beauty",
+       "share": 0.24
+      },
+      {
+       "theme": "flattering_cut",
+       "share": 0.22
+      }
+     ]
+    },
+    {
+     "cls": "Dresses",
+     "sample_n": 45,
+     "top": [
+      {
+       "theme": "color_style_beauty",
+       "share": 0.49
+      },
+      {
+       "theme": "versatile_occasion",
+       "share": 0.16
+      }
+     ]
+    },
+    {
+     "cls": "Blouses",
+     "sample_n": 39,
+     "top": [
+      {
+       "theme": "color_style_beauty",
+       "share": 0.59
+      },
+      {
+       "theme": "flattering_cut",
+       "share": 0.15
+      }
+     ]
+    }
+   ]
+  },
+  "note": "Praise ('protect & promote') was NOT re-labeled or validated in this iteration; these are the v1 aggregates, shown unchanged."
+ },
+ "limits": [
+  "No sales, returns, price or revenue fields exist in the data: nothing here is a dollar estimate.",
+  "MEASURED numbers come straight from the data. AI-DERIVED numbers come from Claude classifying a stratified sample of 1000 dissatisfied reviews.",
+  "The ranges are SAMPLING ranges only. They do NOT include classification error, which is large for detailed categories (30% agreement on the original validation).",
+  "Labels vary between runs: the same v1 instructions gave only 82% primary-issue agreement between two runs on 50 reviews.",
+  "Dissatisfied = marked not-recommended or rated 1-2 stars, with review text. Customers who stayed silent are not observed.",
+  "Suggested actions are recommendations, not measured effects, and none is validated."
+ ]
+}

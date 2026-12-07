@@ -1,0 +1,93 @@
+{
+ "kind": "rediagnostic",
+ "title": "Diagnostic re-label",
+ "intro": "Label from the words only, using the same categories and wording as before. Some reviews you have seen; try not to recall your earlier answer. No star rating or Claude label is shown.",
+ "categories": [
+  {
+   "key": "construction_defect",
+   "label": "construction defect",
+   "definition": "Sewing/hardware defects: seams, stitching, zipper, buttons, holes, uneven hems, loose threads.",
+   "family": null
+  },
+  {
+   "key": "cut_unflattering",
+   "label": "cut unflattering",
+   "definition": "Cut, shape or proportions look bad on the body (boxy, maternity-like, shapeless, odd drape) even if the size is right.",
+   "family": null
+  },
+  {
+   "key": "fabric_durability",
+   "label": "fabric durability",
+   "definition": "Fabric wears badly: pilling, snagging, fading, stretching out, shrinking or damage after washing.",
+   "family": null
+  },
+  {
+   "key": "fabric_feel",
+   "label": "fabric feel",
+   "definition": "Fabric feels bad: itchy, scratchy, stiff, rough, heavy, clingy, too warm.",
+   "family": null
+  },
+  {
+   "key": "fabric_thin_sheer",
+   "label": "fabric thin sheer",
+   "definition": "Fabric too thin, see-through or flimsy.",
+   "family": null
+  },
+  {
+   "key": "fit_body_area",
+   "label": "fit body area",
+   "definition": "Fits poorly in a specific area (bust, waist, hips, shoulders, arms, thighs, neckline gaping).",
+   "family": null
+  },
+  {
+   "key": "length_wrong",
+   "label": "length wrong",
+   "definition": "Too short or too long (hem, sleeves, inseam, torso).",
+   "family": null
+  },
+  {
+   "key": "looks_different_than_photo",
+   "label": "looks different than photo",
+   "definition": "Color, pattern, fabric or style differs from the online photo or description.",
+   "family": null
+  },
+  {
+   "key": "none_unclear",
+   "label": "none unclear",
+   "definition": "No real complaint, or the text is too unclear to tell what the problem is (e.g. the review is actually positive, or only talks about something unrelated).",
+   "family": null
+  },
+  {
+   "key": "other",
+   "label": "other",
+   "definition": "Anything else (shipping, packaging, wrong item, unclear).",
+   "family": null
+  },
+  {
+   "key": "price_value",
+   "label": "price value",
+   "definition": "Not worth the price for what it is.",
+   "family": null
+  },
+  {
+   "key": "size_runs_large",
+   "label": "size runs large",
+   "definition": "Garment is too big / baggy overall; customer had to size down.",
+   "family": null
+  },
+  {
+   "key": "size_runs_small",
+   "label": "size runs small",
+   "definition": "Garment is too small / tight overall; customer had to size up or couldn't fit.",
+   "family": null
+  },
+  {
+   "key": "style_dislike",
+   "label": "style dislike",
+   "definition": "Customer simply dislikes the style/design/color in person; no clear defect.",
+   "family": null
+  }
+ ],
+ "allow_secondary": false,
+ "none_key": "none_unclear"
+}

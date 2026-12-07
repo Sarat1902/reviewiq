@@ -1,0 +1,1002 @@
+[
+{
+"review_id": 205,
+"states_complaint": true,
+"primary_issue": "size_runs_large",
+"secondary_issue": "looks_different_than_photo",
+"confidence": "low",
+"evidence": "the chest area is too big, in both the 14 and 16",
+"specific_problem": "chest and waist too big; sleeves bigger than photo",
+"deal_breaker": true
+},
+{
+"review_id": 604,
+"states_complaint": true,
+"primary_issue": "size_runs_small",
+"secondary_issue": "length_wrong",
+"confidence": "high",
+"evidence": "These run very small!!",
+"specific_problem": "runs very small and short",
+"deal_breaker": true
+},
+{
+"review_id": 903,
+"states_complaint": true,
+"primary_issue": "construction_defect",
+"secondary_issue": "size_runs_large",
+"confidence": "high",
+"evidence": "the bottom hem is all frayed",
+"specific_problem": "frayed bottom hem",
+"deal_breaker": false
+},
+{
+"review_id": 946,
+"states_complaint": true,
+"primary_issue": "cut_unflattering",
+"secondary_issue": "fit_body_area",
+"confidence": "low",
+"evidence": "not slimming or flattering at all",
+"specific_problem": "dress not flattering, makes wearer look wide",
+"deal_breaker": false
+},
+{
+"review_id": 981,
+"states_complaint": true,
+"primary_issue": "looks_different_than_photo",
+"secondary_issue": "fit_body_area",
+"confidence": "low",
+"evidence": "much less vibrant in person",
+"specific_problem": "colors much less vibrant; neckline too wide and deep",
+"deal_breaker": false
+},
+{
+"review_id": 1688,
+"states_complaint": true,
+"primary_issue": "size_runs_large",
+"secondary_issue": "looks_different_than_photo",
+"confidence": "high",
+"evidence": "i'm swimming in it",
+"specific_problem": "runs very large; waist not cinched like model",
+"deal_breaker": false
+},
+{
+"review_id": 1756,
+"states_complaint": true,
+"primary_issue": "size_runs_small",
+"secondary_issue": "fabric_feel",
+"confidence": "high",
+"evidence": "couldn't finish zipping up the top",
+"specific_problem": "too small to zip; stiff top",
+"deal_breaker": true
+},
+{
+"review_id": 1829,
+"states_complaint": true,
+"primary_issue": "cut_unflattering",
+"secondary_issue": null,
+"confidence": "low",
+"evidence": "this made my hips look soooo wide",
+"specific_problem": "pattern and seaming make hips look wide",
+"deal_breaker": true
+},
+{
+"review_id": 2001,
+"states_complaint": true,
+"primary_issue": "fit_body_area",
+"secondary_issue": "style_dislike",
+"confidence": "low",
+"evidence": "the shoulders are cut for an offensive lineman",
+"specific_problem": "shoulders too wide; pleats look bad",
+"deal_breaker": false
+},
+{
+"review_id": 2111,
+"states_complaint": true,
+"primary_issue": "fabric_durability",
+"secondary_issue": null,
+"confidence": "high",
+"evidence": "problem with it shrinking after following washing instructions",
+"specific_problem": "shrinks when washed",
+"deal_breaker": true
+},
+{
+"review_id": 2270,
+"states_complaint": true,
+"primary_issue": "other",
+"secondary_issue": "fabric_feel",
+"confidence": "high",
+"evidence": "could not fit my head through the opening",
+"specific_problem": "neck opening too small to put on",
+"deal_breaker": true
+},
+{
+"review_id": 2593,
+"states_complaint": true,
+"primary_issue": "cut_unflattering",
+"secondary_issue": "looks_different_than_photo",
+"confidence": "low",
+"evidence": "it's actually very flowing",
+"specific_problem": "too flowing, wanted straight cut",
+"deal_breaker": true
+},
+{
+"review_id": 2778,
+"states_complaint": true,
+"primary_issue": "cut_unflattering",
+"secondary_issue": "size_runs_large",
+"confidence": "low",
+"evidence": "the bottom of the shirt balooned out around me",
+"specific_problem": "peplum bottom wide and bulky",
+"deal_breaker": false
+},
+{
+"review_id": 3643,
+"states_complaint": true,
+"primary_issue": "fabric_durability",
+"secondary_issue": "size_runs_large",
+"confidence": "high",
+"evidence": "it shrunk!",
+"specific_problem": "shrinks after washing; sizing runs huge",
+"deal_breaker": true
+},
+{
+"review_id": 3895,
+"states_complaint": true,
+"primary_issue": "looks_different_than_photo",
+"secondary_issue": "cut_unflattering",
+"confidence": "high",
+"evidence": "more of a swing style than a straight",
+"specific_problem": "swing shape differs from photo; excess fabric at stomach",
+"deal_breaker": false
+},
+{
+"review_id": 3969,
+"states_complaint": true,
+"primary_issue": "style_dislike",
+"secondary_issue": null,
+"confidence": "low",
+"evidence": "gave an undesired pirate vibe",
+"specific_problem": "material and sleeves look pirate-like and cheap",
+"deal_breaker": false
+},
+{
+"review_id": 4453,
+"states_complaint": true,
+"primary_issue": "fit_body_area",
+"secondary_issue": "style_dislike",
+"confidence": "low",
+"evidence": "my real issue is that although the dress itself ran big",
+"specific_problem": "ran big, upper part fit; too busy design",
+"deal_breaker": false
+},
+{
+"review_id": 4483,
+"states_complaint": true,
+"primary_issue": "cut_unflattering",
+"secondary_issue": null,
+"confidence": "high",
+"evidence": "it flares out at your hip and makes you look shorter",
+"specific_problem": "flared shape unflattering on shorter women",
+"deal_breaker": true
+},
+{
+"review_id": 4706,
+"states_complaint": true,
+"primary_issue": "other",
+"secondary_issue": null,
+"confidence": "high",
+"evidence": "it had a stain on the front",
+"specific_problem": "arrived with a stain",
+"deal_breaker": false
+},
+{
+"review_id": 4807,
+"states_complaint": true,
+"primary_issue": "size_runs_large",
+"secondary_issue": "looks_different_than_photo",
+"confidence": "high",
+"evidence": "i got a small and it's still massive",
+"specific_problem": "dress massive even in small",
+"deal_breaker": false
+},
+{
+"review_id": 5107,
+"states_complaint": true,
+"primary_issue": "fabric_thin_sheer",
+"secondary_issue": null,
+"confidence": "high",
+"evidence": "It is very sheer",
+"specific_problem": "very sheer fabric",
+"deal_breaker": false
+},
+{
+"review_id": 5122,
+"states_complaint": true,
+"primary_issue": "fit_body_area",
+"secondary_issue": "cut_unflattering",
+"confidence": "high",
+"evidence": "very weird wide top part of the sleeve",
+"specific_problem": "odd wide sleeve tops and tight bust",
+"deal_breaker": true
+},
+{
+"review_id": 5200,
+"states_complaint": true,
+"primary_issue": "size_runs_large",
+"secondary_issue": "fabric_feel",
+"confidence": "low",
+"evidence": "it runs way too big",
+"specific_problem": "runs way too big; stiff fabric",
+"deal_breaker": true
+},
+{
+"review_id": 5224,
+"states_complaint": true,
+"primary_issue": "size_runs_small",
+"secondary_issue": null,
+"confidence": "low",
+"evidence": "the bust ran very small",
+"specific_problem": "could not get dress over chest",
+"deal_breaker": true
+},
+{
+"review_id": 5277,
+"states_complaint": true,
+"primary_issue": "size_runs_large",
+"secondary_issue": null,
+"confidence": "high",
+"evidence": "just too oversized and bulky",
+"specific_problem": "too oversized and bulky",
+"deal_breaker": true
+},
+{
+"review_id": 5571,
+"states_complaint": false,
+"primary_issue": "none_unclear",
+"secondary_issue": null,
+"confidence": "high",
+"evidence": "",
+"specific_problem": "",
+"deal_breaker": false
+},
+{
+"review_id": 5754,
+"states_complaint": true,
+"primary_issue": "size_runs_large",
+"secondary_issue": "fit_body_area",
+"confidence": "low",
+"evidence": "it was too big in the body",
+"specific_problem": "too big in body, tight in arms; color off",
+"deal_breaker": false
+},
+{
+"review_id": 6332,
+"states_complaint": true,
+"primary_issue": "fit_body_area",
+"secondary_issue": null,
+"confidence": "high",
+"evidence": "the armholes were gaping",
+"specific_problem": "gaping armholes",
+"deal_breaker": true
+},
+{
+"review_id": 6448,
+"states_complaint": true,
+"primary_issue": "fabric_feel",
+"secondary_issue": null,
+"confidence": "low",
+"evidence": "i expected much more from the material",
+"specific_problem": "poor quality material",
+"deal_breaker": false
+},
+{
+"review_id": 6882,
+"states_complaint": true,
+"primary_issue": "construction_defect",
+"secondary_issue": "fabric_feel",
+"confidence": "low",
+"evidence": "was already snagged when it arrived",
+"specific_problem": "snagged on arrival; cheap-looking fabric",
+"deal_breaker": true
+},
+{
+"review_id": 7125,
+"states_complaint": true,
+"primary_issue": "fit_body_area",
+"secondary_issue": null,
+"confidence": "high",
+"evidence": "the arm pit area is tight and pinches",
+"specific_problem": "tight pinching armpit area",
+"deal_breaker": true
+},
+{
+"review_id": 7435,
+"states_complaint": true,
+"primary_issue": "fabric_feel",
+"secondary_issue": "length_wrong",
+"confidence": "low",
+"evidence": "Sctrachy, short, boxy, stiff.",
+"specific_problem": "scratchy, stiff, short, boxy",
+"deal_breaker": false
+},
+{
+"review_id": 7761,
+"states_complaint": true,
+"primary_issue": "fabric_durability",
+"secondary_issue": null,
+"confidence": "high",
+"evidence": "a hole developed",
+"specific_problem": "run, holes and pilling after first wears",
+"deal_breaker": false
+},
+{
+"review_id": 7974,
+"states_complaint": true,
+"primary_issue": "size_runs_large",
+"secondary_issue": "looks_different_than_photo",
+"confidence": "high",
+"evidence": "the abundance of fabric in the xl",
+"specific_problem": "excess fabric, runs large",
+"deal_breaker": true
+},
+{
+"review_id": 7978,
+"states_complaint": true,
+"primary_issue": "style_dislike",
+"secondary_issue": null,
+"confidence": "high",
+"evidence": "surprisingly not the embroidery",
+"specific_problem": "dislikes the embroidery",
+"deal_breaker": true
+},
+{
+"review_id": 8297,
+"states_complaint": true,
+"primary_issue": "size_runs_small",
+"secondary_issue": "fit_body_area",
+"confidence": "low",
+"evidence": "this one runs small though",
+"specific_problem": "runs small; high neckline; big armholes",
+"deal_breaker": false
+},
+{
+"review_id": 8412,
+"states_complaint": true,
+"primary_issue": "length_wrong",
+"secondary_issue": "cut_unflattering",
+"confidence": "low",
+"evidence": "felt like it was too short",
+"specific_problem": "dress too short; awkward drop waist",
+"deal_breaker": false
+},
+{
+"review_id": 8441,
+"states_complaint": true,
+"primary_issue": "fit_body_area",
+"secondary_issue": "cut_unflattering",
+"confidence": "low",
+"evidence": "these are very unflattering",
+"specific_problem": "unflattering around the hips",
+"deal_breaker": false
+},
+{
+"review_id": 8674,
+"states_complaint": true,
+"primary_issue": "style_dislike",
+"secondary_issue": null,
+"confidence": "low",
+"evidence": "there is nothing extraordinary about the shirt",
+"specific_problem": "plain, did not meet expectations",
+"deal_breaker": true
+},
+{
+"review_id": 9175,
+"states_complaint": true,
+"primary_issue": "size_runs_large",
+"secondary_issue": "cut_unflattering",
+"confidence": "high",
+"evidence": "so large that sadly, it will need to go back",
+"specific_problem": "dress far too large and full",
+"deal_breaker": true
+},
+{
+"review_id": 9590,
+"states_complaint": true,
+"primary_issue": "looks_different_than_photo",
+"secondary_issue": "price_value",
+"confidence": "high",
+"evidence": "much more intense and bright then they appear online",
+"specific_problem": "colors much more intense than online",
+"deal_breaker": false
+},
+{
+"review_id": 9679,
+"states_complaint": true,
+"primary_issue": "looks_different_than_photo",
+"secondary_issue": "fabric_feel",
+"confidence": "high",
+"evidence": "Fabric much heavier than looks in picture",
+"specific_problem": "fabric heavier than pictured",
+"deal_breaker": false
+},
+{
+"review_id": 9699,
+"states_complaint": true,
+"primary_issue": "fit_body_area",
+"secondary_issue": null,
+"confidence": "high",
+"evidence": "runs small in the bust",
+"specific_problem": "too small in the bust",
+"deal_breaker": true
+},
+{
+"review_id": 9817,
+"states_complaint": true,
+"primary_issue": "fabric_durability",
+"secondary_issue": "looks_different_than_photo",
+"confidence": "low",
+"evidence": "concerned about the quality",
+"specific_problem": "quality concerns; shorter than model",
+"deal_breaker": false
+},
+{
+"review_id": 9921,
+"states_complaint": true,
+"primary_issue": "cut_unflattering",
+"secondary_issue": null,
+"confidence": "low",
+"evidence": "the shirt was not flattering",
+"specific_problem": "shirt not flattering",
+"deal_breaker": true
+},
+{
+"review_id": 10029,
+"states_complaint": true,
+"primary_issue": "price_value",
+"secondary_issue": "fit_body_area",
+"confidence": "low",
+"evidence": "at $150 i passed",
+"specific_problem": "not worth $150; weird fit and stiff trim",
+"deal_breaker": true
+},
+{
+"review_id": 10248,
+"states_complaint": true,
+"primary_issue": "fabric_thin_sheer",
+"secondary_issue": null,
+"confidence": "high",
+"evidence": "it's very thin, and see through",
+"specific_problem": "thin, see-through fabric",
+"deal_breaker": false
+},
+{
+"review_id": 10426,
+"states_complaint": true,
+"primary_issue": "size_runs_large",
+"secondary_issue": "style_dislike",
+"confidence": "high",
+"evidence": "it's huge",
+"specific_problem": "dress huge like a sack",
+"deal_breaker": true
+},
+{
+"review_id": 10941,
+"states_complaint": true,
+"primary_issue": "size_runs_large",
+"secondary_issue": "cut_unflattering",
+"confidence": "high",
+"evidence": "it runs very large",
+"specific_problem": "runs very large, shapeless, wide shoulders",
+"deal_breaker": false
+},
+{
+"review_id": 11020,
+"states_complaint": true,
+"primary_issue": "fabric_durability",
+"secondary_issue": null,
+"confidence": "high",
+"evidence": "the jeans have worn right through",
+"specific_problem": "jeans wore through at thighs",
+"deal_breaker": false
+},
+{
+"review_id": 11164,
+"states_complaint": true,
+"primary_issue": "construction_defect",
+"secondary_issue": "fabric_durability",
+"confidence": "low",
+"evidence": "the yarn was already fraying at the top of the slits",
+"specific_problem": "fraying yarn, label stitched outside, snags",
+"deal_breaker": true
+},
+{
+"review_id": 11338,
+"states_complaint": true,
+"primary_issue": "size_runs_large",
+"secondary_issue": "fabric_thin_sheer",
+"confidence": "high",
+"evidence": "this is a tent",
+"specific_problem": "top is huge and tent-like",
+"deal_breaker": true
+},
+{
+"review_id": 11816,
+"states_complaint": true,
+"primary_issue": "construction_defect",
+"secondary_issue": "fabric_feel",
+"confidence": "high",
+"evidence": "no chance at all of getting the buttons through the button holes",
+"specific_problem": "buttonholes too small for buttons",
+"deal_breaker": true
+},
+{
+"review_id": 12386,
+"states_complaint": true,
+"primary_issue": "length_wrong",
+"secondary_issue": "fabric_thin_sheer",
+"confidence": "low",
+"evidence": "this top is on the short side",
+"specific_problem": "top too short, fabric sheer",
+"deal_breaker": true
+},
+{
+"review_id": 12413,
+"states_complaint": true,
+"primary_issue": "looks_different_than_photo",
+"secondary_issue": null,
+"confidence": "low",
+"evidence": "thought it was more of a red than the true orange",
+"specific_problem": "color not as expected",
+"deal_breaker": false
+},
+{
+"review_id": 12463,
+"states_complaint": true,
+"primary_issue": "size_runs_small",
+"secondary_issue": "cut_unflattering",
+"confidence": "low",
+"evidence": "upper arms, chest and hips were ridiculously tight",
+"specific_problem": "arms, chest, hips too tight",
+"deal_breaker": false
+},
+{
+"review_id": 12524,
+"states_complaint": true,
+"primary_issue": "length_wrong",
+"secondary_issue": "other",
+"confidence": "high",
+"evidence": "if they hit just above the ankle instead of the calf",
+"specific_problem": "cropped length hits calf",
+"deal_breaker": false
+},
+{
+"review_id": 12664,
+"states_complaint": true,
+"primary_issue": "size_runs_small",
+"secondary_issue": null,
+"confidence": "low",
+"evidence": "the fit as being perfect for me-very small",
+"specific_problem": "skirt runs very small",
+"deal_breaker": false
+},
+{
+"review_id": 13204,
+"states_complaint": true,
+"primary_issue": "size_runs_small",
+"secondary_issue": null,
+"confidence": "high",
+"evidence": "these are just way too tight",
+"specific_problem": "jeans far too tight",
+"deal_breaker": true
+},
+{
+"review_id": 13482,
+"states_complaint": false,
+"primary_issue": "none_unclear",
+"secondary_issue": null,
+"confidence": "low",
+"evidence": "",
+"specific_problem": "",
+"deal_breaker": false
+},
+{
+"review_id": 13523,
+"states_complaint": true,
+"primary_issue": "fit_body_area",
+"secondary_issue": "cut_unflattering",
+"confidence": "high",
+"evidence": "the skirt being to loose on me in width",
+"specific_problem": "skirt too loose in width",
+"deal_breaker": true
+},
+{
+"review_id": 13724,
+"states_complaint": true,
+"primary_issue": "cut_unflattering",
+"secondary_issue": "fit_body_area",
+"confidence": "low",
+"evidence": "the fit was very unflattering",
+"specific_problem": "unflattering fit, too large on top",
+"deal_breaker": true
+},
+{
+"review_id": 14338,
+"states_complaint": true,
+"primary_issue": "style_dislike",
+"secondary_issue": "cut_unflattering",
+"confidence": "low",
+"evidence": "the design is terrible for me",
+"specific_problem": "dislikes design, boxy, ruffles",
+"deal_breaker": true
+},
+{
+"review_id": 14420,
+"states_complaint": true,
+"primary_issue": "cut_unflattering",
+"secondary_issue": null,
+"confidence": "high",
+"evidence": "the cut of the bodice is very strange and unflattering",
+"specific_problem": "strange unflattering bodice cut",
+"deal_breaker": true
+},
+{
+"review_id": 14603,
+"states_complaint": true,
+"primary_issue": "fit_body_area",
+"secondary_issue": "size_runs_large",
+"confidence": "low",
+"evidence": "the shoulders and across the back was very small",
+"specific_problem": "shoulders and back too small",
+"deal_breaker": true
+},
+{
+"review_id": 15078,
+"states_complaint": true,
+"primary_issue": "size_runs_large",
+"secondary_issue": "fabric_feel",
+"confidence": "low",
+"evidence": "the mid section is very wide and boxy",
+"specific_problem": "midsection wide and boxy",
+"deal_breaker": true
+},
+{
+"review_id": 15468,
+"states_complaint": true,
+"primary_issue": "fabric_durability",
+"secondary_issue": "size_runs_small",
+"confidence": "high",
+"evidence": "already showing pilling",
+"specific_problem": "fabric pilled on arrival, poor quality",
+"deal_breaker": true
+},
+{
+"review_id": 15645,
+"states_complaint": true,
+"primary_issue": "fit_body_area",
+"secondary_issue": "cut_unflattering",
+"confidence": "low",
+"evidence": "made my arms look huge",
+"specific_problem": "sleeve hits bicep, arms look huge",
+"deal_breaker": true
+},
+{
+"review_id": 15675,
+"states_complaint": true,
+"primary_issue": "looks_different_than_photo",
+"secondary_issue": "cut_unflattering",
+"confidence": "high",
+"evidence": "not a sapphire blue as it looks in the picture",
+"specific_problem": "color and tie differ from picture",
+"deal_breaker": false
+},
+{
+"review_id": 15979,
+"states_complaint": true,
+"primary_issue": "fabric_durability",
+"secondary_issue": null,
+"confidence": "high",
+"evidence": "after the first wash they become all splotchy",
+"specific_problem": "color splotchy after washing",
+"deal_breaker": false
+},
+{
+"review_id": 16180,
+"states_complaint": true,
+"primary_issue": "size_runs_large",
+"secondary_issue": "looks_different_than_photo",
+"confidence": "high",
+"evidence": "huge and shapeless in person like a tent",
+"specific_problem": "dress huge like a tent",
+"deal_breaker": true
+},
+{
+"review_id": 17246,
+"states_complaint": true,
+"primary_issue": "cut_unflattering",
+"secondary_issue": "fabric_feel",
+"confidence": "low",
+"evidence": "way too much fabric; sticks out like jodhpurs but from the hip",
+"specific_problem": "excess fabric sticks out at hips",
+"deal_breaker": true
+},
+{
+"review_id": 17323,
+"states_complaint": true,
+"primary_issue": "fabric_feel",
+"secondary_issue": null,
+"confidence": "high",
+"evidence": "the fabric is just too stiff",
+"specific_problem": "stiff, sheeny cheap-feeling fabric",
+"deal_breaker": false
+},
+{
+"review_id": 17464,
+"states_complaint": true,
+"primary_issue": "fabric_thin_sheer",
+"secondary_issue": "fit_body_area",
+"confidence": "high",
+"evidence": "the white it is slightly see-through on the bottom front",
+"specific_problem": "white bottom slightly see-through",
+"deal_breaker": true
+},
+{
+"review_id": 17627,
+"states_complaint": true,
+"primary_issue": "cut_unflattering",
+"secondary_issue": "looks_different_than_photo",
+"confidence": "high",
+"evidence": "looks like a pregnancy top",
+"specific_problem": "gathers look like pregnancy top",
+"deal_breaker": true
+},
+{
+"review_id": 17836,
+"states_complaint": true,
+"primary_issue": "cut_unflattering",
+"secondary_issue": null,
+"confidence": "low",
+"evidence": "the body of the shirt really doesn't have any shape",
+"specific_problem": "body of shirt shapeless",
+"deal_breaker": false
+},
+{
+"review_id": 18054,
+"states_complaint": true,
+"primary_issue": "looks_different_than_photo",
+"secondary_issue": "length_wrong",
+"confidence": "low",
+"evidence": "the slits in the back are larger than pictured",
+"specific_problem": "slits larger than pictured, short front",
+"deal_breaker": false
+},
+{
+"review_id": 18130,
+"states_complaint": true,
+"primary_issue": "fit_body_area",
+"secondary_issue": "other",
+"confidence": "high",
+"evidence": "if i lifted my arms i would literally come out of it",
+"specific_problem": "cups too small",
+"deal_breaker": false
+},
+{
+"review_id": 18630,
+"states_complaint": true,
+"primary_issue": "construction_defect",
+"secondary_issue": "fabric_feel",
+"confidence": "high",
+"evidence": "it was full of snags when it arrived",
+"specific_problem": "eight snags on arrival",
+"deal_breaker": true
+},
+{
+"review_id": 18642,
+"states_complaint": true,
+"primary_issue": "size_runs_large",
+"secondary_issue": "looks_different_than_photo",
+"confidence": "low",
+"evidence": "this top is very wide",
+"specific_problem": "top very wide, shorter than pictured",
+"deal_breaker": false
+},
+{
+"review_id": 18686,
+"states_complaint": true,
+"primary_issue": "fit_body_area",
+"secondary_issue": null,
+"confidence": "high",
+"evidence": "the band around the arms are tight",
+"specific_problem": "tight arm bands, gaping armholes",
+"deal_breaker": false
+},
+{
+"review_id": 18971,
+"states_complaint": true,
+"primary_issue": "construction_defect",
+"secondary_issue": null,
+"confidence": "high",
+"evidence": "the zipper construction is sewn poorly",
+"specific_problem": "poor zipper and button stitching",
+"deal_breaker": false
+},
+{
+"review_id": 19317,
+"states_complaint": true,
+"primary_issue": "cut_unflattering",
+"secondary_issue": null,
+"confidence": "high",
+"evidence": "the dress on is very sack-like",
+"specific_problem": "dress looks sack-like on",
+"deal_breaker": true
+},
+{
+"review_id": 19481,
+"states_complaint": true,
+"primary_issue": "fabric_feel",
+"secondary_issue": "size_runs_small",
+"confidence": "low",
+"evidence": "not a soft touch",
+"specific_problem": "strange fabric feel, runs small",
+"deal_breaker": true
+},
+{
+"review_id": 19599,
+"states_complaint": true,
+"primary_issue": "length_wrong",
+"secondary_issue": null,
+"confidence": "high",
+"evidence": "it's way, way too long",
+"specific_problem": "skirt far too long",
+"deal_breaker": false
+},
+{
+"review_id": 19672,
+"states_complaint": true,
+"primary_issue": "other",
+"secondary_issue": null,
+"confidence": "low",
+"evidence": "the hook and loop just do not work",
+"specific_problem": "wrap closure gaps open",
+"deal_breaker": false
+},
+{
+"review_id": 20134,
+"states_complaint": true,
+"primary_issue": "fabric_thin_sheer",
+"secondary_issue": "other",
+"confidence": "high",
+"evidence": "the fabric is extremely thin",
+"specific_problem": "fabric extremely thin",
+"deal_breaker": false
+},
+{
+"review_id": 20183,
+"states_complaint": true,
+"primary_issue": "other",
+"secondary_issue": null,
+"confidence": "low",
+"evidence": "the color transferred to my underarm area and bra",
+"specific_problem": "dye transferred to skin",
+"deal_breaker": true
+},
+{
+"review_id": 20677,
+"states_complaint": true,
+"primary_issue": "length_wrong",
+"secondary_issue": "cut_unflattering",
+"confidence": "low",
+"evidence": "it is cropped and boxy",
+"specific_problem": "cropped and boxy",
+"deal_breaker": false
+},
+{
+"review_id": 21214,
+"states_complaint": true,
+"primary_issue": "size_runs_large",
+"secondary_issue": "length_wrong",
+"confidence": "high",
+"evidence": "it runs so large that i couldn't make it work",
+"specific_problem": "runs large, smaller size too short",
+"deal_breaker": true
+},
+{
+"review_id": 21352,
+"states_complaint": true,
+"primary_issue": "cut_unflattering",
+"secondary_issue": "fabric_thin_sheer",
+"confidence": "high",
+"evidence": "super bulky and unflattering",
+"specific_problem": "bulky, unflattering, see-through knit",
+"deal_breaker": true
+},
+{
+"review_id": 21599,
+"states_complaint": true,
+"primary_issue": "size_runs_small",
+"secondary_issue": "fit_body_area",
+"confidence": "high",
+"evidence": "it barely fit around my tummy and hips",
+"specific_problem": "too tight at tummy and hips",
+"deal_breaker": false
+},
+{
+"review_id": 21803,
+"states_complaint": true,
+"primary_issue": "size_runs_large",
+"secondary_issue": "fit_body_area",
+"confidence": "low",
+"evidence": "i think it runs big",
+"specific_problem": "runs big, low armholes",
+"deal_breaker": true
+},
+{
+"review_id": 21973,
+"states_complaint": true,
+"primary_issue": "size_runs_large",
+"secondary_issue": "fabric_feel",
+"confidence": "high",
+"evidence": "i felt like it swallowed me up",
+"specific_problem": "skirt swallowed petite frame",
+"deal_breaker": true
+},
+{
+"review_id": 22044,
+"states_complaint": false,
+"primary_issue": "none_unclear",
+"secondary_issue": null,
+"confidence": "high",
+"evidence": "",
+"specific_problem": "",
+"deal_breaker": false
+},
+{
+"review_id": 22206,
+"states_complaint": true,
+"primary_issue": "size_runs_small",
+"secondary_issue": null,
+"confidence": "high",
+"evidence": "it runs small",
+"specific_problem": "dress runs small",
+"deal_breaker": false
+},
+{
+"review_id": 22313,
+"states_complaint": true,
+"primary_issue": "size_runs_small",
+"secondary_issue": "fabric_feel",
+"confidence": "high",
+"evidence": "the 14 barely fit my chest and arms",
+"specific_problem": "too tight in chest and arms",
+"deal_breaker": true
+},
+{
+"review_id": 22435,
+"states_complaint": true,
+"primary_issue": "length_wrong",
+"secondary_issue": "fabric_thin_sheer",
+"confidence": "low",
+"evidence": "the shirt is pretty short",
+"specific_problem": "top too short, sheer",
+"deal_breaker": false
+},
+{
+"review_id": 22710,
+"states_complaint": true,
+"primary_issue": "fabric_feel",
+"secondary_issue": "size_runs_large",
+"confidence": "high",
+"evidence": "just trying it on was too itchy for me",
+"specific_problem": "too itchy for sensitive skin",
+"deal_breaker": true
+},
+{
+"review_id": 23260,
+"states_complaint": true,
+"primary_issue": "size_runs_small",
+"secondary_issue": "fit_body_area",
+"confidence": "high",
+"evidence": "which should have been big on me was tiny",
+"specific_problem": "skirt tiny for size 12",
+"deal_breaker": true
+}
+]

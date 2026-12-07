@@ -1,0 +1,12 @@
+{
+ "WARNING": "DEVELOPMENT SET. v2 instructions were written after seeing these disagreements. Optimistic by construction. NOT validation.",
+ "v1_labels_vs_original_human": {
+  "detail": 0.3,
+  "family": 0.55
+ },
+ "v2_labels_vs_original_human": {
+  "detail": 0.31,
+  "family": 0.54
+ },
+ "n": 100
+}

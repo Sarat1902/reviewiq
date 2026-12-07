@@ -1,0 +1,23 @@
+# Versioning and preservation
+
+Everything below is preserved in git. Checksums for the files marked ✔ are enforced by `tests/test_v2_and_sets.py`
+(`results/PRESERVED_SHA256.txt`) and, for the original evidence, `tests/test_evidence_integrity.py`.
+
+| Artifact | Location | Commit that introduced it |
+|---|---|---|
+| Original human labels, AI labels, evaluation exports (30% baseline) ✔ | `results/validation/` | `3c1d10d` (user push), module `cc8d508` |
+| Disagreement analysis (reader = Claude, not ground truth) ✔ | `results/validation_analysis/` | `a62177e` |
+| v1 prompt (as used for the regenerated v1 labels) ✔ | `results/prompts/rootcause_v1_instructions.txt` | this iteration |
+| v1 labels, 1,000 reviews (regenerated 2026-12-07) ✔ | `results/labels/ai_root_cause_labels.json` | `cc8d508` |
+| v1 Opportunities data (original run) ✔ | `results/opportunities.json`; page at `/opportunities/v1` | earlier |
+| v2 prompt, wrapper prompt ✔ | `results/prompts/rootcause_v2_instructions.txt`, `agent_wrapper_prompt.txt` | `0a415ae` |
+| v2 labels, 1,000-review pool ✔ | `results/labels/v2/ai_labels_v2_pool1000.json` | `0a415ae` |
+| Fresh-validation protocol and criteria (frozen) ✔ | `docs/FRESH_VALIDATION_PROTOCOL.md`, `results/validation_fresh/criteria.json` | `0a415ae` (before the sample was drawn) |
+| Fresh sample ids, blind items, sealed key, Claude v2 labels | `results/validation_fresh/` | this iteration (after `0a415ae`) |
+| Diagnostic re-label set | `results/validation_rediag/` | this iteration |
+| v2 Opportunities data and page | `results/opportunities_v2.json`, `static/opportunities.html` | this iteration |
+
+Order of events for the fresh validation (verifiable with `git log`): protocol and criteria frozen (`0a415ae`) → sample drawn →
+Claude labels the sample with the frozen instructions → sealed key committed → **your blinded labeling** → lock → report.
+The key records the protocol commit hash. The build script refuses to run if frozen files have uncommitted changes.
+Later work that changes the prompt or taxonomy must create a new version (v3) and a new fresh sample; it must not overwrite v2.

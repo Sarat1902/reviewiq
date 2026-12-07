@@ -138,7 +138,7 @@ class SetStore:
 
 # --------------------------------------------------------------------------- fresh validation (hierarchical)
 def _fam(sc: dict) -> dict[str, str | None]:
-    return {c["key"]: c["family"] for c in sc["categories"]}
+    return {c["key"]: (c["family"] or sc["family_order"][-1]) for c in sc["categories"]}   # no-complaint option belongs to the last family
 
 
 def report_fresh(rows: list[dict], sc: dict, meta: dict) -> dict:

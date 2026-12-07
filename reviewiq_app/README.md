@@ -23,3 +23,9 @@ Rebuild: `scripts/export_dissatisfied.py`, `scripts/export_round2.py`, `scripts/
 
 ## Human validation (blinded labeling)
 Open `/validate` after starting the app. See `docs/HUMAN_VALIDATION.md` (method, seed, biases) and `docs/DECISION_LOG.md`.
+
+### Iteration 2 (v2 instructions, fresh validation)
+- `/opportunities` = v2 (families first, unvalidated, sampling ranges only); `/opportunities/v1` = preserved previous version.
+- Fresh blinded validation: `/validate?set=fresh` (110 items: 100 scored + 10 repeats). Diagnostic re-label: `/validate?set=rediag` (40 items).
+- Read `docs/FRESH_VALIDATION_PROTOCOL.md` first (criteria frozen), then `docs/V2_INSTRUCTIONS_AND_HIERARCHY.md`, `docs/REDIAGNOSTIC_EXERCISE.md`, `docs/VERSIONING.md`.
+- Tests: `python tests/test_all.py && python tests/test_validation.py && python tests/test_evidence_integrity.py && python tests/test_v2_and_sets.py`

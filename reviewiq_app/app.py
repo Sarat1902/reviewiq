@@ -45,9 +45,16 @@ def opportunities_page():
     return send_from_directory(HERE / "static", "opportunities.html")
 
 
+@app.get("/opportunities/v1")
+def opportunities_page_v1():
+    return send_from_directory(HERE / "static", "opportunities_v1.html")
+
+
 @app.get("/api/opportunities")
 def opportunities_data():
-    p = HERE / "results" / "opportunities.json"
+    """?version=v1 -> the preserved original data; default -> v2 (falls back to v1 if v2 has not been generated)."""
+    v2, v1 = HERE / "results" / "opportunities_v2.json", HERE / "results" / "opportunities.json"
+    p = v1 if (request.args.get("version") == "v1" or not v2.exists()) else v2
     if not p.exists():
         return jsonify(error="not generated"), 404
     return Response(p.read_text(), mimetype="application/json")
@@ -200,7 +207,8 @@ def validate_export(name):
 
 
 # ---- additional blinded sets (diagnostic re-label, fresh v2 validation). Same rules as the main set: no AI info before lock.
-SET_DIRS = {"rediag": HERE / "results" / "validation_rediag", "fresh": HERE / "results" / "validation_fresh"}
+_SETS_BASE = Path(os.environ.get("REVIEWIQ_SETS_DIR", HERE / "results"))   # env override is for tests only
+SET_DIRS = {"rediag": _SETS_BASE / "validation_rediag", "fresh": _SETS_BASE / "validation_fresh"}
 SET_STORES: dict = {}
 
 
