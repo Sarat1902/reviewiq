@@ -1,0 +1,15 @@
+issue,human_n,ai_n,matches,agreement_share_of_human_labels,precision,recall,f1,low_sample_flag
+size_runs_small,13,6,2,0.1538,0.3333,0.1538,0.2105,False
+size_runs_large,9,9,2,0.2222,0.2222,0.2222,0.2222,True
+length_wrong,4,7,0,0.0,0.0,0.0,0.0,True
+fit_body_area,13,9,4,0.3077,0.4444,0.3077,0.3636,False
+cut_unflattering,1,12,1,1.0,0.0833,1.0,0.1538,True
+fabric_thin_sheer,6,7,3,0.5,0.4286,0.5,0.4615,True
+fabric_feel,3,7,2,0.6667,0.2857,0.6667,0.4,True
+fabric_durability,11,7,5,0.4545,0.7143,0.4545,0.5556,False
+construction_defect,7,7,2,0.2857,0.2857,0.2857,0.2857,True
+looks_different_than_photo,1,8,0,0.0,0.0,0.0,0.0,True
+style_dislike,15,6,4,0.2667,0.6667,0.2667,0.381,False
+price_value,10,5,5,0.5,1.0,0.5,0.6667,False
+other,7,5,0,0.0,0.0,0.0,0.0,True
+none_unclear,0,5,0,,0.0,,,True

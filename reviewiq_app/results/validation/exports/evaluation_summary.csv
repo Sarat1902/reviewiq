@@ -1,0 +1,15 @@
+metric,value
+n_reviews,100
+overall_agreement,0.3
+agreement_ci90_low,0.22
+agreement_ci90_high,0.38
+agreement_population_weighted,0.2736
+agreement_lenient_incl_ai_secondary,0.37
+cohens_kappa,0.2483
+kappa_ci90_low,0.1703
+kappa_ci90_high,0.3221
+kappa_interpretation,fair
+macro_f1,0.2847
+weighted_f1,0.3408
+seed,20261107
+locked_at,2026-12-07 19:39:55

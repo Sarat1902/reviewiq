@@ -1,0 +1,508 @@
+{
+ "answers": {
+  "8821": {
+   "label": "fabric_feel",
+   "note": "",
+   "at": "2026-12-07 19:18:37"
+  },
+  "5851": {
+   "label": "fabric_feel",
+   "note": "",
+   "at": "2026-12-07 19:18:43"
+  },
+  "7445": {
+   "label": "construction_defect",
+   "note": "",
+   "at": "2026-12-07 19:19:10"
+  },
+  "20496": {
+   "label": "construction_defect",
+   "note": "",
+   "at": "2026-12-07 19:19:20"
+  },
+  "13071": {
+   "label": "fit_body_area",
+   "note": "",
+   "at": "2026-12-07 19:19:54"
+  },
+  "7852": {
+   "label": "price_value",
+   "note": "",
+   "at": "2026-12-07 19:20:03"
+  },
+  "9373": {
+   "label": "fabric_durability",
+   "note": "",
+   "at": "2026-12-07 19:20:11"
+  },
+  "14920": {
+   "label": "size_runs_large",
+   "note": "",
+   "at": "2026-12-07 19:20:19"
+  },
+  "6031": {
+   "label": "fit_body_area",
+   "note": "",
+   "at": "2026-12-07 19:20:25"
+  },
+  "7255": {
+   "label": "fit_body_area",
+   "note": "",
+   "at": "2026-12-07 19:20:36"
+  },
+  "98": {
+   "label": "size_runs_large",
+   "note": "",
+   "at": "2026-12-07 19:20:42"
+  },
+  "11407": {
+   "label": "price_value",
+   "note": "",
+   "at": "2026-12-07 19:20:47"
+  },
+  "14358": {
+   "label": "fit_body_area",
+   "note": "",
+   "at": "2026-12-07 19:20:54"
+  },
+  "14798": {
+   "label": "fit_body_area",
+   "note": "",
+   "at": "2026-12-07 19:21:04"
+  },
+  "4121": {
+   "label": "fit_body_area",
+   "note": "",
+   "at": "2026-12-07 19:21:12"
+  },
+  "20902": {
+   "label": "price_value",
+   "note": "",
+   "at": "2026-12-07 19:21:35"
+  },
+  "13349": {
+   "label": "fabric_durability",
+   "note": "",
+   "at": "2026-12-07 19:22:28"
+  },
+  "20444": {
+   "label": "style_dislike",
+   "note": "",
+   "at": "2026-12-07 19:22:37"
+  },
+  "17092": {
+   "label": "fabric_durability",
+   "note": "",
+   "at": "2026-12-07 19:22:45"
+  },
+  "20146": {
+   "label": "style_dislike",
+   "note": "",
+   "at": "2026-12-07 19:22:52"
+  },
+  "17938": {
+   "label": "style_dislike",
+   "note": "",
+   "at": "2026-12-07 19:22:56"
+  },
+  "16219": {
+   "label": "size_runs_small",
+   "note": "",
+   "at": "2026-12-07 19:23:03"
+  },
+  "3967": {
+   "label": "construction_defect",
+   "note": "",
+   "at": "2026-12-07 19:23:06"
+  },
+  "18702": {
+   "label": "construction_defect",
+   "note": "",
+   "at": "2026-12-07 19:23:14"
+  },
+  "6359": {
+   "label": "style_dislike",
+   "note": "",
+   "at": "2026-12-07 19:23:22"
+  },
+  "2428": {
+   "label": "fabric_thin_sheer",
+   "note": "",
+   "at": "2026-12-07 19:23:30"
+  },
+  "4925": {
+   "label": "fabric_durability",
+   "note": "",
+   "at": "2026-12-07 19:23:38"
+  },
+  "12128": {
+   "label": "construction_defect",
+   "note": "",
+   "at": "2026-12-07 19:23:43"
+  },
+  "16803": {
+   "label": "style_dislike",
+   "note": "",
+   "at": "2026-12-07 19:23:48"
+  },
+  "20009": {
+   "label": "style_dislike",
+   "note": "",
+   "at": "2026-12-07 19:23:52"
+  },
+  "7525": {
+   "label": "style_dislike",
+   "note": "",
+   "at": "2026-12-07 19:23:56"
+  },
+  "3385": {
+   "label": "fabric_thin_sheer",
+   "note": "",
+   "at": "2026-12-07 19:24:02"
+  },
+  "5015": {
+   "label": "style_dislike",
+   "note": "",
+   "at": "2026-12-07 19:24:06"
+  },
+  "17468": {
+   "label": "style_dislike",
+   "note": "",
+   "at": "2026-12-07 19:24:13"
+  },
+  "17058": {
+   "label": "fabric_durability",
+   "note": "",
+   "at": "2026-12-07 19:24:16"
+  },
+  "5541": {
+   "label": "style_dislike",
+   "note": "",
+   "at": "2026-12-07 19:24:21"
+  },
+  "10431": {
+   "label": "fabric_durability",
+   "note": "",
+   "at": "2026-12-07 19:24:25"
+  },
+  "9917": {
+   "label": "cut_unflattering",
+   "note": "",
+   "at": "2026-12-07 19:24:59"
+  },
+  "1441": {
+   "label": "fabric_feel",
+   "note": "",
+   "at": "2026-12-07 19:25:07"
+  },
+  "2794": {
+   "label": "style_dislike",
+   "note": "",
+   "at": "2026-12-07 19:25:24"
+  },
+  "4544": {
+   "label": "style_dislike",
+   "note": "",
+   "at": "2026-12-07 19:25:33"
+  },
+  "7771": {
+   "label": "fabric_durability",
+   "note": "",
+   "at": "2026-12-07 19:25:37"
+  },
+  "6889": {
+   "label": "style_dislike",
+   "note": "",
+   "at": "2026-12-07 19:25:46"
+  },
+  "15351": {
+   "label": "size_runs_small",
+   "note": "",
+   "at": "2026-12-07 19:25:53"
+  },
+  "1362": {
+   "label": "price_value",
+   "note": "",
+   "at": "2026-12-07 19:25:58"
+  },
+  "19896": {
+   "label": "size_runs_large",
+   "note": "",
+   "at": "2026-12-07 19:26:11"
+  },
+  "4846": {
+   "label": "size_runs_small",
+   "note": "",
+   "at": "2026-12-07 19:26:16"
+  },
+  "902": {
+   "label": "fabric_durability",
+   "note": "",
+   "at": "2026-12-07 19:26:30"
+  },
+  "11114": {
+   "label": "looks_different_than_photo",
+   "note": "",
+   "at": "2026-12-07 19:26:36"
+  },
+  "16353": {
+   "label": "size_runs_large",
+   "note": "",
+   "at": "2026-12-07 19:26:39"
+  },
+  "2253": {
+   "label": "fabric_durability",
+   "note": "",
+   "at": "2026-12-07 19:27:01"
+  },
+  "11723": {
+   "label": "size_runs_small",
+   "note": "",
+   "at": "2026-12-07 19:28:11"
+  },
+  "7426": {
+   "label": "size_runs_large",
+   "note": "",
+   "at": "2026-12-07 19:28:26"
+  },
+  "19723": {
+   "label": "price_value",
+   "note": "",
+   "at": "2026-12-07 19:28:30"
+  },
+  "12686": {
+   "label": "length_wrong",
+   "note": "",
+   "at": "2026-12-07 19:28:35"
+  },
+  "20217": {
+   "label": "fabric_thin_sheer",
+   "note": "",
+   "at": "2026-12-07 19:28:41"
+  },
+  "11637": {
+   "label": "size_runs_small",
+   "note": "",
+   "at": "2026-12-07 19:28:46"
+  },
+  "19079": {
+   "label": "other",
+   "note": "",
+   "at": "2026-12-07 19:29:00"
+  },
+  "3912": {
+   "label": "size_runs_small",
+   "note": "",
+   "at": "2026-12-07 19:29:09"
+  },
+  "19098": {
+   "label": "construction_defect",
+   "note": "",
+   "at": "2026-12-07 19:29:12"
+  },
+  "15652": {
+   "label": "price_value",
+   "note": "",
+   "at": "2026-12-07 19:29:21"
+  },
+  "1106": {
+   "label": "price_value",
+   "note": "",
+   "at": "2026-12-07 19:29:24"
+  },
+  "201": {
+   "label": "other",
+   "note": "",
+   "at": "2026-12-07 19:29:29"
+  },
+  "1639": {
+   "label": "size_runs_small",
+   "note": "",
+   "at": "2026-12-07 19:29:33"
+  },
+  "21833": {
+   "label": "fabric_thin_sheer",
+   "note": "",
+   "at": "2026-12-07 19:29:36"
+  },
+  "203": {
+   "label": "price_value",
+   "note": "",
+   "at": "2026-12-07 19:30:05"
+  },
+  "17569": {
+   "label": "size_runs_small",
+   "note": "",
+   "at": "2026-12-07 19:30:13"
+  },
+  "21427": {
+   "label": "fit_body_area",
+   "note": "",
+   "at": "2026-12-07 19:30:46"
+  },
+  "16774": {
+   "label": "other",
+   "note": "",
+   "at": "2026-12-07 19:30:53"
+  },
+  "1485": {
+   "label": "fit_body_area",
+   "note": "",
+   "at": "2026-12-07 19:30:59"
+  },
+  "7605": {
+   "label": "fit_body_area",
+   "note": "",
+   "at": "2026-12-07 19:31:03"
+  },
+  "19573": {
+   "label": "size_runs_small",
+   "note": "",
+   "at": "2026-12-07 19:31:09"
+  },
+  "21398": {
+   "label": "size_runs_small",
+   "note": "",
+   "at": "2026-12-07 19:31:11"
+  },
+  "8374": {
+   "label": "size_runs_large",
+   "note": "",
+   "at": "2026-12-07 19:31:17"
+  },
+  "11110": {
+   "label": "other",
+   "note": "",
+   "at": "2026-12-07 19:31:32"
+  },
+  "18191": {
+   "label": "size_runs_large",
+   "note": "",
+   "at": "2026-12-07 19:31:44"
+  },
+  "19986": {
+   "label": "size_runs_small",
+   "note": "",
+   "at": "2026-12-07 19:31:48"
+  },
+  "19564": {
+   "label": "fit_body_area",
+   "note": "",
+   "at": "2026-12-07 19:31:53"
+  },
+  "11215": {
+   "label": "fit_body_area",
+   "note": "",
+   "at": "2026-12-07 19:31:57"
+  },
+  "21802": {
+   "label": "fit_body_area",
+   "note": "",
+   "at": "2026-12-07 19:32:00"
+  },
+  "21695": {
+   "label": "price_value",
+   "note": "",
+   "at": "2026-12-07 19:32:04"
+  },
+  "1280": {
+   "label": "fit_body_area",
+   "note": "",
+   "at": "2026-12-07 19:35:07"
+  },
+  "2371": {
+   "label": "fabric_thin_sheer",
+   "note": "",
+   "at": "2026-12-07 19:35:11"
+  },
+  "2679": {
+   "label": "size_runs_large",
+   "note": "",
+   "at": "2026-12-07 19:37:13"
+  },
+  "5379": {
+   "label": "size_runs_large",
+   "note": "",
+   "at": "2026-12-07 19:37:23"
+  },
+  "16980": {
+   "label": "style_dislike",
+   "note": "",
+   "at": "2026-12-07 19:37:28"
+  },
+  "2645": {
+   "label": "price_value",
+   "note": "",
+   "at": "2026-12-07 19:37:30"
+  },
+  "20782": {
+   "label": "other",
+   "note": "",
+   "at": "2026-12-07 19:37:37"
+  },
+  "10413": {
+   "label": "style_dislike",
+   "note": "",
+   "at": "2026-12-07 19:37:42"
+  },
+  "2199": {
+   "label": "fabric_durability",
+   "note": "",
+   "at": "2026-12-07 19:37:49"
+  },
+  "20587": {
+   "label": "size_runs_small",
+   "note": "",
+   "at": "2026-12-07 19:37:59"
+  },
+  "4610": {
+   "label": "other",
+   "note": "",
+   "at": "2026-12-07 19:38:07"
+  },
+  "6314": {
+   "label": "fabric_durability",
+   "note": "",
+   "at": "2026-12-07 19:38:15"
+  },
+  "11763": {
+   "label": "construction_defect",
+   "note": "",
+   "at": "2026-12-07 19:39:17"
+  },
+  "153": {
+   "label": "length_wrong",
+   "note": "",
+   "at": "2026-12-07 19:39:28"
+  },
+  "3184": {
+   "label": "other",
+   "note": "",
+   "at": "2026-12-07 19:39:34"
+  },
+  "14034": {
+   "label": "length_wrong",
+   "note": "",
+   "at": "2026-12-07 19:39:38"
+  },
+  "21877": {
+   "label": "length_wrong",
+   "note": "",
+   "at": "2026-12-07 19:39:42"
+  },
+  "17085": {
+   "label": "size_runs_small",
+   "note": "",
+   "at": "2026-12-07 19:39:46"
+  },
+  "18022": {
+   "label": "fabric_thin_sheer",
+   "note": "",
+   "at": "2026-12-07 19:39:50"
+  }
+ },
+ "locked": true,
+ "locked_at": "2026-12-07 19:39:55",
+ "started": "2026-12-07 19:18:37",
+ "set_hash": "dce2a6005dd9e2e6"
+}
