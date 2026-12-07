@@ -1,7 +1,7 @@
 {
  "meta": {
   "version": "v2",
-  "created": "2026-12-07 20:15:21",
+  "created": "2026-12-07 23:14:27",
   "prompt_version": "v2.0",
   "labels_file": "results/labels/v2/ai_labels_v2_pool1000.json",
   "labels_sha256": "0a8a166e4288df76350928eb9f5bfe89b985a24b2bef9ae6281b424a482b83c0",
@@ -2119,7 +2119,83 @@
    "family_agreement_post_hoc_exploratory": 0.56,
    "note": "Locked human validation of the v1 labels. The family-level figure is a post-hoc exploratory analysis on the same 100 reviews."
   },
-  "v2_status": "NOT YET VALIDATED. Pre-registered fresh validation (100 reviews, criteria frozen) is pending; see docs/FRESH_VALIDATION_PROTOCOL.md.",
+  "v2_status": "Validated at the family level on a fresh, pre-registered sample of 100 reviews (single human rater): the frozen criteria were met. Detailed categories agreed less often, and recommendations remain unvalidated. See docs/FINAL_EVALUATION.md.",
+  "fresh_validation": {
+   "n": 100,
+   "family_agreement": 0.87,
+   "family_wilson90": [
+    0.805,
+    0.916
+   ],
+   "family_kappa": 0.7861,
+   "family_macro_f1": 0.8013,
+   "detail_agreement": 0.8,
+   "detail_kappa": 0.7782,
+   "criteria_met": true,
+   "per_family": {
+    "Construction & quality control": {
+     "human_n": 5,
+     "ai_n": 6,
+     "precision": 0.8333,
+     "recall": 1.0,
+     "low_n": true
+    },
+    "Expectation gap (photos / style)": {
+     "human_n": 14,
+     "ai_n": 11,
+     "precision": 0.8182,
+     "recall": 0.6429,
+     "low_n": false
+    },
+    "Fabric & materials": {
+     "human_n": 19,
+     "ai_n": 16,
+     "precision": 0.9375,
+     "recall": 0.7895,
+     "low_n": false
+    },
+    "Fit & sizing": {
+     "human_n": 58,
+     "ai_n": 59,
+     "precision": 0.9153,
+     "recall": 0.931,
+     "low_n": false
+    },
+    "No complaint / unclear": {
+     "human_n": 2,
+     "ai_n": 3,
+     "precision": 0.6667,
+     "recall": 1.0,
+     "low_n": true
+    },
+    "Other": {
+     "human_n": 1,
+     "ai_n": 4,
+     "precision": 0.25,
+     "recall": 1.0,
+     "low_n": true
+    },
+    "Price & value": {
+     "human_n": 1,
+     "ai_n": 1,
+     "precision": 1.0,
+     "recall": 1.0,
+     "low_n": true
+    }
+   },
+   "confidence_exploratory": {
+    "high": {
+     "n": 57,
+     "family": 0.9649,
+     "detail": 0.9123
+    },
+    "low": {
+     "n": 43,
+     "family": 0.7442,
+     "detail": 0.6512
+    }
+   }
+  },
   "criteria": {
    "family_agreement_min": 0.8,
    "wilson90_lower_min": 0.7
@@ -2647,7 +2723,7 @@
  "limits": [
   "No sales, returns, price or revenue fields exist in the data: nothing here is a dollar estimate.",
   "MEASURED numbers come straight from the data. AI-DERIVED numbers come from Claude classifying a stratified sample of 1000 dissatisfied reviews.",
-  "The ranges are SAMPLING ranges only. They do NOT include classification error, which is large for detailed categories (30% agreement on the original validation).",
+  "The ranges are SAMPLING ranges only. They do NOT include classification error: family-level agreement with a human was 87% on the fresh validation and detailed-category agreement 80%, so the labels are not exact.",
   "Labels vary between runs: the same v1 instructions gave only 82% primary-issue agreement between two runs on 50 reviews.",
   "Dissatisfied = marked not-recommended or rated 1-2 stars, with review text. Customers who stayed silent are not observed.",
   "Suggested actions are recommendations, not measured effects, and none is validated."

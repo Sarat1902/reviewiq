@@ -21,3 +21,11 @@ Order of events for the fresh validation (verifiable with `git log`): protocol a
 Claude labels the sample with the frozen instructions → sealed key committed → **your blinded labeling** → lock → report.
 The key records the protocol commit hash. The build script refuses to run if frozen files have uncommitted changes.
 Later work that changes the prompt or taxonomy must create a new version (v3) and a new fresh sample; it must not overwrite v2.
+
+## Added with the fresh result
+| Artifact | Location | Commit |
+|---|---|---|
+| Locked fresh human labels and exports ✔ | `results/validation_fresh/human_state.json`, `exports/` | `7f3afdd` (user push, unmodified) |
+| Independent recomputation of the fresh result | `scripts/final_evaluation.py`, `results/final_evaluation/summary.json` | this commit |
+| Fresh-evidence checksums ✔ | `results/validation_fresh/EVIDENCE_SHA256.txt` | this commit |
+| Final evaluation write-up | `docs/FINAL_EVALUATION.md` | this commit |

@@ -139,6 +139,18 @@ def test_diagnostic_report_mechanics_on_temp_copy():
         assert r["flagged"]["n"] == 29 and r["control"]["n"] == 11 and r["flagged"]["same_as_original_human"] == 29 and r["changes"] == []
     assert not (ROOT / "results/validation_rediag/human_state.json").exists()   # real set untouched by tests
 
+def test_fresh_evidence_unchanged_and_recomputation_matches_export():
+    for line in (ROOT / "results/validation_fresh/EVIDENCE_SHA256.txt").read_text().splitlines():
+        digest, rel = line.split("  ", 1)
+        assert hashlib.sha256((ROOT / "results/validation_fresh" / rel).read_bytes()).hexdigest() == digest, f"{rel} was modified"
+    import csv
+    exp = {r["metric"]: r["value"] for r in csv.DictReader(open(ROOT / "results/validation_fresh/exports/evaluation_summary.csv"))}
+    s = json.loads((ROOT / "results/final_evaluation/summary.json").read_text())      # independent recomputation
+    assert float(exp["family_agreement"]) == s["family"]["agreement"] and float(exp["detail_agreement"]) == s["detail"]["agreement"]
+    assert abs(float(exp["family_kappa"]) - s["family"]["kappa"]) < 1e-3 and abs(float(exp["family_macro_f1"]) - s["family"]["macro_f1"]) < 1e-3
+    assert str(s["criteria_overall_pass"]) == exp["criteria_overall_pass"]
+    assert s["family"]["per_category"]["Fit & sizing"]["matches"] == 54 and s["detail"]["per_category"]["cut_unflattering"]["matches"] == 11
+
 def test_opportunities_pages_and_data():
     import app as A
     A.create(); c = A.app.test_client()
@@ -149,7 +161,7 @@ def test_opportunities_pages_and_data():
     fams = v2["estimates"]["families"]
     assert all(f["validated"] is False and all(d["validated"] is False for d in f["details"]) for f in fams)
     assert abs(sum(f["est_reviews"] for f in fams) - v2["estimates"]["population"]) < 15
-    assert "sampling" in " ".join(v2["limits"]).lower() and "NOT YET VALIDATED" in v2["validation"]["v2_status"]
+    assert "sampling" in " ".join(v2["limits"]).lower() and "fresh" in v2["validation"]["v2_status"].lower() and v2["validation"]["fresh_validation"]["criteria_met"] is True
     assert v2["strengths"]["validated"] is False
     for f in fams:
         for q in f["quotes"]:

@@ -1,6 +1,6 @@
 # v2 instructions and hierarchical classification
 
-**Status: written, applied to the 1,000-review pool, and NOT YET VALIDATED.** The v2 instructions were written by Claude after
+**Status (updated): written, applied to the 1,000-review pool, and tested once on a fresh pre-registered sample; criteria met at the family level (87%). See `docs/FINAL_EVALUATION.md`, including why the gain cannot be attributed to the prompt alone. The text below describes the state before that test.** The v2 instructions were written by Claude after
 reading the 70 original disagreements. That disagreement analysis was done by the same model family that produces the labels, so
 it may be biased toward Claude's own labels and is not ground truth. Only the fresh validation (frozen protocol) can show whether v2 helps.
 

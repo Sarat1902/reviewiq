@@ -1,0 +1,522 @@
+{
+ "note": "Recomputed independently from exports/paired_labels.csv. Confidence and original-vs-fresh sections are EXPLORATORY.",
+ "n_scored": 100,
+ "n_repeats": 10,
+ "criteria_frozen": {
+  "version": 1,
+  "frozen_on": "2026-12-07",
+  "scored_reviews": 100,
+  "level": "family (7 categories incl. 'No complaint / unclear')",
+  "family_agreement_min": 0.8,
+  "family_wilson90_lower_min": 0.7,
+  "interval": "Wilson score interval, two-sided 90% (z=1.645) on the proportion of scored reviews where family(human)==family(Claude)",
+  "both_required": true,
+  "detail_level": "reported separately; no pass/fail criterion",
+  "also_reported": [
+   "Cohen's kappa (family and detail)",
+   "macro F1 (family and detail)",
+   "per-category precision/recall/F1 with counts",
+   "complaint-gate 2x2",
+   "intra-rater consistency on 10 repeats"
+  ]
+ },
+ "family": {
+  "agreement": 0.87,
+  "matches": 87,
+  "wilson90": [
+   0.805,
+   0.916
+  ],
+  "kappa": 0.7861,
+  "macro_f1": 0.8013,
+  "per_category": {
+   "Construction & quality control": {
+    "human_n": 5,
+    "ai_n": 6,
+    "matches": 5,
+    "precision": 0.8333,
+    "recall": 1.0,
+    "f1": 0.9091,
+    "precision_ci90": [
+     0.498,
+     0.962
+    ],
+    "recall_ci90": [
+     0.649,
+     1.0
+    ],
+    "low_n": true
+   },
+   "Expectation gap (photos / style)": {
+    "human_n": 14,
+    "ai_n": 11,
+    "matches": 9,
+    "precision": 0.8182,
+    "recall": 0.6429,
+    "f1": 0.72,
+    "precision_ci90": [
+     0.573,
+     0.938
+    ],
+    "recall_ci90": [
+     0.425,
+     0.814
+    ],
+    "low_n": false
+   },
+   "Fabric & materials": {
+    "human_n": 19,
+    "ai_n": 16,
+    "matches": 15,
+    "precision": 0.9375,
+    "recall": 0.7895,
+    "f1": 0.8571,
+    "precision_ci90": [
+     0.762,
+     0.986
+    ],
+    "recall_ci90": [
+     0.605,
+     0.902
+    ],
+    "low_n": false
+   },
+   "Fit & sizing": {
+    "human_n": 58,
+    "ai_n": 59,
+    "matches": 54,
+    "precision": 0.9153,
+    "recall": 0.931,
+    "f1": 0.9231,
+    "precision_ci90": [
+     0.836,
+     0.958
+    ],
+    "recall_ci90": [
+     0.855,
+     0.969
+    ],
+    "low_n": false
+   },
+   "No complaint / unclear": {
+    "human_n": 2,
+    "ai_n": 3,
+    "matches": 2,
+    "precision": 0.6667,
+    "recall": 1.0,
+    "f1": 0.8,
+    "precision_ci90": [
+     0.254,
+     0.922
+    ],
+    "recall_ci90": [
+     0.425,
+     1.0
+    ],
+    "low_n": true
+   },
+   "Other": {
+    "human_n": 1,
+    "ai_n": 4,
+    "matches": 1,
+    "precision": 0.25,
+    "recall": 1.0,
+    "f1": 0.4,
+    "precision_ci90": [
+     0.058,
+     0.644
+    ],
+    "recall_ci90": [
+     0.27,
+     1.0
+    ],
+    "low_n": true
+   },
+   "Price & value": {
+    "human_n": 1,
+    "ai_n": 1,
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "precision_ci90": [
+     0.27,
+     1.0
+    ],
+    "recall_ci90": [
+     0.27,
+     1.0
+    ],
+    "low_n": true
+   }
+  },
+  "criterion_1_pass": true,
+  "criterion_2_pass": true
+ },
+ "detail": {
+  "agreement": 0.8,
+  "matches": 80,
+  "wilson90": [
+   0.727,
+   0.858
+  ],
+  "kappa": 0.7782,
+  "macro_f1": 0.7884,
+  "per_category": {
+   "construction_defect": {
+    "human_n": 5,
+    "ai_n": 6,
+    "matches": 5,
+    "precision": 0.8333,
+    "recall": 1.0,
+    "f1": 0.9091,
+    "precision_ci90": [
+     0.498,
+     0.962
+    ],
+    "recall_ci90": [
+     0.649,
+     1.0
+    ],
+    "low_n": true
+   },
+   "cut_unflattering": {
+    "human_n": 15,
+    "ai_n": 13,
+    "matches": 11,
+    "precision": 0.8462,
+    "recall": 0.7333,
+    "f1": 0.7857,
+    "precision_ci90": [
+     0.625,
+     0.948
+    ],
+    "recall_ci90": [
+     0.521,
+     0.874
+    ],
+    "low_n": false
+   },
+   "fabric_durability": {
+    "human_n": 7,
+    "ai_n": 7,
+    "matches": 6,
+    "precision": 0.8571,
+    "recall": 0.8571,
+    "f1": 0.8571,
+    "precision_ci90": [
+     0.548,
+     0.967
+    ],
+    "recall_ci90": [
+     0.548,
+     0.967
+    ],
+    "low_n": true
+   },
+   "fabric_feel": {
+    "human_n": 8,
+    "ai_n": 5,
+    "matches": 5,
+    "precision": 1.0,
+    "recall": 0.625,
+    "f1": 0.7692,
+    "precision_ci90": [
+     0.649,
+     1.0
+    ],
+    "recall_ci90": [
+     0.348,
+     0.839
+    ],
+    "low_n": true
+   },
+   "fabric_thin_sheer": {
+    "human_n": 4,
+    "ai_n": 4,
+    "matches": 4,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "precision_ci90": [
+     0.596,
+     1.0
+    ],
+    "recall_ci90": [
+     0.596,
+     1.0
+    ],
+    "low_n": true
+   },
+   "fit_body_area": {
+    "human_n": 11,
+    "ai_n": 12,
+    "matches": 7,
+    "precision": 0.5833,
+    "recall": 0.6364,
+    "f1": 0.6087,
+    "precision_ci90": [
+     0.356,
+     0.78
+    ],
+    "recall_ci90": [
+     0.394,
+     0.825
+    ],
+    "low_n": false
+   },
+   "length_wrong": {
+    "human_n": 5,
+    "ai_n": 6,
+    "matches": 5,
+    "precision": 0.8333,
+    "recall": 1.0,
+    "f1": 0.9091,
+    "precision_ci90": [
+     0.498,
+     0.962
+    ],
+    "recall_ci90": [
+     0.649,
+     1.0
+    ],
+    "low_n": true
+   },
+   "looks_different_than_photo": {
+    "human_n": 8,
+    "ai_n": 7,
+    "matches": 6,
+    "precision": 0.8571,
+    "recall": 0.75,
+    "f1": 0.8,
+    "precision_ci90": [
+     0.548,
+     0.967
+    ],
+    "recall_ci90": [
+     0.46,
+     0.913
+    ],
+    "low_n": true
+   },
+   "none_unclear": {
+    "human_n": 2,
+    "ai_n": 3,
+    "matches": 2,
+    "precision": 0.6667,
+    "recall": 1.0,
+    "f1": 0.8,
+    "precision_ci90": [
+     0.254,
+     0.922
+    ],
+    "recall_ci90": [
+     0.425,
+     1.0
+    ],
+    "low_n": true
+   },
+   "other": {
+    "human_n": 1,
+    "ai_n": 4,
+    "matches": 1,
+    "precision": 0.25,
+    "recall": 1.0,
+    "f1": 0.4,
+    "precision_ci90": [
+     0.058,
+     0.644
+    ],
+    "recall_ci90": [
+     0.27,
+     1.0
+    ],
+    "low_n": true
+   },
+   "price_value": {
+    "human_n": 1,
+    "ai_n": 1,
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "precision_ci90": [
+     0.27,
+     1.0
+    ],
+    "recall_ci90": [
+     0.27,
+     1.0
+    ],
+    "low_n": true
+   },
+   "size_runs_large": {
+    "human_n": 17,
+    "ai_n": 17,
+    "matches": 16,
+    "precision": 0.9412,
+    "recall": 0.9412,
+    "f1": 0.9412,
+    "precision_ci90": [
+     0.774,
+     0.987
+    ],
+    "recall_ci90": [
+     0.774,
+     0.987
+    ],
+    "low_n": false
+   },
+   "size_runs_small": {
+    "human_n": 10,
+    "ai_n": 11,
+    "matches": 9,
+    "precision": 0.8182,
+    "recall": 0.9,
+    "f1": 0.8571,
+    "precision_ci90": [
+     0.573,
+     0.938
+    ],
+    "recall_ci90": [
+     0.652,
+     0.977
+    ],
+    "low_n": false
+   },
+   "style_dislike": {
+    "human_n": 6,
+    "ai_n": 4,
+    "matches": 2,
+    "precision": 0.5,
+    "recall": 0.3333,
+    "f1": 0.4,
+    "precision_ci90": [
+     0.182,
+     0.818
+    ],
+    "recall_ci90": [
+     0.117,
+     0.653
+    ],
+    "low_n": true
+   }
+  }
+ },
+ "criteria_overall_pass": true,
+ "confidence_exploratory": {
+  "high": {
+   "n": 57,
+   "family_agree": 55,
+   "family_agreement": 0.9649,
+   "family_ci90": [
+    0.899,
+    0.988
+   ],
+   "detail_agree": 52,
+   "detail_agreement": 0.9123,
+   "detail_ci90": [
+    0.831,
+    0.957
+   ]
+  },
+  "low": {
+   "n": 43,
+   "family_agree": 32,
+   "family_agreement": 0.7442,
+   "family_ci90": [
+    0.623,
+    0.837
+   ],
+   "detail_agree": 28,
+   "detail_agreement": 0.6512,
+   "detail_ci90": [
+    0.526,
+    0.759
+   ]
+  },
+  "fisher_exact_p_family": 0.0018,
+  "fisher_exact_p_detail": 0.002,
+  "family_disagreements_by_confidence": {
+   "low": 11,
+   "high": 2
+  },
+  "hypothetical_routing": {
+   "low_confidence_to_human_share": 0.43,
+   "automated_share": 0.57,
+   "automated_family_agreement": 0.9649,
+   "note": "Hypothesis for a future test only: assumes humans resolve routed reviews correctly. Self-reported confidence is an ordinal flag, not a calibrated probability."
+  }
+ },
+ "family_disagreement_pairs": [
+  [
+   "Expectation gap (photos / style) -> Fit & sizing",
+   3
+  ],
+  [
+   "Fit & sizing -> Other",
+   2
+  ],
+  [
+   "Fabric & materials -> Fit & sizing",
+   2
+  ],
+  [
+   "Expectation gap (photos / style) -> Fabric & materials",
+   1
+  ],
+  [
+   "Expectation gap (photos / style) -> Construction & quality control",
+   1
+  ],
+  [
+   "Fit & sizing -> No complaint / unclear",
+   1
+  ],
+  [
+   "Fabric & materials -> Other",
+   1
+  ],
+  [
+   "Fabric & materials -> Expectation gap (photos / style)",
+   1
+  ],
+  [
+   "Fit & sizing -> Expectation gap (photos / style)",
+   1
+  ]
+ ],
+ "intra_rater": {
+  "n": 10,
+  "family_same": 10,
+  "detail_same": 10
+ },
+ "original_vs_fresh_exploratory": {
+  "original": {
+   "n": 100,
+   "detail_agreement": 0.3,
+   "kappa": 0.2483,
+   "macro_f1": 0.2847,
+   "cut_unflattering_precision": 0.0833,
+   "cut_ai_n": 12,
+   "cut_human_used": 1
+  },
+  "fresh": {
+   "n": 100,
+   "detail_agreement": 0.8,
+   "kappa": 0.7782,
+   "macro_f1": 0.7884,
+   "cut_unflattering_precision": 0.8462,
+   "cut_ai_n": 13,
+   "cut_human_used": 15
+  },
+  "not_a_controlled_comparison": [
+   "different samples (original: stratified on Claude's v1 label with a floor per category, oversampling rare categories; fresh: simple random sample)",
+   "different labeling interface (original: 14 options alphabetical, no rules on screen; fresh: options grouped by family, complaint gate, rules and boundary rules shown, optional second issue)",
+   "the human saw the same rules the AI follows, which raises agreement by construction",
+   "the human used cut_unflattering once originally and 15 times in the fresh sample, so the rater's use of the category changed",
+   "rater learning and possible reduction of the original noise (29 original labels contradicted the text on a second reader's judgment)",
+   "different AI labeling run and instructions (v1 regenerated vs v2)"
+  ]
+ }
+}

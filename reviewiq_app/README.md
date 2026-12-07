@@ -29,3 +29,6 @@ Open `/validate` after starting the app. See `docs/HUMAN_VALIDATION.md` (method,
 - Fresh blinded validation: `/validate?set=fresh` (110 items: 100 scored + 10 repeats). Diagnostic re-label: `/validate?set=rediag` (40 items).
 - Read `docs/FRESH_VALIDATION_PROTOCOL.md` first (criteria frozen), then `docs/V2_INSTRUCTIONS_AND_HIERARCHY.md`, `docs/REDIAGNOSTIC_EXERCISE.md`, `docs/VERSIONING.md`.
 - Tests: `python tests/test_all.py && python tests/test_validation.py && python tests/test_evidence_integrity.py && python tests/test_v2_and_sets.py`
+
+### Final evaluation
+See `docs/FINAL_EVALUATION.md` (fresh pre-registered test: 87% family-level agreement, criteria met; attribution caveats included). Development is frozen.

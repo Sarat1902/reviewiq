@@ -164,6 +164,22 @@ def summarize(rows, P, with_quotes=True):
     return fams
 
 
+def _fresh_validation():
+    """Headline results of the locked fresh validation, read from the independent recomputation (scripts/final_evaluation.py)."""
+    p = HERE / "results" / "final_evaluation" / "summary.json"
+    if not p.exists():
+        return None
+    r = json.loads(p.read_text())
+    return dict(n=r["n_scored"], family_agreement=r["family"]["agreement"], family_wilson90=r["family"]["wilson90"], family_kappa=r["family"]["kappa"],
+                family_macro_f1=r["family"]["macro_f1"], detail_agreement=r["detail"]["agreement"], detail_kappa=r["detail"]["kappa"],
+                criteria_met=r["criteria_overall_pass"], per_family={k: dict(human_n=v["human_n"], ai_n=v["ai_n"], precision=v["precision"], recall=v["recall"], low_n=v["low_n"])
+                                                                     for k, v in r["family"]["per_category"].items()},
+                confidence_exploratory=dict(high=dict(n=r["confidence_exploratory"]["high"]["n"], family=r["confidence_exploratory"]["high"]["family_agreement"],
+                                                      detail=r["confidence_exploratory"]["high"]["detail_agreement"]),
+                                            low=dict(n=r["confidence_exploratory"]["low"]["n"], family=r["confidence_exploratory"]["low"]["family_agreement"],
+                                                     detail=r["confidence_exploratory"]["low"]["detail_agreement"])))
+
+
 def v1_page_summary():
     """Numbers shown on the ORIGINAL v1 page (original labeling run; its per-review labels were lost)."""
     d = json.loads((HERE / "results" / "opportunities.json").read_text())["themes"]
@@ -220,14 +236,16 @@ def main():
             original_baseline=dict(labels="v1 (regenerated 2026-12-07)", n=100, detail_agreement=0.30, kappa=0.2483, macro_f1=0.2847,
                                    family_agreement_post_hoc_exploratory=0.56,
                                    note="Locked human validation of the v1 labels. The family-level figure is a post-hoc exploratory analysis on the same 100 reviews."),
-            v2_status="NOT YET VALIDATED. Pre-registered fresh validation (100 reviews, criteria frozen) is pending; see docs/FRESH_VALIDATION_PROTOCOL.md.",
+            v2_status=("Validated at the family level on a fresh, pre-registered sample of 100 reviews (single human rater): the frozen criteria were met. "
+                       "Detailed categories agreed less often, and recommendations remain unvalidated. See docs/FINAL_EVALUATION.md."),
+            fresh_validation=_fresh_validation(),
             criteria=dict(family_agreement_min=0.80, wilson90_lower_min=0.70),
             reader_bias_note="The disagreement analysis that informed the v2 instructions was written by Claude, the same model family as the labeler, and is not ground truth."),
         strengths=dict(carried_over_from_v1=True, validated=False, data=v1_strengths,
                        note="Praise ('protect & promote') was NOT re-labeled or validated in this iteration; these are the v1 aggregates, shown unchanged."),
         limits=["No sales, returns, price or revenue fields exist in the data: nothing here is a dollar estimate.",
                 "MEASURED numbers come straight from the data. AI-DERIVED numbers come from Claude classifying a stratified sample of %d dissatisfied reviews." % len(rows2),
-                "The ranges are SAMPLING ranges only. They do NOT include classification error, which is large for detailed categories (30% agreement on the original validation).",
+                "The ranges are SAMPLING ranges only. They do NOT include classification error: family-level agreement with a human was 87% on the fresh validation and detailed-category agreement 80%, so the labels are not exact.",
                 "Labels vary between runs: the same v1 instructions gave only 82% primary-issue agreement between two runs on 50 reviews.",
                 "Dissatisfied = marked not-recommended or rated 1-2 stars, with review text. Customers who stayed silent are not observed.",
                 "Suggested actions are recommendations, not measured effects, and none is validated."])
