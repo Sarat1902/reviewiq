@@ -47,6 +47,7 @@ let S=null,cur=0,saveTimer=null;
 async function load(){
   const r=await fetch(API+'/state'); if(!r.ok){ $('app').innerHTML='<div class="card">'+esc((await r.json()).error)+'</div>'; return; }
   S=await r.json();
+  if(S.hosted_readonly&&!S.locked) $('app').insertAdjacentHTML('beforebegin','<div class="card" style="border-left:4px solid #c90"><b>Hosted demo: read-only.</b> This blinded labeling set has not been labeled, and labels cannot be created or locked in the public demo. Completed results are available for the <a href="/validate">original</a> and <a href="/validate?set=fresh">fresh</a> validations. To try the labeling workflow, run the app locally.</div>');
   S.cats=S.schema?S.schema.categories:Object.entries(S.categories).map(([k,d])=>({key:k,label:nice(k),definition:d,family:null}));
   S.keys=S.cats.map(c=>c.key);
   if(S.locked){ showReport(); return; }

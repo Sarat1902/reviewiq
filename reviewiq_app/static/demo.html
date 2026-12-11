@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ReviewIQ — Testing guide (hosted demo)</title>
+<style>body{font:15px/1.5 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;max-width:900px;margin:0 auto;padding:18px;color:#1c2430}
+h1{font-size:22px}h2{font-size:17px;margin-top:26px;border-bottom:1px solid #dde3ea;padding-bottom:4px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #dde3ea;padding:6px 8px;text-align:left;vertical-align:top;font-size:14px}th{background:#f3f6fa}
+.ok{color:#0a7d3b;font-weight:600}.no{color:#b42318;font-weight:600}.box{background:#fff4d6;border:1px solid #e0c36a;padding:10px 12px;border-radius:6px}
+code{background:#f3f6fa;padding:1px 4px;border-radius:3px}a{color:#1a56db}</style></head><body>
+<h1>ReviewIQ — hosted demo: testing guide</h1>
+<p>ReviewIQ analyzes e-commerce customer reviews (Kaggle “Women’s E-Commerce Clothing Reviews”, 23,486 reviews). No login, install or API key is needed. Start at the <a href="/">dashboard</a>.</p>
+<div class="box"><b>What is and is not live in this hosted version</b><br>
+<span class="ok">Live:</span> dashboard statistics, filters, review explorer, keyword-rule analysis of any CSV you upload (computed in your browser), keyword editing on the audit page (private to your session).<br>
+<span class="no">Not live:</span> <b>AI (Claude) analysis of new data.</b> The server has no API key by design. All AI classifications shown (audit page, Opportunities pages, validation comparisons) were <b>generated earlier</b> and saved in the repository. Uploaded CSVs get keyword-rule analysis only, not AI labels. Human-validation labeling is also disabled; the completed results are viewable.</div>
+
+<h2>Suggested 10-minute test</h2>
+<ol>
+<li><b>Dashboard</b> (<a href="/">/</a>): see the overview, rating distribution, sentiment (rating-based baseline, labeled), complaint categories (transparent keyword rules). Use the filters (department/class, rating, sentiment, complaint type) and watch every number update. Open the review explorer to read the actual review text behind each finding.</li>
+<li><b>CSV upload</b> (top right of the dashboard, or drag a file onto it): download <a href="/samples/sample_real_reviews_200.csv">sample_real_reviews_200.csv</a> (200 real reviews, random sample) or <a href="/samples/sample_minimal_columns_20.csv">sample_minimal_columns_20.csv</a> (20 short <i>synthetic illustrative</i> reviews with only Rating/Title/Review Text columns), upload it, and the whole dashboard re-computes for that file. Try <a href="/samples/invalid_missing_columns.csv">invalid_missing_columns.csv</a> to see the validation error message. Required columns: a rating (1–5) and the review text; others are optional. Your upload never leaves your browser.</li>
+<li><b>Keyword vs. AI audit</b> (<a href="/audit">/audit</a>): compare the keyword rules against the saved Claude labels, read the spot-check lists, and try adding/removing a keyword (“Apply”), then reload the dashboard to see the effect. The “Run” button is disabled in the hosted demo.</li>
+<li><b>Business opportunities</b>: <a href="/opportunities">V2</a> (families first, quotes, uncertainty, validation results) and the preserved original <a href="/opportunities/v1">V1</a>.</li>
+<li><b>Human validation</b>: <a href="/validate">original 100-review validation</a> (30% agreement baseline) and <a href="/validate?set=fresh">fresh pre-registered validation</a> (87% family-level, 80% detailed agreement; both pre-registered criteria passed). Both were labeled blindly by a human before the AI labels were revealed; here you see the locked reports, confusion matrices and CSV exports. <a href="/validate?set=rediag">The diagnostic re-label set</a> was never completed and is read-only.</li>
+</ol>
+
+<h2>Feature availability</h2>
+<table><tr><th>Feature</th><th>Hosted demo</th></tr>
+<tr><td>Dashboard, filters, review explorer</td><td class="ok">Fully working (full 23,486-review dataset)</td></tr>
+<tr><td>CSV upload + keyword-based analysis</td><td class="ok">Working (processed in your browser)</td></tr>
+<tr><td>Keyword vs. AI audit (saved results, keyword editor)</td><td class="ok">Working with previously generated AI labels</td></tr>
+<tr><td>Run a new AI audit / classify uploaded data with Claude</td><td class="no">Unavailable (no API key on the public server)</td></tr>
+<tr><td>Opportunities V1 and V2</td><td class="ok">Working; built from saved AI labels</td></tr>
+<tr><td>Original + fresh validation results and exports</td><td class="ok">Viewable (read-only)</td></tr>
+<tr><td>Creating/locking human labels</td><td class="no">Disabled in hosted version (evidence is preserved); works locally</td></tr>
+</table>
+
+<h2>Notes</h2>
+<ul><li>The free host may “sleep” when idle; the first request after a pause can take about a minute.</li>
+<li>Source code, evidence and documentation: <a href="https://github.com/Sarat1902/reviewiq">github.com/Sarat1902/reviewiq</a>. Limitations of the analysis are documented in <code>reviewiq_app/docs/SUBMISSION_SUMMARY.md</code>.</li></ul>
+</body></html>

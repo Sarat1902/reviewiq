@@ -39,12 +39,13 @@ let ST={}, timer=null, RES=null;
 async function status(){
   ST=await (await fetch('/api/status')).json();
   let b='';
-  if(ST.mock_mode) b=`<div class="banner bad"><b>MOCK MODE.</b> Labels come from a simple fake heuristic, not Claude. Use only to test the pipeline; do not draw business conclusions.</div>`;
+  if(ST.hosted) b=`<div class="banner"><b>Hosted demo: live AI analysis is not available here.</b> No API key is configured on the public server, by design. This page shows <b>previously generated</b> classifications (labeled by Claude agents earlier; no live calls). The keyword rules, the keyword-vs-AI comparison and the keyword add/remove editor below work; edits are private to your browser session. The Run button is disabled.</div>`;
+  else if(ST.mock_mode) b=`<div class="banner bad"><b>MOCK MODE.</b> Labels come from a simple fake heuristic, not Claude. Use only to test the pipeline; do not draw business conclusions.</div>`;
   else if(!ST.api_key_set) b=`<div class="banner ${ST.has_results?'':'bad'}"><b>No API key on the server.</b> ${ST.has_results?'Showing saved results below (labeled by Claude agents, no API). The Run button needs a key.':''} To run a fresh audit, stop the server, set <code>ANTHROPIC_API_KEY</code>, and restart (or start with <code>REVIEWIQ_MOCK=1</code> to test without AI).</div>`;
   else b=`<div class="banner ok">API key detected. Model: <code>${esc(ST.model)}</code></div>`;
   $('banner').innerHTML=b;
   const d=ST.dataset; $('ds').innerHTML=`Dataset: <b>${esc(d.name)}</b> — ${d.rows.toLocaleString()} reviews, ${d.rows_with_text.toLocaleString()} with text. <input type="file" id="up" accept=".csv"> <span class="sub">(upload replaces the dataset)</span>`;
-  $('up').onchange=async e=>{const f=new FormData();f.append('file',e.target.files[0]);const r=await fetch('/api/dataset',{method:'POST',body:f});const j=await r.json();alert(r.ok?`Loaded ${j.rows} rows`:('Upload failed: '+j.error));status();};
+  $('up').onchange=async e=>{const f=new FormData();f.append('file',e.target.files[0]);const r=await fetch('/api/dataset',{method:'POST',body:f});const j=await r.json();alert(r.ok?(j.note||`Loaded ${j.rows} rows`):('Upload failed: '+j.error));status();};
   est();
 }
 function est(){ const n=+$('n').value, calls=Math.ceil(n/10), cached=0;

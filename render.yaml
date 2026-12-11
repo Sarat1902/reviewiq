@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: reviewiq
+    runtime: python
+    plan: free
+    rootDir: reviewiq_app
+    buildCommand: pip install -r requirements-hosted.txt
+    startCommand: gunicorn -c gunicorn.conf.py wsgi:app
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: REVIEWIQ_HOSTED
+        value: "1"
+      - key: PYTHON_VERSION
+        value: 3.12.8
