@@ -2,6 +2,8 @@
 
 **Purpose.** The course requires a publicly reachable application (no install, login or API key). The hosted demo is the same Flask app, started with `REVIEWIQ_HOSTED=1` (entry point `wsgi.py`). No analysis code, prompt, taxonomy, label or evidence file was changed for hosting.
 
+**Live URL:** https://reviewiq-cl7z.onrender.com — verified 2026-12-11 from a cookie-less browser session: dashboard, filters, CSV upload (20-row, 200-row and invalid files), audit page, Opportunities V1/V2, original and fresh validation reports (deployed `paired_labels.csv` is byte-identical to the committed evidence), `/demo`; no console errors; `/api/run` and label writes return 403 as designed.
+
 ## Hosting choice
 Render (free web service, Python) deployed from this repository via `render.yaml`. Reasons: the app is a single Flask process with in-memory state and a 10 MB CSV in the repo; Render needs no code changes beyond a production server (gunicorn), deploys straight from GitHub, and gives a stable `https://….onrender.com` URL. A `Dockerfile` (port 7860) is included as a fallback for any container host (e.g. Hugging Face Spaces). Trade-off: on the free plan the service sleeps after ~15 minutes idle, so the first request after a pause can take ~1 minute.
 
